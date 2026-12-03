@@ -59,6 +59,8 @@ GROUPS = {
     'libdocs': 'context7',
     'looping': 'ralph-loop',
     'speckit': 'spec-kit',
+    'catalog': 'awesome-llm-apps',
+    'deploy': 'vercel-plugin',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -108,6 +110,8 @@ CAPTIONS = {
     'libdocs': 'A question answered from the current documentation for the library version in use.',
     'looping': 'One prompt repeated in a loop until a finish condition or an iteration limit is reached.',
     'speckit': 'A feature moving from a written spec to a plan, a task list and an implementation.',
+    'catalog': 'A library of agent, RAG and skill examples to browse, copy and run.',
+    'deploy': 'A project moving from a plan to a preview deployment and then to production.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -268,6 +272,10 @@ def make_body(skill, kind):
         return '<h1>Repeat until it is done</h1><div class="steps gap"><div class="step"><h3>Work</h3><p class="small gap">Try the task</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Check</h3><p class="small gap">Look at the result</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Again</h3><p class="small gap">Same prompt, new pass</p></div></div><div class="panel gap"><h3>Stops when</h3><p class="gap">The finish word appears, or the iteration limit is reached.</p></div>'
     if kind == 'speckit':
         return '<h1>Spec first, then build</h1><div class="steps gap"><div class="step"><h3>Specify</h3><p class="small gap">What and why</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Plan</h3><p class="small gap">How</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Tasks</h3><p class="small gap">In order</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Build</h3><p class="small gap">Step by step</p></div></div>'
+    if kind == 'catalog':
+        return '<h1>Browse, copy, run</h1><div class="row gap"><div class="panel"><h3>Agents</h3><p class="gap">Single and multi-agent apps</p></div><div class="panel"><h3>RAG apps</h3><p class="gap">Chat with your own documents</p></div><div class="panel"><h3>Agent skills</h3><p class="gap">Add-ons for coding tools</p></div></div><div class="panel gap"><h3>Before you run</h3><p class="gap">Read the app README to see what it needs.</p></div>'
+    if kind == 'deploy':
+        return '<h1>From plan to live site</h1><div class="steps gap"><div class="step"><h3>Plan</h3><p class="small gap">What will change</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Preview</h3><p class="small gap">Check it first</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Live</h3><p class="small gap">Only after you agree</p></div></div>'
     raise ValueError(kind)
 
 

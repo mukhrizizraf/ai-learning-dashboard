@@ -999,5 +999,27 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "079ceebf6eebc7f7756e579e1fad4b59deae8e4d26fadab90f057200408616e7"
+  },
+  {
+    "id": "awesome-llm-apps",
+    "title": "Awesome LLM Apps",
+    "category": "workflow",
+    "png": "awesome-llm-apps.png",
+    "webp": "awesome-llm-apps.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "7ced11d6ff56e48f8bc26abdd0afbd5b3a2418d3fe9495bc981a605470be6c82"
+  },
+  {
+    "id": "vercel-plugin",
+    "title": "Vercel Plugin",
+    "category": "coding",
+    "png": "vercel-plugin.png",
+    "webp": "vercel-plugin.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "2bb67ca90e8e93c945a71eaaf67145621a3c344ae3720e958afb708348af5d90"
   }
 ]

@@ -132,6 +132,14 @@ window.SKILL_DATA = {
       usageNote: 'Needs Python 3.11+ and uv. You install a command-line tool, create a project with it, then run the /speckit steps in your agent chat, one at a time, checking each result.',
       setup: [['claude', 'Claude Code', 'Needs Python 3.11+ and uv. Run in a terminal, then open Claude Code in that folder and type /speckit-specify.', 'uv tool install specify-cli\nspecify init my-project --integration claude\ncd my-project'],
               ['codex', 'Codex', 'Needs Python 3.11+ and uv. Run in a terminal, then open Codex in that folder and use $speckit-specify.', 'uv tool install specify-cli\nspecify init my-project --integration codex\ncd my-project']] },
+    awesomellm: { name: 'Shubham Saboo', url: 'https://github.com/Shubhamsaboo/awesome-llm-apps', repo: 'Shubhamsaboo/awesome-llm-apps', branch: 'main', dir: '',
+      usageNote: 'A big collection, not one tool. Each app or skill has its own README that says what it needs. Read it before you run anything.',
+      setup: [['term', 'Get the collection', 'Needs Git. This downloads the whole collection. Open one app folder and follow its README.', 'git clone --depth 1 https://github.com/Shubhamsaboo/awesome-llm-apps.git'],
+              ['skill', 'Add one skill', 'Needs Node.js. This example installs the Project Graveyard skill. Swap the folder name for any skill inside agent_skills.', 'npx -y skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard']] },
+    vercelplugin: { name: 'Vercel', url: 'https://github.com/vercel/vercel-plugin', repo: 'vercel/vercel-plugin', branch: 'main', dir: '',
+      usageNote: 'Needs Node.js 18+ and Bun. It adds hooks to your agent, and it sends usage events to Vercel unless you turn that off with VERCEL_PLUGIN_TELEMETRY=off.',
+      setup: [['term', 'Install', 'Needs Node.js 18+ and Bun. Run it, then restart your agent.', 'npx plugins add vercel/vercel-plugin'],
+              ['off', 'Turn off usage events', 'Run the line for your system, then restart your agent.', '# Mac or Linux: add this line to ~/.zshrc or ~/.bashrc\nexport VERCEL_PLUGIN_TELEMETRY=off\n# Windows PowerShell:\n[Environment]::SetEnvironmentVariable(\'VERCEL_PLUGIN_TELEMETRY\',\'off\',\'User\')']] },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -753,6 +761,14 @@ window.SKILL_DATA = {
     { id: 'spec-kit', title: 'Spec Kit', cat: 'coding', icon: '📝', level: 'technical', src: 'speckit', added: '2026-12-03',
       what: 'GitHub\'s toolkit that makes your coding agent write a spec, a plan and a task list before it builds anything.',
       useFor: ['Planning a feature before coding', 'Putting work in a clear order', 'Catching bad assumptions early'],
-      say: '/speckit-specify Build a photo organizer with albums grouped by date and a tile preview of each album.' }
+      say: '/speckit-specify Build a photo organizer with albums grouped by date and a tile preview of each album.' },
+    { id: 'awesome-llm-apps', title: 'Awesome LLM Apps', cat: 'workflow', icon: '🧰', level: 'technical', src: 'awesomellm', added: '2026-12-03',
+      what: 'A free collection of 100+ AI agent apps, RAG apps and agent skills that you can copy, run and change.',
+      useFor: ['Starter projects for AI agents', 'Examples of RAG apps', 'Agent skills for coding tools'],
+      say: 'Look through awesome-llm-apps for an agent like the AI home renovation agent. Tell me what it needs to run before you set anything up.' },
+    { id: 'vercel-plugin', title: 'Vercel Plugin', cat: 'coding', icon: '🚀', level: 'technical', src: 'vercelplugin', added: '2026-12-03',
+      what: 'Gives your coding agent Vercel know-how and skills for building and deploying web apps and agents.',
+      useFor: ['Deploying a site to Vercel', 'Using Vercel features correctly', 'Fixing Vercel build problems'],
+      say: 'Use the Vercel plugin to prepare this project for deployment. Show me the plan before you run any deploy command.' }
   ]
 };

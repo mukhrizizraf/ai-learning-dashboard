@@ -1505,6 +1505,38 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "awesome-llm-apps": {
+    "id": "awesome-llm-apps",
+    "title": "Awesome LLM Apps",
+    "label": "Sample output",
+    "caption": "A library of agent, RAG and skill examples to browse, copy and run.",
+    "sampleSrc": "assets/previews/awesome-llm-apps-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/awesome-llm-apps-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Awesome LLM Apps. A library of agent, RAG and skill examples to browse, copy and run.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "vercel-plugin": {
+    "id": "vercel-plugin",
+    "title": "Vercel Plugin",
+    "label": "Sample output",
+    "caption": "A project moving from a plan to a preview deployment and then to production.",
+    "sampleSrc": "assets/previews/vercel-plugin-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/vercel-plugin-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Vercel Plugin. A project moving from a plan to a preview deployment and then to production.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
