@@ -89,7 +89,10 @@
   "chief-of-staff",
   "teach",
   "anatomy",
-  "marketing-psychology"
+  "marketing-psychology",
+  "context7",
+  "ralph-loop",
+  "spec-kit"
 ]);
   const known = new Set(ids);
   const src = (id, format = 'webp') => known.has(id) && ['webp', 'png'].includes(format) ? './assets/skills/' + id + '.' + format : '';

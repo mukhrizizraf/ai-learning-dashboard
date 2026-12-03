@@ -56,6 +56,9 @@ GROUPS = {
     'tutor': 'teach',
     'machine': 'anatomy',
     'psychology': 'marketing-psychology',
+    'libdocs': 'context7',
+    'looping': 'ralph-loop',
+    'speckit': 'spec-kit',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -102,6 +105,9 @@ CAPTIONS = {
     'tutor': 'A learning goal turned into lessons and notes that carry over between sessions.',
     'machine': 'An idea shown as an interactive machine with parts that respond to clicks.',
     'psychology': 'Common buying biases explained, with a check that the tactic is honest.',
+    'libdocs': 'A question answered from the current documentation for the library version in use.',
+    'looping': 'One prompt repeated in a loop until a finish condition or an iteration limit is reached.',
+    'speckit': 'A feature moving from a written spec to a plan, a task list and an implementation.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -256,6 +262,12 @@ def make_body(skill, kind):
         return '<h1>An idea, built as a machine</h1><div class="row gap"><div class="panel"><h3>Your idea</h3><p class="gap">How a rate limiter works</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>Interactive figure</h3><p class="gap">Parts that move and respond to clicks</p></div></div>'
     if kind == 'psychology':
         return '<h1>Why people choose</h1><div class="row gap"><div class="panel"><h3>Anchoring</h3><p class="gap">The first number shapes the rest</p></div><div class="panel"><h3>Social proof</h3><p class="gap">People follow other people</p></div><div class="panel"><h3>Scarcity</h3><p class="gap">Limited things feel valuable</p></div></div><div class="panel gap"><h3>Check</h3><p class="gap">Is the tactic honest?</p></div>'
+    if kind == 'libdocs':
+        return '<h1>Current docs, not old memory</h1><div class="row gap"><div class="panel"><h3>Your question</h3><p class="gap">How do I set this up in the version I use?</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>Current docs</h3><p class="gap">The latest page for that version is fetched and used in the answer.</p></div></div>'
+    if kind == 'looping':
+        return '<h1>Repeat until it is done</h1><div class="steps gap"><div class="step"><h3>Work</h3><p class="small gap">Try the task</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Check</h3><p class="small gap">Look at the result</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Again</h3><p class="small gap">Same prompt, new pass</p></div></div><div class="panel gap"><h3>Stops when</h3><p class="gap">The finish word appears, or the iteration limit is reached.</p></div>'
+    if kind == 'speckit':
+        return '<h1>Spec first, then build</h1><div class="steps gap"><div class="step"><h3>Specify</h3><p class="small gap">What and why</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Plan</h3><p class="small gap">How</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Tasks</h3><p class="small gap">In order</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Build</h3><p class="small gap">Step by step</p></div></div>'
     raise ValueError(kind)
 
 

@@ -1457,6 +1457,54 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "context7": {
+    "id": "context7",
+    "title": "Context7",
+    "label": "Sample output",
+    "caption": "A question answered from the current documentation for the library version in use.",
+    "sampleSrc": "assets/previews/context7-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/context7-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Context7. A question answered from the current documentation for the library version in use.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "ralph-loop": {
+    "id": "ralph-loop",
+    "title": "Ralph Loop",
+    "label": "Sample output",
+    "caption": "One prompt repeated in a loop until a finish condition or an iteration limit is reached.",
+    "sampleSrc": "assets/previews/ralph-loop-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/ralph-loop-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Ralph Loop. One prompt repeated in a loop until a finish condition or an iteration limit is reached.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "spec-kit": {
+    "id": "spec-kit",
+    "title": "Spec Kit",
+    "label": "Sample output",
+    "caption": "A feature moving from a written spec to a plan, a task list and an implementation.",
+    "sampleSrc": "assets/previews/spec-kit-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/spec-kit-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Spec Kit. A feature moving from a written spec to a plan, a task list and an implementation.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",

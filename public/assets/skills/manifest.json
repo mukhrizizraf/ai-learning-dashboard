@@ -966,5 +966,38 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "3c2941bd84f50e1694dce9ebd3fe30ad119970cd006a06a42543c73a3b5ac6c3"
+  },
+  {
+    "id": "context7",
+    "title": "Context7",
+    "category": "coding",
+    "png": "context7.png",
+    "webp": "context7.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "7529a42a0a534ee5e3b4c1dfacfb310b50b9cca0d3ee3536dd15a5dca3c69dfd"
+  },
+  {
+    "id": "ralph-loop",
+    "title": "Ralph Loop",
+    "category": "coding",
+    "png": "ralph-loop.png",
+    "webp": "ralph-loop.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "4d84b18123dc9cdaf107275b02734842067d204207e8f0e6d8fac666c7fb4dbf"
+  },
+  {
+    "id": "spec-kit",
+    "title": "Spec Kit",
+    "category": "coding",
+    "png": "spec-kit.png",
+    "webp": "spec-kit.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "079ceebf6eebc7f7756e579e1fad4b59deae8e4d26fadab90f057200408616e7"
   }
 ]
