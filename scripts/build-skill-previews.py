@@ -62,6 +62,11 @@ GROUPS = {
     'catalog': 'awesome-llm-apps',
     'deploy': 'vercel-plugin',
     'styles': 'animation-styles',
+    'kw-bluf': 'bluf',
+    'kw-mece': 'mece',
+    'kw-premortem': 'premortem',
+    'kw-rubric': 'rubric',
+    'kw-factcheck': 'factcheck',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -114,6 +119,11 @@ CAPTIONS = {
     'catalog': 'A library of agent, RAG and skill examples to browse, copy and run.',
     'deploy': 'A project moving from a plan to a preview deployment and then to production.',
     'styles': 'A list of animation styles to choose from, so one idea can be tried in several looks.',
+    'kw-bluf': 'A question answered with the bottom line first, followed by the short reasons.',
+    'kw-mece': 'An answer split into separate reasons that do not overlap and leave nothing out.',
+    'kw-premortem': 'A plan imagined as already failed, with the likely causes listed.',
+    'kw-rubric': 'A draft scored on clear criteria, with the weakest part marked.',
+    'kw-factcheck': 'A text broken into claims, each marked as checked or not sure.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -280,6 +290,16 @@ def make_body(skill, kind):
         return '<h1>From plan to live site</h1><div class="steps gap"><div class="step"><h3>Plan</h3><p class="small gap">What will change</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Preview</h3><p class="small gap">Check it first</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Live</h3><p class="small gap">Only after you agree</p></div></div>'
     if kind == 'styles':
         return '<h1>Name the style</h1><p class="gap">One idea, many looks.</p><div class="gap"><span class="pill" style="margin:0 10px 12px 0">Particles</span><span class="pill" style="margin:0 10px 12px 0">Liquid morph</span><span class="pill" style="margin:0 10px 12px 0">Neon glow</span><span class="pill" style="margin:0 10px 12px 0">Y2K chrome</span><span class="pill" style="margin:0 10px 12px 0">Kinetic type</span><span class="pill" style="margin:0 10px 12px 0">Paper cutout</span><span class="pill" style="margin:0 10px 12px 0">Isometric</span><span class="pill" style="margin:0 10px 12px 0">Pixel art</span><span class="pill" style="margin:0 10px 12px 0">Blueprint</span><span class="pill" style="margin:0 10px 12px 0">Art deco</span></div><div class="panel gap"><h3>Next step</h3><p class="gap">Pick a style and ask for your animation in it.</p></div>'
+    if kind == 'kw-bluf':
+        return '<h1>Answer first</h1><div class="panel gap"><span class="tag">Your question</span><h2 class="gap">Should we switch tools?</h2></div><div class="paper gap"><h3>Bottom line</h3><p class="gap">A short answer first, then the reasons.</p></div>'
+    if kind == 'kw-mece':
+        return '<h1>No overlap, nothing missing</h1><div class="row gap"><div class="panel"><h3>Reason 1</h3><p class="gap">Pipeline</p></div><div class="panel"><h3>Reason 2</h3><p class="gap">Conversion</p></div></div><div class="row gap"><div class="panel"><h3>Reason 3</h3><p class="gap">Pricing</p></div><div class="panel"><h3>Reason 4</h3><p class="gap">Retention</p></div></div>'
+    if kind == 'kw-premortem':
+        return '<h1>It is April. The launch failed.</h1><p class="gap">Here is why:</p><div class="stack gap"><div class="panel"><h3>1 &nbsp; Review delays</h3></div><div class="panel"><h3>2 &nbsp; Onboarding drop-off</h3></div><div class="panel"><h3>3 &nbsp; Servers under load</h3></div></div>'
+    if kind == 'kw-rubric':
+        return '<h1>Score each part</h1><div class="row gap"><div class="panel"><h3>Clarity</h3></div><div class="panel"><h3>Hook</h3></div></div><div class="row gap"><div class="panel"><h3>Proof</h3></div><div class="panel"><h3>Call to action</h3></div></div><div class="panel gap"><h3>Weakest part</h3><p class="gap">Marked, so you know what to fix first.</p></div>'
+    if kind == 'kw-factcheck':
+        return '<h1>Check each claim</h1><div class="stack gap"><div class="panel"><h3>Claim 1 &nbsp; &#10003; Checked</h3></div><div class="panel"><h3>Claim 2 &nbsp; ! Not sure</h3></div><div class="panel"><h3>Claim 3 &nbsp; &#10003; Checked</h3></div><div class="panel"><h3>Claim 4 &nbsp; ! Not sure</h3></div></div>'
     raise ValueError(kind)
 
 

@@ -1032,5 +1032,60 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "d2b5971c563205c59e5d5e67d30c66fdd02ac6fbc6db04c25b28a140503800fd"
+  },
+  {
+    "id": "bluf",
+    "title": "BLUF",
+    "category": "writing",
+    "png": "bluf.png",
+    "webp": "bluf.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "d8653bd04db965e142a9fc31e4ec0d26a43930dc003ba17ca409d3ef4b24e808"
+  },
+  {
+    "id": "mece",
+    "title": "MECE",
+    "category": "writing",
+    "png": "mece.png",
+    "webp": "mece.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "39f9cbec493d56443597aff49994a3b9c80c69ffb3b7fa462d1ffd1ef5932528"
+  },
+  {
+    "id": "premortem",
+    "title": "Premortem",
+    "category": "writing",
+    "png": "premortem.png",
+    "webp": "premortem.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "91ff9dae002f908937ca11e6e9f58f250b1ddc55a8998dc8517be796b2a7328e"
+  },
+  {
+    "id": "rubric",
+    "title": "Rubric",
+    "category": "writing",
+    "png": "rubric.png",
+    "webp": "rubric.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "8902097c5a1d909e158f04c72129886f43d4525e8611f617d7bbb5206a60d38a"
+  },
+  {
+    "id": "factcheck",
+    "title": "Factcheck",
+    "category": "writing",
+    "png": "factcheck.png",
+    "webp": "factcheck.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "08e30f6a2740c05df0dcee857e2f19eb4e3e13ab64744fe4fe9f8dcf06d89f72"
   }
 ]

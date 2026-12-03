@@ -1553,6 +1553,86 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "bluf": {
+    "id": "bluf",
+    "title": "BLUF",
+    "label": "Sample output",
+    "caption": "A question answered with the bottom line first, followed by the short reasons.",
+    "sampleSrc": "assets/previews/bluf-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/bluf-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for BLUF. A question answered with the bottom line first, followed by the short reasons.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "mece": {
+    "id": "mece",
+    "title": "MECE",
+    "label": "Sample output",
+    "caption": "An answer split into separate reasons that do not overlap and leave nothing out.",
+    "sampleSrc": "assets/previews/mece-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/mece-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for MECE. An answer split into separate reasons that do not overlap and leave nothing out.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "premortem": {
+    "id": "premortem",
+    "title": "Premortem",
+    "label": "Sample output",
+    "caption": "A plan imagined as already failed, with the likely causes listed.",
+    "sampleSrc": "assets/previews/premortem-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/premortem-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Premortem. A plan imagined as already failed, with the likely causes listed.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "rubric": {
+    "id": "rubric",
+    "title": "Rubric",
+    "label": "Sample output",
+    "caption": "A draft scored on clear criteria, with the weakest part marked.",
+    "sampleSrc": "assets/previews/rubric-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/rubric-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Rubric. A draft scored on clear criteria, with the weakest part marked.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "factcheck": {
+    "id": "factcheck",
+    "title": "Factcheck",
+    "label": "Sample output",
+    "caption": "A text broken into claims, each marked as checked or not sure.",
+    "sampleSrc": "assets/previews/factcheck-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/factcheck-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Factcheck. A text broken into claims, each marked as checked or not sure.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
