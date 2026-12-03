@@ -845,5 +845,82 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "9446726f943addf8d907a0028c135e77b18d14e197503c12084a61a1eb64c0e4"
+  },
+  {
+    "id": "gstack",
+    "title": "gstack",
+    "category": "coding",
+    "png": "gstack.png",
+    "webp": "gstack.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "1a1606119013194e50434f82caecf1941ca88201b6b29c48239a012cc7bc9f2a"
+  },
+  {
+    "id": "caveman",
+    "title": "Caveman",
+    "category": "workflow",
+    "png": "caveman.png",
+    "webp": "caveman.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "a11406243c5386f43412140adcbc16a60ca1bf9849e110e1b5e0497ecd235458"
+  },
+  {
+    "id": "i-have-adhd",
+    "title": "I Have ADHD",
+    "category": "workflow",
+    "png": "i-have-adhd.png",
+    "webp": "i-have-adhd.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "fd5a875b53687935598df266e17642247c216277826a45811437278fa429167c"
+  },
+  {
+    "id": "agent-browser",
+    "title": "Agent Browser",
+    "category": "coding",
+    "png": "agent-browser.png",
+    "webp": "agent-browser.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "ba6782f335635897ac617263a530772c38cccfb2f5b898288513690ce60d2e54"
+  },
+  {
+    "id": "claude-hud",
+    "title": "Claude HUD",
+    "category": "coding",
+    "png": "claude-hud.png",
+    "webp": "claude-hud.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "14b572352a6fadf94a356552fc25c2fc834e81dfb58ea8aeae05f1c20a558fe0"
+  },
+  {
+    "id": "marketingskills",
+    "title": "Marketing Skills",
+    "category": "writing",
+    "png": "marketingskills.png",
+    "webp": "marketingskills.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "00c437ba5cd459197c78920a538d35dcf96ec048f7f991e8e40de8cacd8d47ff"
+  },
+  {
+    "id": "find-skills",
+    "title": "Find Skills",
+    "category": "workflow",
+    "png": "find-skills.png",
+    "webp": "find-skills.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "2af694d1b7bd6eee418d5740b282509672b5c8f04ec19f9e84b59755dd002dd3"
   }
 ]

@@ -22,7 +22,7 @@ GROUPS = {
     'motion': 'motion-design animate animation-vocabulary find-animation-opportunities review-animations improve-animations animation-performance gsap prompt-motion-design-ideas',
     'three': 'threejs',
     'video': 'slack-gif-creator hyperframes remotion-best-practices lemo-opuscar slideshow',
-    'rewrite': 'humanizer',
+    'rewrite': 'humanizer caveman i-have-adhd',
     'research': 'deep-research llm-council last30days',
     'paper': 'econ-write academic-paper-writer',
     'document': 'doc-coauthoring docx',
@@ -30,8 +30,8 @@ GROUPS = {
     'slides': 'pptx',
     'sheet': 'xlsx',
     'pdf': 'pdf',
-    'workflow': 'superpowers engineering claudex-loop claudex-route',
-    'test': 'webapp-testing playwright-mcp',
+    'workflow': 'superpowers engineering claudex-loop claudex-route gstack',
+    'test': 'webapp-testing playwright-mcp agent-browser',
     'connector': 'mcp-builder',
     'skill': 'skill-creator',
     'video-read': 'tiktok-reader watch',
@@ -49,6 +49,9 @@ GROUPS = {
     'research-router': 'auto-empirical-research-skills',
     'investigation': 'epistemic-deconstructor',
     'harness': 'harness2',
+    'status': 'claude-hud',
+    'marketing': 'marketingskills',
+    'finder': 'find-skills',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -88,6 +91,9 @@ CAPTIONS = {
     'research-router': 'A research question is matched to a suitable skill, whose instructions are loaded before any analysis runs.',
     'investigation': 'Competing explanations are tested against observations, with evidence, remaining uncertainty and the next useful test recorded.',
     'harness': 'A benchmark run comparing a baseline agent setup with an edited one on the same tasks.',
+    'status': 'A status view showing context use, running tools and agents.',
+    'marketing': 'A marketing plan broken into conversion, copy and search changes.',
+    'finder': 'A request is matched to existing skills, which are compared before anything is installed.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -110,6 +116,7 @@ SPECIAL = {
     'watch': ('Understand a video', 'A frame at 00:08', 'Transcript', 'Main points'),
     'python-panel-data': ('Panel-data analysis', 'Data checks', 'Model', 'Results'),
     'harness2': ('Compare agent setups', 'Baseline', 'Edited setup', 'Result'),
+    'gstack': ('Plan, review, ship', 'Plan', 'Review', 'Ship'),
 }
 KINDS = {ident: kind for kind, values in GROUPS.items() for ident in values.split()}
 ESC = lambda value: html.escape(str(value), quote=True)
@@ -227,6 +234,12 @@ def make_body(skill, kind):
         return '<h1>From research data to a paper</h1><div class="steps gap"><div class="step"><h3>Data checks</h3><p class="small gap">IDs, merges, sample log</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Analysis</h3><p class="small gap">Design, model, inference</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Report</h3><p class="small gap">Tables, figures, slides</p></div></div><div class="row gap"><div class="paper"><h3>Decisions log</h3><p class="gap">Unit of observation<br>Treatment definition<br>Clustering level</p></div><div class="panel"><h3>Illustrative table layout</h3><table><tr><th>Term</th><th>Estimate</th></tr><tr><td>Treatment</td><td>+0.12</td></tr><tr><td>Standard error</td><td>0.04</td></tr></table></div></div>'
     if kind == 'harness':
         return '<h1>Compare two agent setups</h1><div class="row gap"><div class="panel"><h3>Baseline setup</h3><p class="gap">Same tasks, original prompts and tools.</p><p class="gap">Score: to be measured</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>Edited setup</h3><p class="gap">Same tasks, one harness change.</p><p class="gap">Score: to be measured</p></div></div><div class="panel gap"><h3>Next step</h3><p class="gap">Keep the edit if the gain holds on a second run.</p></div>'
+    if kind == 'status':
+        return '<h1>See what Claude is doing</h1><div class="row gap"><div class="panel"><h3>Context</h3><p class="gap">How full the session is</p></div><div class="panel"><h3>Tools</h3><p class="gap">What is running now</p></div><div class="panel"><h3>Agents</h3><p class="gap">Helpers and their tasks</p></div></div>'
+    if kind == 'marketing':
+        return '<h1>From goal to campaign</h1><div class="row gap"><div class="panel"><h3>Conversion</h3><p class="gap">Page and signup improvements</p></div><div class="panel"><h3>Copy</h3><p class="gap">Clear headlines and calls to action</p></div><div class="panel"><h3>Search</h3><p class="gap">Keywords and page structure</p></div></div><div class="panel gap"><h3>Next step</h3><p class="gap">Pick one change and test it.</p></div>'
+    if kind == 'finder':
+        return '<h1>Find the right skill</h1><div class="panel gap"><span class="tag">Your request</span><h2 class="gap">Turn my notes into slides</h2></div><div class="steps gap"><div class="step"><h3>Search</h3><p class="small gap">Look up matching skills</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Compare</h3><p class="small gap">Read what each does</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Install</h3><p class="small gap">Only after you agree</p></div></div>'
     raise ValueError(kind)
 
 

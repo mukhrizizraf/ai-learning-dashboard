@@ -78,7 +78,14 @@
   "econ-agent-skills",
   "auto-empirical-research-skills",
   "epistemic-deconstructor",
-  "harness2"
+  "harness2",
+  "gstack",
+  "caveman",
+  "i-have-adhd",
+  "agent-browser",
+  "claude-hud",
+  "marketingskills",
+  "find-skills"
 ]);
   const known = new Set(ids);
   const src = (id, format = 'webp') => known.has(id) && ['webp', 'png'].includes(format) ? './assets/skills/' + id + '.' + format : '';

@@ -1281,6 +1281,118 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "gstack": {
+    "id": "gstack",
+    "title": "gstack",
+    "label": "Sample output",
+    "caption": "A plan moving through implementation and independent checks.",
+    "sampleSrc": "assets/previews/gstack-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/gstack-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for gstack. A plan moving through implementation and independent checks.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "caveman": {
+    "id": "caveman",
+    "title": "Caveman",
+    "label": "Sample output",
+    "caption": "A wordy paragraph rewritten into direct, natural language.",
+    "sampleSrc": "assets/previews/caveman-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/caveman-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Caveman. A wordy paragraph rewritten into direct, natural language.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "i-have-adhd": {
+    "id": "i-have-adhd",
+    "title": "I Have ADHD",
+    "label": "Sample output",
+    "caption": "A wordy paragraph rewritten into direct, natural language.",
+    "sampleSrc": "assets/previews/i-have-adhd-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/i-have-adhd-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for I Have ADHD. A wordy paragraph rewritten into direct, natural language.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "agent-browser": {
+    "id": "agent-browser",
+    "title": "Agent Browser",
+    "label": "Sample output",
+    "caption": "A browser check that records what was tested and what needs attention.",
+    "sampleSrc": "assets/previews/agent-browser-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/agent-browser-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Agent Browser. A browser check that records what was tested and what needs attention.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "claude-hud": {
+    "id": "claude-hud",
+    "title": "Claude HUD",
+    "label": "Sample output",
+    "caption": "A status view showing context use, running tools and agents.",
+    "sampleSrc": "assets/previews/claude-hud-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/claude-hud-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Claude HUD. A status view showing context use, running tools and agents.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketingskills": {
+    "id": "marketingskills",
+    "title": "Marketing Skills",
+    "label": "Sample output",
+    "caption": "A marketing plan broken into conversion, copy and search changes.",
+    "sampleSrc": "assets/previews/marketingskills-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/marketingskills-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Marketing Skills. A marketing plan broken into conversion, copy and search changes.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "find-skills": {
+    "id": "find-skills",
+    "title": "Find Skills",
+    "label": "Sample output",
+    "caption": "A request is matched to existing skills, which are compared before anything is installed.",
+    "sampleSrc": "assets/previews/find-skills-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/find-skills-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Find Skills. A request is matched to existing skills, which are compared before anything is installed.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
