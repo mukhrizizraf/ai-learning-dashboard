@@ -1021,5 +1021,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "2bb67ca90e8e93c945a71eaaf67145621a3c344ae3720e958afb708348af5d90"
+  },
+  {
+    "id": "animation-styles",
+    "title": "Animation Styles",
+    "category": "motion",
+    "png": "animation-styles.png",
+    "webp": "animation-styles.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "d2b5971c563205c59e5d5e67d30c66fdd02ac6fbc6db04c25b28a140503800fd"
   }
 ]

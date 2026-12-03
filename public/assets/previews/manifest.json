@@ -1537,6 +1537,22 @@
     ]
   },
   {
+    "id": "animation-styles",
+    "title": "Animation Styles",
+    "label": "Sample output",
+    "caption": "A list of animation styles to choose from, so one idea can be tried in several looks.",
+    "sampleSrc": "assets/previews/animation-styles-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/animation-styles-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Animation Styles. A list of animation styles to choose from, so one idea can be tried in several looks.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
     "label": "Sample output",

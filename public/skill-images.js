@@ -94,7 +94,8 @@
   "ralph-loop",
   "spec-kit",
   "awesome-llm-apps",
-  "vercel-plugin"
+  "vercel-plugin",
+  "animation-styles"
 ]);
   const known = new Set(ids);
   const src = (id, format = 'webp') => known.has(id) && ['webp', 'png'].includes(format) ? './assets/skills/' + id + '.' + format : '';

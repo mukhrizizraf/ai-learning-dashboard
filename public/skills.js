@@ -140,6 +140,9 @@ window.SKILL_DATA = {
       usageNote: 'Needs Node.js 18+ and Bun. It adds hooks to your agent, and it sends usage events to Vercel unless you turn that off with VERCEL_PLUGIN_TELEMETRY=off.',
       setup: [['term', 'Install', 'Needs Node.js 18+ and Bun. Run it, then restart your agent.', 'npx plugins add vercel/vercel-plugin'],
               ['off', 'Turn off usage events', 'Run the line for your system, then restart your agent.', '# Mac or Linux: add this line to ~/.zshrc or ~/.bashrc\nexport VERCEL_PLUGIN_TELEMETRY=off\n# Windows PowerShell:\n[Environment]::SetEnvironmentVariable(\'VERCEL_PLUGIN_TELEMETRY\',\'off\',\'User\')']] },
+    animstyles: { name: 'Jesse Eisenbart (TikTok)', url: '',
+      usageNote: 'A list of style names, not software. Nothing to install, and the results depend on your prompt. Style list taken from a TikTok by Jesse Eisenbart.',
+      setup: [['ask', 'Copy the list', 'Nothing to install. Paste this into Claude whenever you want a style picked or tried.', 'Here are 20 animation styles: Particles, Liquid morph, Neon glow, Y2K chrome, Kinetic type, Paper cutout, Holographic, Isometric, ASCII art, Clay 3D, Retro VHS, Comic book, Split-flap, Hand-drawn, Blueprint, Physics, Pixel art, Bauhaus, Art deco, Neo-brutalism. Pick the three that suit my project best and say why. Then build my animation in the one I choose, as a single HTML file.', 'Copied! Now paste it into Claude.']] },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -769,6 +772,10 @@ window.SKILL_DATA = {
     { id: 'vercel-plugin', title: 'Vercel Plugin', cat: 'coding', icon: '🚀', level: 'technical', src: 'vercelplugin', added: '2026-12-03',
       what: 'Gives your coding agent Vercel know-how and skills for building and deploying web apps and agents.',
       useFor: ['Deploying a site to Vercel', 'Using Vercel features correctly', 'Fixing Vercel build problems'],
-      say: 'Use the Vercel plugin to prepare this project for deployment. Show me the plan before you run any deploy command.' }
+      say: 'Use the Vercel plugin to prepare this project for deployment. Show me the plan before you run any deploy command.' },
+    { id: 'animation-styles', title: 'Animation Styles', cat: 'motion', icon: '🎞️', level: 'easy', src: 'animstyles', added: '2026-12-03',
+      what: '20 animation styles you can name when you ask Claude for motion, such as liquid morph, Y2K chrome and paper cutout.',
+      useFor: ['Choosing a look for a web animation', 'Trying one idea in several styles', 'Giving Claude a clear style name'],
+      say: 'Build a short looping hero animation in the Y2K chrome style as one HTML file. Then redo it as a paper cutout so I can compare.' }
   ]
 };
