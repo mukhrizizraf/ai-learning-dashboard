@@ -1393,6 +1393,70 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "chief-of-staff": {
+    "id": "chief-of-staff",
+    "title": "Chief of Staff",
+    "label": "Sample output",
+    "caption": "Tasks are handed to background helpers, and what they learn is saved in a dated wiki.",
+    "sampleSrc": "assets/previews/chief-of-staff-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/chief-of-staff-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Chief of Staff. Tasks are handed to background helpers, and what they learn is saved in a dated wiki.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "teach": {
+    "id": "teach",
+    "title": "Teach",
+    "label": "Sample output",
+    "caption": "A learning goal turned into lessons and notes that carry over between sessions.",
+    "sampleSrc": "assets/previews/teach-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/teach-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Teach. A learning goal turned into lessons and notes that carry over between sessions.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "anatomy": {
+    "id": "anatomy",
+    "title": "Anatomy",
+    "label": "Sample output",
+    "caption": "An idea shown as an interactive machine with parts that respond to clicks.",
+    "sampleSrc": "assets/previews/anatomy-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/anatomy-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Anatomy. An idea shown as an interactive machine with parts that respond to clicks.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "marketing-psychology": {
+    "id": "marketing-psychology",
+    "title": "Marketing Psychology",
+    "label": "Sample output",
+    "caption": "Common buying biases explained, with a check that the tactic is honest.",
+    "sampleSrc": "assets/previews/marketing-psychology-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/marketing-psychology-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Marketing Psychology. Common buying biases explained, with a check that the tactic is honest.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",

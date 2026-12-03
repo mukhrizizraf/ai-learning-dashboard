@@ -52,6 +52,10 @@ GROUPS = {
     'status': 'claude-hud',
     'marketing': 'marketingskills',
     'finder': 'find-skills',
+    'delegate': 'chief-of-staff',
+    'tutor': 'teach',
+    'machine': 'anatomy',
+    'psychology': 'marketing-psychology',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -94,6 +98,10 @@ CAPTIONS = {
     'status': 'A status view showing context use, running tools and agents.',
     'marketing': 'A marketing plan broken into conversion, copy and search changes.',
     'finder': 'A request is matched to existing skills, which are compared before anything is installed.',
+    'delegate': 'Tasks are handed to background helpers, and what they learn is saved in a dated wiki.',
+    'tutor': 'A learning goal turned into lessons and notes that carry over between sessions.',
+    'machine': 'An idea shown as an interactive machine with parts that respond to clicks.',
+    'psychology': 'Common buying biases explained, with a check that the tactic is honest.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -240,6 +248,14 @@ def make_body(skill, kind):
         return '<h1>From goal to campaign</h1><div class="row gap"><div class="panel"><h3>Conversion</h3><p class="gap">Page and signup improvements</p></div><div class="panel"><h3>Copy</h3><p class="gap">Clear headlines and calls to action</p></div><div class="panel"><h3>Search</h3><p class="gap">Keywords and page structure</p></div></div><div class="panel gap"><h3>Next step</h3><p class="gap">Pick one change and test it.</p></div>'
     if kind == 'finder':
         return '<h1>Find the right skill</h1><div class="panel gap"><span class="tag">Your request</span><h2 class="gap">Turn my notes into slides</h2></div><div class="steps gap"><div class="step"><h3>Search</h3><p class="small gap">Look up matching skills</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Compare</h3><p class="small gap">Read what each does</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Install</h3><p class="small gap">Only after you agree</p></div></div>'
+    if kind == 'delegate':
+        return '<h1>Delegate, then remember</h1><div class="row gap"><div class="stack"><div class="panel"><h3>Helper 1</h3><p class="gap">Researches one task</p></div><div class="panel"><h3>Helper 2</h3><p class="gap">Works on another task</p></div></div><div class="paper"><h3>Dated wiki</h3><p class="gap">What each helper learned, ready for the next session.</p></div></div>'
+    if kind == 'tutor':
+        return '<h1>Learn it over several sessions</h1><div class="steps gap"><div class="step"><h3>Goal</h3><p class="small gap">Why you want to learn it</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Lesson</h3><p class="small gap">One step at a time</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Notes</h3><p class="small gap">Saved for next time</p></div></div>'
+    if kind == 'machine':
+        return '<h1>An idea, built as a machine</h1><div class="row gap"><div class="panel"><h3>Your idea</h3><p class="gap">How a rate limiter works</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>Interactive figure</h3><p class="gap">Parts that move and respond to clicks</p></div></div>'
+    if kind == 'psychology':
+        return '<h1>Why people choose</h1><div class="row gap"><div class="panel"><h3>Anchoring</h3><p class="gap">The first number shapes the rest</p></div><div class="panel"><h3>Social proof</h3><p class="gap">People follow other people</p></div><div class="panel"><h3>Scarcity</h3><p class="gap">Limited things feel valuable</p></div></div><div class="panel gap"><h3>Check</h3><p class="gap">Is the tactic honest?</p></div>'
     raise ValueError(kind)
 
 

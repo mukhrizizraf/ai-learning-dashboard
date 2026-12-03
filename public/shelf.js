@@ -29,6 +29,8 @@
   const cats = Object.fromEntries(D.categories.map(c => [c.id, c]));
   const collections = D.collections || [];
   const isNew = s => s.added && (Date.now() - new Date(s.added + 'T00:00:00').getTime()) < 30 * 864e5;
+  // '3 Dec' (the year only when it is not this year); '' when a skill has no recorded date.
+  const dateText = s => { if (!s.added) return ''; const d = new Date(s.added + 'T00:00:00'); const o = { day: 'numeric', month: 'short' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-GB', o); };
   const skills = [...D.skills].sort((a, b) => (isNew(b) ? 1 : 0) - (isNew(a) ? 1 : 0));
   const items = [...collections, ...skills];
   const searchAliases = {
@@ -162,7 +164,7 @@
     prevC2 = prevC; prevC = c; groupC[i] = c; coverOf.set(s.id, c);
     return `<li style="--i:${i};--c:${c}"><button class="row book${DARK.has(c) ? ' dark' : ''}${c === '#1d1d1f' ? ' black' : ''}" type="button" data-skill="${esc(s.id)}" aria-label="${esc(s.title)} ${isNew(s) ? 'New · ' : ''}${esc(levelLabel(s))}. ${esc(s.what)}">
       <span class="badge skill-badge" aria-hidden="true">${window.SkillImages?.markup(s.id) || svg(glyphFor(s), 24)}</span>
-      <span class="lbl"><span class="row-name">${esc(s.title)}</span> <span class="row-meta">${isNew(s) ? '<b class="new">New</b> · ' : ''}${esc(levelLabel(s))}</span></span></button></li>`;
+      <span class="lbl"><span class="row-name">${esc(s.title)}</span> <span class="row-meta">${isNew(s) ? '<b class="new">New</b> · ' : ''}${esc(levelLabel(s))}</span>${s.added ? `<span class="row-date">Added ${esc(dateText(s))}</span>` : ''}</span></button></li>`;
   }
   const miniBook = s => `<span class="mini-book" style="--c:${coverOf.get(s.id) || COVERS[0]}" aria-hidden="true"><span>${window.SkillImages?.markup(s.id, false) || svg(glyphFor(s), 19)}</span></span>`;
   function renderShelf() {
@@ -352,7 +354,7 @@
     $('#detail').dataset.cat = s.cat;
     { const c = ShelfToys.color(s.id); $('#detail').style.setProperty('--a', c.a); $('#detail').style.setProperty('--b', c.b); }
     $('#detail-body').innerHTML = `<div class="sheet">
-      <div class="sheet-top">${miniBook(s)}<div><h2 id="d-title">${esc(s.title)}</h2><p class="sheet-sub">${esc(cats[s.cat].label)}, ${esc(D.levels[s.level].label.toLowerCase())}, from ${esc(src.name)}${isNew(s) ? ', new this month' : ''}</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
+      <div class="sheet-top">${miniBook(s)}<div><h2 id="d-title">${esc(s.title)}</h2><p class="sheet-sub">${esc(cats[s.cat].label)}, ${esc(D.levels[s.level].label.toLowerCase())}, from ${esc(src.name)}${isNew(s) ? ', new this month' : ''}${s.added ? `, added ${esc(dateText(s))}` : ''}</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
       <p class="lead">${esc(s.what)}</p>
       ${window.SkillPreviews?.markup(s.id) || ''}
       <h3>Best for</h3><ul class="uses">${s.useFor.map(u => `<li>${esc(u)}</li>`).join('')}</ul>

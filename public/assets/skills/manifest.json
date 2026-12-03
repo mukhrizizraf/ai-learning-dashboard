@@ -922,5 +922,49 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "2af694d1b7bd6eee418d5740b282509672b5c8f04ec19f9e84b59755dd002dd3"
+  },
+  {
+    "id": "chief-of-staff",
+    "title": "Chief of Staff",
+    "category": "workflow",
+    "png": "chief-of-staff.png",
+    "webp": "chief-of-staff.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "79795e7a16258913478b60c8e4a4d551ee8b0320d26c52fbb0294c4eed9c27fd"
+  },
+  {
+    "id": "teach",
+    "title": "Teach",
+    "category": "workflow",
+    "png": "teach.png",
+    "webp": "teach.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "b3c0245155a3d4bfb9dc912263debef1e09b23ca721ecf4080c9b64c70c96368"
+  },
+  {
+    "id": "anatomy",
+    "title": "Anatomy",
+    "category": "design",
+    "png": "anatomy.png",
+    "webp": "anatomy.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "237591b85ef301e62d8e04f628c4be234702bc6e298df7551c15301906e84e0b"
+  },
+  {
+    "id": "marketing-psychology",
+    "title": "Marketing Psychology",
+    "category": "writing",
+    "png": "marketing-psychology.png",
+    "webp": "marketing-psychology.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "3c2941bd84f50e1694dce9ebd3fe30ad119970cd006a06a42543c73a3b5ac6c3"
   }
 ]
