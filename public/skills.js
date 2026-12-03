@@ -158,6 +158,15 @@ window.SKILL_DATA = {
     kwfactcheck: { name: 'George Automates (TikTok)', url: '',
       usageNote: 'Not a hidden command: Claude checks from what it knows unless web search is on, so confirm anything that matters. Claude reads the word as a request for that shape of answer. Idea from a TikTok by George Automates.',
       setup: [['ask', 'Copy the prompt', 'Nothing to install. Paste it into Claude and replace the example with your own text.', 'FACTCHECK my blog post before I publish. [paste your post]', 'Copied! Now paste it into Claude.']] },
+    claudeloopssrc: { name: 'Ben Gusberg (TikTok)', url: '',
+      usageNote: 'Not an install. Loops are four ways of running Claude Code, explained in Anthropic\'s guide Getting started with loops. /loop runs on your computer and stops if you turn it off. /schedule is a research preview. Loops can use a lot of your usage, so always set a stop rule. Idea from a TikTok by Ben Gusberg.',
+      setup: [['goal', 'Goal loop', 'Needs Claude Code. Claude keeps working until the goal is met or it runs out of tries. Change the goal to your own.', '/goal get the homepage Lighthouse score to 90 or above, stop after 5 tries', 'Copied! Now paste it into Claude Code.'],
+              ['loop', 'Time loop', 'Needs Claude Code. Runs again and again on a timer while your computer is on. Example only: change the time and the job.', '/loop 10m check if the build is failing and tell me why', 'Copied! Now paste it into Claude Code.'],
+              ['schedule', 'Cloud routine', 'Needs Claude Code. Moves the job to the cloud so it runs when your computer is off. Research preview: type it and follow the questions.', '/schedule', 'Copied! Now paste it into Claude Code.']] },
+    iphonewidgetsrc: { name: 'Ben Gusberg (TikTok)', url: '',
+      usageNote: 'Needs the free Scriptable app on your iPhone (App Store). Claude designs the widget first, then writes the script. The temperature needs a weather service, so ask Claude to add one and check the result on your phone. Idea from a TikTok by Ben Gusberg.',
+      setup: [['design', '1 Design it', 'Paste this into Claude. Change the name, city and wording to yours. It shows three styles to choose from.', 'Design a small square iPhone Home Screen widget called Blunt Weather for NYC. No forecast, just one big bold line telling me what to do, plus a matching emoji, like "🧥 Wear the big coat." Put the temperature and "NYC" small underneath.\n\nIt\'ll be built in Scriptable, so use only text, emoji, and a solid or gradient background.\n\nShow me 3 different styles, each on an iPhone Home Screen, in a cold-day and a rainy-day version.', 'Copied! Now paste it into Claude.'],
+              ['script', '2 Get the script', 'After you pick a style, paste this. Then copy the script into a new script in Scriptable, run it, and add a Scriptable widget to your Home Screen.', 'I like style 2. Write the Scriptable script for it. Get the temperature from a free weather service that needs no API key, and tell me where to paste the script.', 'Copied! Now paste it into Claude.']] },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -811,6 +820,14 @@ window.SKILL_DATA = {
     { id: 'factcheck', title: 'Factcheck', cat: 'writing', icon: '🔍', level: 'easy', src: 'kwfactcheck', added: '2026-12-03',
       what: 'Type FACTCHECK before a text and Claude checks each factual claim and flags the ones it is unsure about.',
       useFor: ['Blog posts before you publish', 'Checking numbers and quotes', 'Spotting claims that need a source'],
-      say: 'FACTCHECK my blog post before I publish. [paste your post]' }
+      say: 'FACTCHECK my blog post before I publish. [paste your post]' },
+    { id: 'claude-loops', title: 'Claude Loops', cat: 'workflow', icon: '🔁', level: 'medium', src: 'claudeloopssrc', added: '2026-12-04',
+      what: 'Four ways to make Claude Code keep working by itself: one prompt at a time, until a goal is met, on a timer, or on a schedule in the cloud.',
+      useFor: ['Fixing something until a check passes', 'Recurring jobs such as watching a build', 'Work that carries on while you are away'],
+      say: '/goal get the homepage Lighthouse score to 90 or above, stop after 5 tries' },
+    { id: 'iphone-widget', title: 'iPhone Widget', cat: 'design', icon: '📱', level: 'medium', src: 'iphonewidgetsrc', added: '2026-12-04',
+      what: 'Have Claude design a small iPhone Home Screen widget, pick a style, then write the Scriptable script that runs it.',
+      useFor: ['A one-line weather widget', 'A quote or reminder on your Home Screen', 'Trying widget styles before building'],
+      say: 'Design a small square iPhone Home Screen widget called Blunt Weather for NYC. No forecast, just one big bold line telling me what to do, plus a matching emoji, like "🧥 Wear the big coat." Put the temperature and "NYC" small underneath.\n\nIt\'ll be built in Scriptable, so use only text, emoji, and a solid or gradient background.\n\nShow me 3 different styles, each on an iPhone Home Screen, in a cold-day and a rainy-day version.' }
   ]
 };

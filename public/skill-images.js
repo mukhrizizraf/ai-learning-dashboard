@@ -100,7 +100,9 @@
   "mece",
   "premortem",
   "rubric",
-  "factcheck"
+  "factcheck",
+  "claude-loops",
+  "iphone-widget"
 ]);
   const known = new Set(ids);
   const src = (id, format = 'webp') => known.has(id) && ['webp', 'png'].includes(format) ? './assets/skills/' + id + '.' + format : '';

@@ -67,6 +67,8 @@ GROUPS = {
     'kw-premortem': 'premortem',
     'kw-rubric': 'rubric',
     'kw-factcheck': 'factcheck',
+    'loops': 'claude-loops',
+    'widget': 'iphone-widget',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -124,6 +126,8 @@ CAPTIONS = {
     'kw-premortem': 'A plan imagined as already failed, with the likely causes listed.',
     'kw-rubric': 'A draft scored on clear criteria, with the weakest part marked.',
     'kw-factcheck': 'A text broken into claims, each marked as checked or not sure.',
+    'loops': 'The four kinds of loop, each with when it starts and stops.',
+    'widget': 'A small widget showing one bold instruction with the temperature and city underneath.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -300,6 +304,10 @@ def make_body(skill, kind):
         return '<h1>Score each part</h1><div class="row gap"><div class="panel"><h3>Clarity</h3></div><div class="panel"><h3>Hook</h3></div></div><div class="row gap"><div class="panel"><h3>Proof</h3></div><div class="panel"><h3>Call to action</h3></div></div><div class="panel gap"><h3>Weakest part</h3><p class="gap">Marked, so you know what to fix first.</p></div>'
     if kind == 'kw-factcheck':
         return '<h1>Check each claim</h1><div class="stack gap"><div class="panel"><h3>Claim 1 &nbsp; &#10003; Checked</h3></div><div class="panel"><h3>Claim 2 &nbsp; ! Not sure</h3></div><div class="panel"><h3>Claim 3 &nbsp; &#10003; Checked</h3></div><div class="panel"><h3>Claim 4 &nbsp; ! Not sure</h3></div></div>'
+    if kind == 'loops':
+        return '<h1>Four kinds of loop</h1><div class="row gap"><div class="panel"><h3>Turn-based</h3><p class="small gap">Claude decides when it is done</p></div><div class="panel"><h3>Goal-based</h3><p class="small gap">Stops when the goal is met</p></div></div><div class="row gap"><div class="panel"><h3>Time-based</h3><p class="small gap">Repeats on a timer</p></div><div class="panel"><h3>Proactive</h3><p class="small gap">Runs on an event or schedule</p></div></div>'
+    if kind == 'widget':
+        return '<h1>One blunt line</h1><div class="row gap"><div class="panel"><h3>Cold day</h3><p class="gap">Wear the big coat.</p><p class="small gap">28&deg; &middot; NYC</p></div><div class="panel"><h3>Rainy day</h3><p class="gap">Bring an umbrella.</p><p class="small gap">54&deg; &middot; NYC</p></div></div>'
     raise ValueError(kind)
 
 

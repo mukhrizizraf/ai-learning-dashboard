@@ -1087,5 +1087,27 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "08e30f6a2740c05df0dcee857e2f19eb4e3e13ab64744fe4fe9f8dcf06d89f72"
+  },
+  {
+    "id": "claude-loops",
+    "title": "Claude Loops",
+    "category": "workflow",
+    "png": "claude-loops.png",
+    "webp": "claude-loops.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "5cc4daf014a8ffa0375984425f492191ee0dcaf1e3027a017a66d187a1b42c5f"
+  },
+  {
+    "id": "iphone-widget",
+    "title": "iPhone Widget",
+    "category": "design",
+    "png": "iphone-widget.png",
+    "webp": "iphone-widget.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "413af41f70b5dedcc1251c40674b06dcc93590a0da0364094d91c48eaea8e14f"
   }
 ]

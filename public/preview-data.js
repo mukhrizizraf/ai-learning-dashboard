@@ -1633,6 +1633,38 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "claude-loops": {
+    "id": "claude-loops",
+    "title": "Claude Loops",
+    "label": "Sample output",
+    "caption": "The four kinds of loop, each with when it starts and stops.",
+    "sampleSrc": "assets/previews/claude-loops-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/claude-loops-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Claude Loops. The four kinds of loop, each with when it starts and stops.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "iphone-widget": {
+    "id": "iphone-widget",
+    "title": "iPhone Widget",
+    "label": "Sample output",
+    "caption": "A small widget showing one bold instruction with the temperature and city underneath.",
+    "sampleSrc": "assets/previews/iphone-widget-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/iphone-widget-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for iPhone Widget. A small widget showing one bold instruction with the temperature and city underneath.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
