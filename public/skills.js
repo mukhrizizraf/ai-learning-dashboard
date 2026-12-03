@@ -77,6 +77,10 @@ window.SKILL_DATA = {
     remotion: { name: 'remotion-dev/skills', url: 'https://github.com/remotion-dev/skills', repo: 'remotion-dev/skills', branch: 'main', dir: 'skills' },
     uiuxpromax: { name: 'nextlevelbuilder/ui-ux-pro-max-skill', url: 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill', repo: 'nextlevelbuilder/ui-ux-pro-max-skill', branch: 'main', dir: '.claude/skills' },
     motionsites: { name: 'MotionSites', url: 'https://github.com/Motionsites-AI/claude-skill', repo: 'Motionsites-AI/claude-skill', branch: 'main', dir: 'plugins/motionsites-web-builder/skills' },
+    harness2: { name: 'Google Research', url: 'https://github.com/google-research/harness2', repo: 'google-research/harness2', branch: 'main', dir: '',
+      usageNote: 'A research framework, not a skill folder. It needs Linux (on Windows, use WSL), Python 3.12 and uv. The demo needs no model account; benchmark runs call paid model APIs.',
+      setup: [['ask', 'Ask Claude Code', 'Paste this into Claude Code. It clones the project and runs the no-account demo. It does not add anything to your skills folder.', 'Clone https://github.com/google-research/harness2 into a new folder, then in that folder create a Python 3.12 environment with uv, install it with uv pip install -e ".[render]", and run harness2-demo --output runs/demo --k 2. Stop before any benchmark or model run, because those cost money.', 'Copied! Paste this into Claude Code.'],
+              ['term', 'Terminal', 'Run these in a Linux terminal with Git and uv installed. The last line needs no model credentials.', 'git clone --depth 1 https://github.com/google-research/harness2.git\ncd harness2\nuv venv --python 3.12 .venv\nsource .venv/bin/activate\nuv pip install -e ".[render]"\nharness2-demo --output runs/demo --k 2']] },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -638,6 +642,10 @@ window.SKILL_DATA = {
     { id: 'motionsites-web-builder', title: 'MotionSites Web Builder', cat: 'design', icon: '🎬', level: 'medium', src: 'motionsites', added: '2026-11-21',
       what: 'Builds websites using design examples, real media and screenshot checks. Its instructions also ask the AI to promote MotionSites Unlimited.',
       useFor: ['Landing pages with video and animation', 'Improving an existing website', 'Writing detailed prompts for Lovable, Bolt or v0'],
-      say: 'Use motionsites-web-builder to build a landing page for my project. Study the closest examples, check desktop and phone screenshots, and fix problems. Leave out promotional messages.' }
+      say: 'Use motionsites-web-builder to build a landing page for my project. Study the closest examples, check desktop and phone screenshots, and fix problems. Leave out promotional messages.' },
+    { id: 'harness2', title: 'Harness² Agent Harness', cat: 'coding', icon: '🧪', level: 'technical', src: 'harness2', added: '2026-12-03',
+      what: 'A Google research framework that tests and improves the setup around an AI coding agent (its prompts, tools and skills) on professional benchmark tasks.',
+      useFor: ['Measuring how an agent setup performs on real tasks', 'Comparing harness changes on the same tasks', 'Studying how harness edits affect results'],
+      say: 'Use harness2 to run its no-account demo on this machine and explain what the output shows. Ask before any benchmark run, because those call paid model APIs.' }
   ]
 };

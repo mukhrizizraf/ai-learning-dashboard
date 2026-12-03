@@ -1265,6 +1265,22 @@
     "sourceImage": "https://raw.githubusercontent.com/Motionsites-AI/claude-skill/main/preview-media.jpg"
   },
   {
+    "id": "harness2",
+    "title": "Harness² Agent Harness",
+    "label": "Sample output",
+    "caption": "A benchmark run comparing a baseline agent setup with an edited one on the same tasks.",
+    "sampleSrc": "assets/previews/harness2-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/harness2-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Harness² Agent Harness. A benchmark run comparing a baseline agent setup with an edited one on the same tasks.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
     "label": "Sample output",

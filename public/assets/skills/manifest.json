@@ -834,5 +834,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "592cc20b8c36c17f2da423de1bb0d107ad41e2cdbaf3770dda70591efbc74b6f"
+  },
+  {
+    "id": "harness2",
+    "title": "Harness² Agent Harness",
+    "category": "coding",
+    "png": "harness2.png",
+    "webp": "harness2.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "9446726f943addf8d907a0028c135e77b18d14e197503c12084a61a1eb64c0e4"
   }
 ]

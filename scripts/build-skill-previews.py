@@ -48,6 +48,7 @@ GROUPS = {
     'econ': 'econ-agent-skills',
     'research-router': 'auto-empirical-research-skills',
     'investigation': 'epistemic-deconstructor',
+    'harness': 'harness2',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -86,6 +87,7 @@ CAPTIONS = {
     'econ': 'A research workflow linking data checks, estimation and written results.',
     'research-router': 'A research question is matched to a suitable skill, whose instructions are loaded before any analysis runs.',
     'investigation': 'Competing explanations are tested against observations, with evidence, remaining uncertainty and the next useful test recorded.',
+    'harness': 'A benchmark run comparing a baseline agent setup with an edited one on the same tasks.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -107,6 +109,7 @@ SPECIAL = {
     'tiktok-reader': ('A TikTok link, organised', 'Caption', 'Creator', 'Video notes'),
     'watch': ('Understand a video', 'A frame at 00:08', 'Transcript', 'Main points'),
     'python-panel-data': ('Panel-data analysis', 'Data checks', 'Model', 'Results'),
+    'harness2': ('Compare agent setups', 'Baseline', 'Edited setup', 'Result'),
 }
 KINDS = {ident: kind for kind, values in GROUPS.items() for ident in values.split()}
 ESC = lambda value: html.escape(str(value), quote=True)
@@ -222,6 +225,8 @@ def make_body(skill, kind):
         return '<h1>A notebook grounded in sources</h1><div class="row gap"><div class="stack"><div class="panel"><h3>Your paper</h3><p class="gap">Source 1</p></div><div class="panel"><h3>Your notes</h3><p class="gap">Source 2</p></div></div><div class="paper"><h2>Ask about the material</h2><p class="gap">A concise answer with references back to the source.</p><div class="rule"></div><span class="tag">Source 1</span> <span class="tag">Source 2</span><h3 class="gap">Audio outline</h3><p class="gap">An introduction, key ideas and a recap.</p></div></div>'
     if kind == 'econ':
         return '<h1>From research data to a paper</h1><div class="steps gap"><div class="step"><h3>Data checks</h3><p class="small gap">IDs, merges, sample log</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Analysis</h3><p class="small gap">Design, model, inference</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Report</h3><p class="small gap">Tables, figures, slides</p></div></div><div class="row gap"><div class="paper"><h3>Decisions log</h3><p class="gap">Unit of observation<br>Treatment definition<br>Clustering level</p></div><div class="panel"><h3>Illustrative table layout</h3><table><tr><th>Term</th><th>Estimate</th></tr><tr><td>Treatment</td><td>+0.12</td></tr><tr><td>Standard error</td><td>0.04</td></tr></table></div></div>'
+    if kind == 'harness':
+        return '<h1>Compare two agent setups</h1><div class="row gap"><div class="panel"><h3>Baseline setup</h3><p class="gap">Same tasks, original prompts and tools.</p><p class="gap">Score: to be measured</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>Edited setup</h3><p class="gap">Same tasks, one harness change.</p><p class="gap">Score: to be measured</p></div></div><div class="panel gap"><h3>Next step</h3><p class="gap">Keep the edit if the gain holds on a second run.</p></div>'
     raise ValueError(kind)
 
 
