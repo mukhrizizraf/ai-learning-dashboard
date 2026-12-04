@@ -103,7 +103,11 @@
   "factcheck",
   "claude-loops",
   "iphone-widget",
-  "website-from-inspiration"
+  "website-from-inspiration",
+  "motion-canvas",
+  "manim",
+  "matter-js",
+  "anime-js"
 ]);
   const known = new Set(ids);
   const src = (id, format = 'webp') => known.has(id) && ['webp', 'png'].includes(format) ? './assets/skills/' + id + '.' + format : '';

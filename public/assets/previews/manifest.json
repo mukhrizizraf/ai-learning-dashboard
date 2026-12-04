@@ -1681,6 +1681,70 @@
     ]
   },
   {
+    "id": "motion-canvas",
+    "title": "Motion Canvas",
+    "label": "Sample output",
+    "caption": "An idea turned into scene code, then previewed as an animation in the browser.",
+    "sampleSrc": "assets/previews/motion-canvas-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/motion-canvas-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Motion Canvas. An idea turned into scene code, then previewed as an animation in the browser.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "manim",
+    "title": "Manim",
+    "label": "Sample output",
+    "caption": "An equation turned into a Python scene file, then rendered as a video.",
+    "sampleSrc": "assets/previews/manim-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/manim-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Manim. An equation turned into a Python scene file, then rendered as a video.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "matter-js",
+    "title": "Matter.js",
+    "label": "Sample output",
+    "caption": "Objects falling, colliding and bouncing under 2D physics.",
+    "sampleSrc": "assets/previews/matter-js-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/matter-js-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Matter.js. Objects falling, colliding and bouncing under 2D physics.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "anime-js",
+    "title": "Anime.js",
+    "label": "Sample output",
+    "caption": "Items animating one after another on a timeline, with staggered delays.",
+    "sampleSrc": "assets/previews/anime-js-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/anime-js-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Anime.js. Items animating one after another on a timeline, with staggered delays.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
     "label": "Sample output",

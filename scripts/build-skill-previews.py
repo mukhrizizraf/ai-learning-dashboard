@@ -70,6 +70,10 @@ GROUPS = {
     'loops': 'claude-loops',
     'widget': 'iphone-widget',
     'siteinsp': 'website-from-inspiration',
+    'motioncanvas': 'motion-canvas',
+    'manim': 'manim',
+    'matterjs': 'matter-js',
+    'animejs': 'anime-js',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -130,6 +134,10 @@ CAPTIONS = {
     'loops': 'The four kinds of loop, each with when it starts and stops.',
     'widget': 'A small widget showing one bold instruction with the temperature and city underneath.',
     'siteinsp': "A site's look reused for a new page, built from five questions answered one at a time.",
+    'motioncanvas': 'An idea turned into scene code, then previewed as an animation in the browser.',
+    'manim': 'An equation turned into a Python scene file, then rendered as a video.',
+    'matterjs': 'Objects falling, colliding and bouncing under 2D physics.',
+    'animejs': 'Items animating one after another on a timeline, with staggered delays.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -312,6 +320,14 @@ def make_body(skill, kind):
         return '<h1>One blunt line</h1><div class="row gap"><div class="panel"><h3>Cold day</h3><p class="gap">Wear the big coat.</p><p class="small gap">28&deg; &middot; NYC</p></div><div class="panel"><h3>Rainy day</h3><p class="gap">Bring an umbrella.</p><p class="small gap">54&deg; &middot; NYC</p></div></div>'
     if kind == 'siteinsp':
         return '<h1>Look from one site, words from you</h1><div class="steps gap"><div class="step"><h3>Link</h3><p class="small gap">A site you like</p></div><div class="arrow">&#8594;</div><div class="step"><h3>5 questions</h3><p class="small gap">One at a time</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Your page</h3><p class="small gap">One page, built</p></div></div>'
+    if kind == 'motioncanvas':
+        return '<h1>An idea becomes an animated explainer</h1><div class="steps gap"><div class="step"><h3>Idea</h3><p class="small gap">How a prism splits light</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Scene code</h3><p class="small gap">Claude writes it</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Preview</h3><p class="small gap">Plays in the browser</p></div></div>'
+    if kind == 'manim':
+        return '<h1>Maths in motion</h1><div class="steps gap"><div class="step"><h3>Equation</h3><p class="small gap">y = sin(x)</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Scene file</h3><p class="small gap">Python, written by Claude</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Video</h3><p class="small gap">Rendered on your computer</p></div></div>'
+    if kind == 'matterjs':
+        return '<h1>Real physics on a web page</h1><div class="steps gap"><div class="step"><h3>Gravity</h3><p class="small gap">Objects fall</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Collide</h3><p class="small gap">Objects hit each other</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Bounce</h3><p class="small gap">And settle</p></div></div>'
+    if kind == 'animejs':
+        return '<h1>Timelines and stagger</h1><div class="steps gap"><div class="step"><h3>Timeline</h3><p class="small gap">Steps play in order</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Stagger</h3><p class="small gap">Each item starts a little later</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Loop</h3><p class="small gap">Repeats</p></div></div>'
     raise ValueError(kind)
 
 

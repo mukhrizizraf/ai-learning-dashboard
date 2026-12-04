@@ -1120,5 +1120,49 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "7a59e4172eb1d54250a820e2e9d315420aad4c7c4c4fa0df5bed6d8a2efa8ad0"
+  },
+  {
+    "id": "motion-canvas",
+    "title": "Motion Canvas",
+    "category": "motion",
+    "png": "motion-canvas.png",
+    "webp": "motion-canvas.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "68f0d349471127f5efd7cf593bc6cc4339adf2db3fb79b7820168b14cefb6022"
+  },
+  {
+    "id": "manim",
+    "title": "Manim",
+    "category": "motion",
+    "png": "manim.png",
+    "webp": "manim.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "e7726c25746e590b8710f02a1f33c67b7d29f142e41b5de9b765d1f2f08ee741"
+  },
+  {
+    "id": "matter-js",
+    "title": "Matter.js",
+    "category": "motion",
+    "png": "matter-js.png",
+    "webp": "matter-js.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "4e85d816b01ce148f8bc2333f4f81f82666703bb177c0689ac96c89814d7ef2f"
+  },
+  {
+    "id": "anime-js",
+    "title": "Anime.js",
+    "category": "motion",
+    "png": "anime-js.png",
+    "webp": "anime-js.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "30f967cead61ce886e30457b41aabc39e6a235f4e911a4877de524c1149feadf"
   }
 ]
