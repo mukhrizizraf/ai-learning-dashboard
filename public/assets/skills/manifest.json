@@ -1175,5 +1175,60 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "7cf993e4ad5998033b906700e5b0b70557841d8f2122821b64401c62e1795889"
+  },
+  {
+    "id": "mo-js",
+    "title": "mo.js",
+    "category": "motion",
+    "png": "mo-js.png",
+    "webp": "mo-js.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "380f0fbac2cf10a7d21fa3047ce36066ff76b094fa661af5ae45fb1736be01c1"
+  },
+  {
+    "id": "flubber",
+    "title": "Flubber",
+    "category": "motion",
+    "png": "flubber.png",
+    "webp": "flubber.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "256d20a8ffd93a397b5d55dcdd762911b0ce047a3ff76fd465a1b6dc8beee8c3"
+  },
+  {
+    "id": "lottie-web",
+    "title": "Lottie Web",
+    "category": "motion",
+    "png": "lottie-web.png",
+    "webp": "lottie-web.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "b4d85e77bb613a73c9e68e8d0b4c4bb3105a80a9dac321a26d88bb416ff33815"
+  },
+  {
+    "id": "rive-runtime",
+    "title": "Rive Runtime",
+    "category": "motion",
+    "png": "rive-runtime.png",
+    "webp": "rive-runtime.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "7bb0df30de4465a71fb55c404a18bb32989800029d461e64a91a1b9261ae256b"
+  },
+  {
+    "id": "animxyz",
+    "title": "AnimXYZ",
+    "category": "motion",
+    "png": "animxyz.png",
+    "webp": "animxyz.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "1e5be2aa07043fe4b38d2a360b2c031ab9f01e4c09209699f451c636f3e50f5b"
   }
 ]

@@ -1761,6 +1761,86 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "mo-js": {
+    "id": "mo-js",
+    "title": "mo.js",
+    "label": "Sample output",
+    "caption": "A click that sends small circles bursting outward from one point.",
+    "sampleSrc": "assets/previews/mo-js-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/mo-js-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for mo.js. A click that sends small circles bursting outward from one point.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "flubber": {
+    "id": "flubber",
+    "title": "Flubber",
+    "label": "Sample output",
+    "caption": "One shape morphing smoothly into a second and third shape.",
+    "sampleSrc": "assets/previews/flubber-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/flubber-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Flubber. One shape morphing smoothly into a second and third shape.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "lottie-web": {
+    "id": "lottie-web",
+    "title": "Lottie Web",
+    "label": "Sample output",
+    "caption": "An animation file from After Effects playing and looping in a web page.",
+    "sampleSrc": "assets/previews/lottie-web-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/lottie-web-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Lottie Web. An animation file from After Effects playing and looping in a web page.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "rive-runtime": {
+    "id": "rive-runtime",
+    "title": "Rive Runtime",
+    "label": "Sample output",
+    "caption": "An interactive animation switching between two states when clicked.",
+    "sampleSrc": "assets/previews/rive-runtime-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/rive-runtime-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Rive Runtime. An interactive animation switching between two states when clicked.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "animxyz": {
+    "id": "animxyz",
+    "title": "AnimXYZ",
+    "label": "Sample output",
+    "caption": "Cards fading and sliding in one after another.",
+    "sampleSrc": "assets/previews/animxyz-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/animxyz-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for AnimXYZ. Cards fading and sliding in one after another.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",

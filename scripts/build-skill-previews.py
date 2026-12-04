@@ -75,6 +75,11 @@ GROUPS = {
     'matterjs': 'matter-js',
     'animejs': 'anime-js',
     'blender': 'blender',
+    'mojs': 'mo-js',
+    'flubber': 'flubber',
+    'lottie': 'lottie-web',
+    'rive': 'rive-runtime',
+    'animxyz': 'animxyz',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -140,6 +145,11 @@ CAPTIONS = {
     'matterjs': 'Objects falling, colliding and bouncing under 2D physics.',
     'animejs': 'Items animating one after another on a timeline, with staggered delays.',
     'blender': 'A description turned into a Blender scene, with a model, a rig and keyframes.',
+    'mojs': 'A click that sends small circles bursting outward from one point.',
+    'flubber': 'One shape morphing smoothly into a second and third shape.',
+    'lottie': 'An animation file from After Effects playing and looping in a web page.',
+    'rive': 'An interactive animation switching between two states when clicked.',
+    'animxyz': 'Cards fading and sliding in one after another.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -332,6 +342,16 @@ def make_body(skill, kind):
         return '<h1>Timelines and stagger</h1><div class="steps gap"><div class="step"><h3>Timeline</h3><p class="small gap">Steps play in order</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Stagger</h3><p class="small gap">Each item starts a little later</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Loop</h3><p class="small gap">Repeats</p></div></div>'
     if kind == 'blender':
         return '<h1>Describe it, Claude builds it in Blender</h1><div class="steps gap"><div class="step"><h3>Prompt</h3><p class="small gap">Describe the scene</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Blender</h3><p class="small gap">Claude runs the steps</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Scene</h3><p class="small gap">Model, rig, keyframes</p></div></div>'
+    if kind == 'mojs':
+        return '<h1>Burst on click</h1><div class="row gap"><div class="panel"><h3>Trigger</h3><p class="small gap">Button click</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>Burst</h3><p class="small gap">Small circles pop out</p></div></div>'
+    if kind == 'flubber':
+        return '<h1>Circle to star to square</h1><div class="steps gap"><div class="step"><h3>Circle</h3><p class="small gap">Start shape</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Star</h3><p class="small gap">Morphs smoothly</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Square</h3><p class="small gap">End shape</p></div></div>'
+    if kind == 'lottie':
+        return '<h1>Plays a Lottie file</h1><div class="steps gap"><div class="step"><h3>.json</h3><p class="small gap">From After Effects</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Web page</h3><p class="small gap">Plays and loops</p></div></div>'
+    if kind == 'rive':
+        return '<h1>Interactive state</h1><div class="row gap"><div class="panel"><h3>Off</h3><p class="small gap">Default state</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>On</h3><p class="small gap">Reacts to a click</p></div></div>'
+    if kind == 'animxyz':
+        return '<h1>Cards slide in</h1><div class="stack gap"><div class="panel"><h3>Card 1</h3></div><div class="panel"><h3>Card 2</h3></div><div class="panel"><h3>Card 3</h3></div></div>'
     raise ValueError(kind)
 
 
