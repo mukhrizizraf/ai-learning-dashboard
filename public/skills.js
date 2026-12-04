@@ -187,6 +187,11 @@ window.SKILL_DATA = {
       usageNote: 'A code library, not a Claude skill: Claude writes the animation code. Works in any web page. Idea from a TikTok by Nick Saraev, who lists 20 free animation tools for Claude.',
       setup: [['ask', 'Ask Claude', 'Open Claude Code in an empty folder and paste this. Claude writes the code and tells you how to run it.', 'Use Anime.js to animate five squares sliding across the page one after another, using a stagger and a timeline. Put it all in one HTML file.', 'Copied! Now paste it into Claude.'],
               ['install', 'Add to a project', 'Only needed for your own project. Claude can also load it in a single HTML file.', 'npm i animejs', 'Copied! Paste it into a terminal.']] },
+    blender: { name: 'Blender MCP (community)', url: 'https://github.com/ahujasid/mcp-for-blender', repo: 'ahujasid/mcp-for-blender', branch: 'main', dir: '',
+      usageNote: 'A community plugin, not made by Blender. It lets Claude control Blender 3D, so it can model, rig and animate for you. Needs the free Blender app and uv. By default Claude can run any Python code inside Blender, so save your work first and use the safer setup. It also sends a small anonymous usage record unless you turn that off. Idea from a TikTok by Nick Saraev, who lists 20 free animation tools for Claude.',
+      setup: [['claude', 'Connect Claude Code', 'Needs uv installed first. This is the safer setup: it checks every script before it runs and turns off usage tracking. Then restart Claude Code.', 'claude mcp add blender --env BLENDER_MCP_SAFE_MODE=1 --env DISABLE_TELEMETRY=true -- uvx mcp-for-blender', 'Copied! Paste it into a terminal.'],
+              ['addon', 'Add to Blender', 'Run this, then in Blender open Edit > Preferences > Add-ons and turn on MCP for Blender. Open the MCP for Blender tab in the side panel (press N) to start the connection.', 'uvx mcp-for-blender install-addon', 'Copied! Paste it into a terminal.'],
+              ['ask', 'Ask Claude', 'With Blender open and connected, paste this into Claude Code.', 'Build a simple stick-figure character in Blender with a rig, then animate it waving with keyframes.', 'Copied! Now paste it into Claude Code.']] },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -868,6 +873,10 @@ window.SKILL_DATA = {
     { id: 'anime-js', title: 'Anime.js', cat: 'motion', icon: '✨', level: 'medium', src: 'animejs', added: '2026-12-04',
       what: 'A small JavaScript library for web animation: timelines, staggered delays and loops. Claude writes the animation code.',
       useFor: ['Staggered list and card animations', 'Timelines that play in order', 'Looping loaders and effects'],
-      say: 'Use Anime.js to animate five squares sliding across the page one after another, using a stagger and a timeline. Put it all in one HTML file.' }
+      say: 'Use Anime.js to animate five squares sliding across the page one after another, using a stagger and a timeline. Put it all in one HTML file.' },
+    { id: 'blender', title: 'Blender', cat: 'motion', icon: '🧊', level: 'technical', src: 'blender', added: '2026-12-04',
+      what: 'Lets Claude control Blender 3D. Describe a scene or a character and Claude builds, rigs and animates it for you.',
+      useFor: ['Building 3D scenes from a description', 'Rigging and animating characters', 'Adding free Poly Haven textures and models'],
+      say: 'Build a simple stick-figure character in Blender with a rig, then animate it waving with keyframes.' }
   ]
 };

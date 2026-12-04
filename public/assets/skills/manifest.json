@@ -1164,5 +1164,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "30f967cead61ce886e30457b41aabc39e6a235f4e911a4877de524c1149feadf"
+  },
+  {
+    "id": "blender",
+    "title": "Blender",
+    "category": "motion",
+    "png": "blender.png",
+    "webp": "blender.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "7cf993e4ad5998033b906700e5b0b70557841d8f2122821b64401c62e1795889"
   }
 ]

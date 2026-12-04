@@ -74,6 +74,7 @@ GROUPS = {
     'manim': 'manim',
     'matterjs': 'matter-js',
     'animejs': 'anime-js',
+    'blender': 'blender',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -138,6 +139,7 @@ CAPTIONS = {
     'manim': 'An equation turned into a Python scene file, then rendered as a video.',
     'matterjs': 'Objects falling, colliding and bouncing under 2D physics.',
     'animejs': 'Items animating one after another on a timeline, with staggered delays.',
+    'blender': 'A description turned into a Blender scene, with a model, a rig and keyframes.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -328,6 +330,8 @@ def make_body(skill, kind):
         return '<h1>Real physics on a web page</h1><div class="steps gap"><div class="step"><h3>Gravity</h3><p class="small gap">Objects fall</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Collide</h3><p class="small gap">Objects hit each other</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Bounce</h3><p class="small gap">And settle</p></div></div>'
     if kind == 'animejs':
         return '<h1>Timelines and stagger</h1><div class="steps gap"><div class="step"><h3>Timeline</h3><p class="small gap">Steps play in order</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Stagger</h3><p class="small gap">Each item starts a little later</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Loop</h3><p class="small gap">Repeats</p></div></div>'
+    if kind == 'blender':
+        return '<h1>Describe it, Claude builds it in Blender</h1><div class="steps gap"><div class="step"><h3>Prompt</h3><p class="small gap">Describe the scene</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Blender</h3><p class="small gap">Claude runs the steps</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Scene</h3><p class="small gap">Model, rig, keyframes</p></div></div>'
     raise ValueError(kind)
 
 

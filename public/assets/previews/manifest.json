@@ -1745,6 +1745,22 @@
     ]
   },
   {
+    "id": "blender",
+    "title": "Blender",
+    "label": "Sample output",
+    "caption": "A description turned into a Blender scene, with a model, a rig and keyframes.",
+    "sampleSrc": "assets/previews/blender-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/blender-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Blender. A description turned into a Blender scene, with a model, a rig and keyframes.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
     "label": "Sample output",
