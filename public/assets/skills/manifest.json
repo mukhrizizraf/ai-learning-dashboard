@@ -1109,5 +1109,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "413af41f70b5dedcc1251c40674b06dcc93590a0da0364094d91c48eaea8e14f"
+  },
+  {
+    "id": "website-from-inspiration",
+    "title": "Website from Inspiration",
+    "category": "design",
+    "png": "website-from-inspiration.png",
+    "webp": "website-from-inspiration.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "7a59e4172eb1d54250a820e2e9d315420aad4c7c4c4fa0df5bed6d8a2efa8ad0"
   }
 ]

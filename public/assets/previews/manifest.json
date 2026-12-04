@@ -1665,6 +1665,22 @@
     ]
   },
   {
+    "id": "website-from-inspiration",
+    "title": "Website from Inspiration",
+    "label": "Sample output",
+    "caption": "A site's look reused for a new page, built from five questions answered one at a time.",
+    "sampleSrc": "assets/previews/website-from-inspiration-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/website-from-inspiration-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Website from Inspiration. A site's look reused for a new page, built from five questions answered one at a time.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
     "label": "Sample output",

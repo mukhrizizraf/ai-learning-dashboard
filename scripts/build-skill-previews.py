@@ -69,6 +69,7 @@ GROUPS = {
     'kw-factcheck': 'factcheck',
     'loops': 'claude-loops',
     'widget': 'iphone-widget',
+    'siteinsp': 'website-from-inspiration',
 }
 CAPTIONS = {
     'website': 'A page layout with a clear headline, useful content and a main action.',
@@ -128,6 +129,7 @@ CAPTIONS = {
     'kw-factcheck': 'A text broken into claims, each marked as checked or not sure.',
     'loops': 'The four kinds of loop, each with when it starts and stops.',
     'widget': 'A small widget showing one bold instruction with the temperature and city underneath.',
+    'siteinsp': "A site's look reused for a new page, built from five questions answered one at a time.",
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -308,6 +310,8 @@ def make_body(skill, kind):
         return '<h1>Four kinds of loop</h1><div class="row gap"><div class="panel"><h3>Turn-based</h3><p class="small gap">Claude decides when it is done</p></div><div class="panel"><h3>Goal-based</h3><p class="small gap">Stops when the goal is met</p></div></div><div class="row gap"><div class="panel"><h3>Time-based</h3><p class="small gap">Repeats on a timer</p></div><div class="panel"><h3>Proactive</h3><p class="small gap">Runs on an event or schedule</p></div></div>'
     if kind == 'widget':
         return '<h1>One blunt line</h1><div class="row gap"><div class="panel"><h3>Cold day</h3><p class="gap">Wear the big coat.</p><p class="small gap">28&deg; &middot; NYC</p></div><div class="panel"><h3>Rainy day</h3><p class="gap">Bring an umbrella.</p><p class="small gap">54&deg; &middot; NYC</p></div></div>'
+    if kind == 'siteinsp':
+        return '<h1>Look from one site, words from you</h1><div class="steps gap"><div class="step"><h3>Link</h3><p class="small gap">A site you like</p></div><div class="arrow">&#8594;</div><div class="step"><h3>5 questions</h3><p class="small gap">One at a time</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Your page</h3><p class="small gap">One page, built</p></div></div>'
     raise ValueError(kind)
 
 
