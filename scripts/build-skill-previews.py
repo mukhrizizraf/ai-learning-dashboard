@@ -31,6 +31,7 @@ GROUPS = {
     'sheet': 'xlsx',
     'pdf': 'pdf',
     'workflow': 'superpowers engineering claudex-loop claudex-route gstack',
+    'setup': 'claude-code-setup',
     'test': 'webapp-testing playwright-mcp agent-browser',
     'connector': 'mcp-builder',
     'skill': 'skill-creator',
@@ -101,6 +102,7 @@ CAPTIONS = {
     'sheet': 'A spreadsheet with organised data, formulas and a summary chart.',
     'pdf': 'A PDF page with highlighted content and structured text extraction.',
     'workflow': 'A plan moving through implementation and independent checks.',
+    'setup': 'A project review that lists automations worth adding, with what each one would do.',
     'test': 'A browser check that records what was tested and what needs attention.',
     'connector': 'A connector lets an agent read from a tool or data source.',
     'skill': 'A reusable skill folder with instructions, references and checks.',
@@ -292,6 +294,8 @@ def make_body(skill, kind):
         return '<h1>Compare two agent setups</h1><div class="row gap"><div class="panel"><h3>Baseline setup</h3><p class="gap">Same tasks, original prompts and tools.</p><p class="gap">Score: to be measured</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>Edited setup</h3><p class="gap">Same tasks, one harness change.</p><p class="gap">Score: to be measured</p></div></div><div class="panel gap"><h3>Next step</h3><p class="gap">Keep the edit if the gain holds on a second run.</p></div>'
     if kind == 'status':
         return '<h1>See what Claude is doing</h1><div class="row gap"><div class="panel"><h3>Context</h3><p class="gap">How full the session is</p></div><div class="panel"><h3>Tools</h3><p class="gap">What is running now</p></div><div class="panel"><h3>Agents</h3><p class="gap">Helpers and their tasks</p></div></div>'
+    if kind == 'setup':
+        return '<h1>Automations for this project</h1><p class="small gap">Each suggestion says what it does and when it runs.</p><div class="panel gap"><span class="tag">Project review</span><h2 class="gap">A web app with tests and a docs folder</h2></div><div class="row gap"><div class="panel"><h3>Hook</h3><p class="small gap">Format and lint after each edit</p></div><div class="panel"><h3>Subagent</h3><p class="small gap">Review changes before commit</p></div><div class="panel"><h3>MCP server</h3><p class="small gap">Read the issue tracker</p></div></div>'
     if kind == 'marketing':
         return '<h1>From goal to campaign</h1><div class="row gap"><div class="panel"><h3>Conversion</h3><p class="gap">Page and signup improvements</p></div><div class="panel"><h3>Copy</h3><p class="gap">Clear headlines and calls to action</p></div><div class="panel"><h3>Search</h3><p class="gap">Keywords and page structure</p></div></div><div class="panel gap"><h3>Next step</h3><p class="gap">Pick one change and test it.</p></div>'
     if kind == 'finder':

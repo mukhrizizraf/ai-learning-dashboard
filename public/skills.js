@@ -66,6 +66,8 @@ window.SKILL_DATA = {
     juliobsz: { name: 'juliobsz/skills', url: 'https://github.com/juliobsz/skills', repo: 'juliobsz/skills', branch: 'main', dir: '' },
     claudemem: { name: 'thedotmack/claude-mem', url: 'https://github.com/thedotmack/claude-mem', repo: 'thedotmack/claude-mem', branch: 'main',
       plugin: ['/plugin marketplace add thedotmack/claude-mem', '/plugin install claude-mem'] },
+    claudecodesetup: { name: 'Anthropic (official plugin)', url: 'https://github.com/anthropics/claude-plugins-official', repo: 'anthropics/claude-plugins-official', branch: 'main',
+      plugin: ['/plugin marketplace add anthropics/claude-plugins-official', '/plugin install claude-code-setup@claude-plugins-official'] },
     claudexloop: { name: 'chaseai-yt/claudex-loop', url: 'https://github.com/chaseai-yt/claudex-loop', repo: 'chaseai-yt/claudex-loop', branch: 'main', dir: 'skills' },
     heygen: { name: 'HeyGen HyperFrames', url: 'https://github.com/heygen-com/hyperframes', repo: 'heygen-com/hyperframes', branch: 'main', dir: 'skills' },
     last30: { name: 'mvanhorn/last30days-skill', url: 'https://github.com/mvanhorn/last30days-skill', repo: 'mvanhorn/last30days-skill', branch: 'main', dir: 'skills' },
@@ -917,6 +919,10 @@ window.SKILL_DATA = {
     { id: 'animxyz', title: 'AnimXYZ', cat: 'motion', icon: '🧩', level: 'easy', src: 'animxyzsrc', added: '2026-12-04',
       what: 'A CSS animation library. Add ready-made animation classes to cards, lists and headings to bring a page to life.',
       useFor: ['Cards and lists that animate in', 'Headings with simple entrances', 'Quick page polish without writing animation code'],
-      say: 'Use AnimXYZ to make a list of cards that fade and slide in one after another when the page loads. Put it all in one HTML file.' }
+      say: 'Use AnimXYZ to make a list of cards that fade and slide in one after another when the page loads. Put it all in one HTML file.' },
+    { id: 'claude-code-setup', title: 'Claude Code Setup', cat: 'workflow', icon: '🧭', level: 'easy', src: 'claudecodesetup', added: '2026-12-09',
+      what: 'Looks at your project and recommends Claude Code automations that fit it: hooks, skills, subagents, plugins and MCP servers.',
+      useFor: ['Finding useful automations for a project', 'Deciding which plugins to add', 'Improving how Claude Code works on a repo'],
+      say: 'Run the Claude Code setup review on this project. Recommend the two automations worth adding first, with what each would do, before you change anything.' }
   ]
 };

@@ -1230,5 +1230,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "1e5be2aa07043fe4b38d2a360b2c031ab9f01e4c09209699f451c636f3e50f5b"
+  },
+  {
+    "id": "claude-code-setup",
+    "title": "Claude Code Setup",
+    "category": "workflow",
+    "png": "claude-code-setup.png",
+    "webp": "claude-code-setup.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "85e4392090f4a65dd091d9b9d9bc5e6c0dcd80ce0b1922ade10cd8d0e8f5bed7"
   }
 ]

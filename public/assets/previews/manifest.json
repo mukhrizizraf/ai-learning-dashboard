@@ -1841,6 +1841,22 @@
     ]
   },
   {
+    "id": "claude-code-setup",
+    "title": "Claude Code Setup",
+    "label": "Sample output",
+    "caption": "A project review that lists automations worth adding, with what each one would do.",
+    "sampleSrc": "assets/previews/claude-code-setup-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/claude-code-setup-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Claude Code Setup. A project review that lists automations worth adding, with what each one would do.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
     "label": "Sample output",
