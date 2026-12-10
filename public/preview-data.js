@@ -1669,13 +1669,13 @@ window.SKILL_PREVIEW_DATA = {
     "id": "animation-styles",
     "title": "Animation Styles",
     "label": "Sample output",
-    "caption": "A list of animation styles to choose from, so one idea can be tried in several looks.",
+    "caption": "Ten styles from the screenshot, with a Kuala Lumpur delivery-rider prompt in Clay 3D claymation.",
     "sampleSrc": "assets/previews/animation-styles-sample.webp",
     "images": [
       {
         "src": "assets/previews/animation-styles-sample.webp",
         "label": "Example",
-        "alt": "Illustrative example for Animation Styles. A list of animation styles to choose from, so one idea can be tried in several looks.",
+        "alt": "Illustrative example for Animation Styles. Ten styles from the screenshot, with a Kuala Lumpur delivery-rider prompt in Clay 3D claymation.",
         "width": 960,
         "height": 600
       }

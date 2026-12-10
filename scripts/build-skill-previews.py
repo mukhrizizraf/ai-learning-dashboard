@@ -153,7 +153,7 @@ CAPTIONS = {
     'speckit': 'A feature moving from a written spec to a plan, a task list and an implementation.',
     'catalog': 'A library of agent, RAG and skill examples to browse, copy and run.',
     'deploy': 'A project moving from a plan to a preview deployment and then to production.',
-    'styles': 'A list of animation styles to choose from, so one idea can be tried in several looks.',
+    'styles': 'Ten styles from the screenshot, with a Kuala Lumpur delivery-rider prompt in Clay 3D claymation.',
     'kw-bluf': 'A question answered with the bottom line first, followed by the short reasons.',
     'kw-mece': 'An answer split into separate reasons that do not overlap and leave nothing out.',
     'kw-premortem': 'A plan imagined as already failed, with the likely causes listed.',
@@ -359,7 +359,7 @@ def make_body(skill, kind):
     if kind == 'deploy':
         return '<h1>From plan to live site</h1><div class="steps gap"><div class="step"><h3>Plan</h3><p class="small gap">What will change</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Preview</h3><p class="small gap">Check it first</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Live</h3><p class="small gap">Only after you agree</p></div></div>'
     if kind == 'styles':
-        return '<h1>Name the style</h1><p class="gap">One idea, many looks.</p><div class="gap"><span class="pill" style="margin:0 10px 12px 0">Particles</span><span class="pill" style="margin:0 10px 12px 0">Liquid morph</span><span class="pill" style="margin:0 10px 12px 0">Neon glow</span><span class="pill" style="margin:0 10px 12px 0">Y2K chrome</span><span class="pill" style="margin:0 10px 12px 0">Kinetic type</span><span class="pill" style="margin:0 10px 12px 0">Paper cutout</span><span class="pill" style="margin:0 10px 12px 0">Isometric</span><span class="pill" style="margin:0 10px 12px 0">Pixel art</span><span class="pill" style="margin:0 10px 12px 0">Blueprint</span><span class="pill" style="margin:0 10px 12px 0">Art deco</span></div><div class="panel gap"><h3>Next step</h3><p class="gap">Pick a style and ask for your animation in it.</p></div>'
+        return '<h1>Ten styles from the reference</h1><div class="row gap"><div><div class="label">STYLE OPTIONS</div><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill">Pixel Art</span><span class="pill">Chalkboard</span><span class="pill">Line Art</span><span class="pill">PS2 3D</span><span class="pill">Comic Book</span><span class="pill">Flat Vector</span><span class="pill">Gold Line Art</span><span class="pill">3D CGI</span><span class="pill">Lego Style</span><span class="pill">Clay 3D</span></div></div><div class="panel"><div class="label">PROMPT EXAMPLE</div><h3>Three delivery riders</h3><p class="gap">Green, pink and orange motorcycles approach the camera. KLCC and Menara Kuala Lumpur in the background.</p><div class="rule"></div><span class="pill">Clay 3D claymation</span><p class="small gap">Compare it with Lego Style or Flat Vector.</p></div></div>'
     if kind == 'kw-bluf':
         return '<h1>Answer first</h1><div class="panel gap"><span class="tag">Your question</span><h2 class="gap">Should we switch tools?</h2></div><div class="paper gap"><h3>Bottom line</h3><p class="gap">A short answer first, then the reasons.</p></div>'
     if kind == 'kw-mece':
