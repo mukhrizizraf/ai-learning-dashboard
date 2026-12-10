@@ -1,7 +1,8 @@
 """Browser verification of skill artwork on desktop, phone, sheets and home."""
 from pathlib import Path
-from playwright.sync_api import sync_playwright
 import json
+from PIL import Image
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs' / 'skill-image-checks'
@@ -9,6 +10,26 @@ OUT.mkdir(exist_ok=True)
 BASE = 'http://127.0.0.1:4187'
 errors = []
 checks = {}
+
+
+def silhouette(path):
+    with Image.open(path) as image:
+        alpha = image.convert('RGBA').getchannel('A')
+    mask = alpha.point(lambda value: 255 if value > 32 else 0)
+    bounds = mask.getbbox()
+    assert bounds, f'Empty icon: {path.name}'
+    return mask.crop(bounds).resize((64, 64)).point(lambda value: 255 if value > 128 else 0, mode='1').tobytes()
+
+
+known_shapes = {}
+assets = ROOT / 'public/assets'
+for directory in [assets / 'future-skills', assets / 'skills']:
+    records = json.loads((directory / 'manifest.json').read_text(encoding='utf-8'))
+    for record in records:
+        shape = silhouette(directory / record['png'])
+        assert shape not in known_shapes, f'{record["id"]} repeats the silhouette of {known_shapes.get(shape)}'
+        known_shapes[shape] = record['id']
+checks['distinctSilhouettes'] = len(records)
 
 with sync_playwright() as p:
     browser = p.chromium.launch(channel='msedge', headless=True, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
@@ -20,12 +41,12 @@ with sync_playwright() as p:
     page.locator('.book .skill-art img').evaluate_all("images => images.forEach(image => image.loading = 'eager')")
     page.wait_for_function("() => [...document.querySelectorAll('.book .skill-art img')].every(i => i.complete && i.naturalWidth > 0)")
     checks['libraryImages'] = page.locator('.book .skill-art img').count()
-    assert checks['libraryImages'] == 44
+    assert checks['libraryImages'] == len(records)
     checks['uniqueSources'] = page.locator('.book .skill-art img').evaluate_all('images => new Set(images.map(i => i.currentSrc)).size')
-    assert checks['uniqueSources'] == 44
+    assert checks['uniqueSources'] == len(records)
     page.screenshot(path=str(OUT / 'library-desktop.png'), full_page=True)
     page.locator('#q').fill('Animation Dictionary')
-    assert page.locator('.book').count() == 1
+    expect(page.locator('.book')).to_have_count(1)
     page.locator('.book').click()
     page.wait_for_selector('#detail[open] .skill-art img')
     page.wait_for_function("() => document.querySelector('#detail .skill-art img').naturalWidth > 0")
@@ -39,7 +60,7 @@ with sync_playwright() as p:
     page.locator('.book .skill-art img').evaluate_all("images => images.forEach(image => image.loading = 'eager')")
     page.wait_for_function("() => [...document.querySelectorAll('.book .skill-art img')].every(i => i.complete && i.naturalWidth > 0)")
     checks['mobileMotionImages'] = page.locator('.book .skill-art img').count()
-    assert checks['mobileMotionImages'] == 11
+    assert checks['mobileMotionImages'] == sum(item['category'] == 'motion' for item in records)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=str(OUT / 'motion-phone.png'), full_page=True)
     page.locator('[data-skill="review-animations"]').click()

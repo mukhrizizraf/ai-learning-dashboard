@@ -492,7 +492,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "13ca268a16ba24385dfd315714d04d4b26a9c29084289d0deb785e5fa07765fb"
+    "sha256": "4a4a382b1153a4a136077d3ab6c7fae187d33e073291dd7a517d46465929c460"
   },
   {
     "id": "hyperframes",
@@ -503,7 +503,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "5264ffd7d3149f7090d48611056d5b03f3510cf2fb08860c15a761d6611708d6"
+    "sha256": "f9f858245bbbbb32f651e1e7880404e9b5eae911c6218a8d9ec1aea2435b0007"
   },
   {
     "id": "last30days",
@@ -536,7 +536,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "08e5a4643495c0e70ee23c64d3105dc551b2aa60607adf59cc6a28692cf85cd9"
+    "sha256": "635eb3e7798633195d93a4e4edc09aad7e8b610ed21c108860d1b53b06c45208"
   },
   {
     "id": "remotion-best-practices",
@@ -547,7 +547,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "0659c6bbede50d53000c42fdc1a9d7379b0e0b18bdbd6296758600d10c1b2ddf"
+    "sha256": "58790e41d54f180b4911a1446df65fbe469be6a5d97185c503e4e46ca297a78e"
   },
   {
     "id": "animate-expo",
@@ -558,7 +558,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "5fef0e23dfd3555d902f5023f6093801063a6e2cc80c2ce95531b419bfb6913c"
+    "sha256": "adeefb3cd412de56925158549b63849567e6aef90d448acac0b669d70c372f94"
   },
   {
     "id": "claudex-route",
@@ -569,7 +569,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "cac4f86d6d93e27633342afb0eddc361e76694faf0600ddd158b808c72cd051e"
+    "sha256": "5df18c499255ef2e145471fd9b1f5355624ceb04cd6869dca0770597956f495d"
   },
   {
     "id": "codex-build",
@@ -844,7 +844,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "9446726f943addf8d907a0028c135e77b18d14e197503c12084a61a1eb64c0e4"
+    "sha256": "d735a33a1ca456de8d57a1554799385f8b66e7dbf5f1b7e3a1f27967f7be4e71"
   },
   {
     "id": "gstack",
@@ -855,7 +855,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "1a1606119013194e50434f82caecf1941ca88201b6b29c48239a012cc7bc9f2a"
+    "sha256": "5822b7a7a8892ebb202cf99e127d61b17cd54ef1a26530916ba2cd561e2bdb82"
   },
   {
     "id": "caveman",
@@ -866,7 +866,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "a11406243c5386f43412140adcbc16a60ca1bf9849e110e1b5e0497ecd235458"
+    "sha256": "f138aeb62085f138f1785b7ebe4d1513b2fed6e2bd5700fc352945706b859acd"
   },
   {
     "id": "i-have-adhd",
@@ -877,7 +877,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "fd5a875b53687935598df266e17642247c216277826a45811437278fa429167c"
+    "sha256": "9f161d6b9fbb09a855b5d8af9297103a8f8a309b0d4762e527ba48e4be56c56b"
   },
   {
     "id": "agent-browser",
@@ -888,7 +888,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "ba6782f335635897ac617263a530772c38cccfb2f5b898288513690ce60d2e54"
+    "sha256": "b9b31efdb96956e9e098a05e20cd61e062c49cf46cd95aa5cb658d9c15bcc6fe"
   },
   {
     "id": "claude-hud",
@@ -899,7 +899,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "14b572352a6fadf94a356552fc25c2fc834e81dfb58ea8aeae05f1c20a558fe0"
+    "sha256": "5a9fdc3d256eb85c8b98a28e34337cf0ec9f1643eebaccba024951b1d4aa9d41"
   },
   {
     "id": "marketingskills",
@@ -910,7 +910,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "00c437ba5cd459197c78920a538d35dcf96ec048f7f991e8e40de8cacd8d47ff"
+    "sha256": "d363b16a641424eed52a9681c9eaa3027b3ecb57fa8445b1ea0839c999c93c3d"
   },
   {
     "id": "find-skills",
@@ -921,7 +921,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "2af694d1b7bd6eee418d5740b282509672b5c8f04ec19f9e84b59755dd002dd3"
+    "sha256": "ec8fd24a3634d0879ba919f5414a74c54432d9b809a52277c8c692d48a792a58"
   },
   {
     "id": "chief-of-staff",
@@ -932,7 +932,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "79795e7a16258913478b60c8e4a4d551ee8b0320d26c52fbb0294c4eed9c27fd"
+    "sha256": "4a85c917be08be89e8aba15586d2d8b707da9c49f2073da2609e6c481a3feadd"
   },
   {
     "id": "teach",
@@ -943,7 +943,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "b3c0245155a3d4bfb9dc912263debef1e09b23ca721ecf4080c9b64c70c96368"
+    "sha256": "ef19d32c3b8104625cd4b03a738729123cfc9f685d0a249c5ec5da987e84506a"
   },
   {
     "id": "anatomy",
@@ -954,7 +954,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "237591b85ef301e62d8e04f628c4be234702bc6e298df7551c15301906e84e0b"
+    "sha256": "3d60d5d0542821e1b2e473b104aeed7f28b931b2814510f047efa4682be06c9a"
   },
   {
     "id": "marketing-psychology",
@@ -965,7 +965,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "3c2941bd84f50e1694dce9ebd3fe30ad119970cd006a06a42543c73a3b5ac6c3"
+    "sha256": "9f226953c46c28c04a8a33c9d2cdcd20562808c5fef931ea8afd55f12dda3da2"
   },
   {
     "id": "context7",
@@ -976,7 +976,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "7529a42a0a534ee5e3b4c1dfacfb310b50b9cca0d3ee3536dd15a5dca3c69dfd"
+    "sha256": "2da01339730510c5c7d06c693f9d48a190824992bccbb6eb2b59bfa60c177299"
   },
   {
     "id": "ralph-loop",
@@ -987,7 +987,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "4d84b18123dc9cdaf107275b02734842067d204207e8f0e6d8fac666c7fb4dbf"
+    "sha256": "c81a07b17b159f0609b0a83604d71afa757cd6f682e85923b44cec107b558084"
   },
   {
     "id": "spec-kit",
@@ -998,7 +998,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "079ceebf6eebc7f7756e579e1fad4b59deae8e4d26fadab90f057200408616e7"
+    "sha256": "1064417cdff7cd18c411fd8c912f1dccd4b1d6fc0d13a0b9876528d181187586"
   },
   {
     "id": "awesome-llm-apps",
@@ -1009,7 +1009,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "7ced11d6ff56e48f8bc26abdd0afbd5b3a2418d3fe9495bc981a605470be6c82"
+    "sha256": "2ea3f4117f82ec2de4650d5c6319c19755ab0908c0175659fdb81e33829c11e9"
   },
   {
     "id": "vercel-plugin",
@@ -1020,7 +1020,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "2bb67ca90e8e93c945a71eaaf67145621a3c344ae3720e958afb708348af5d90"
+    "sha256": "21e13865def3bdeec222a1c636978915039321d48a4ee1ddd4815f632d8b0bf1"
   },
   {
     "id": "animation-styles",
@@ -1031,7 +1031,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "d2b5971c563205c59e5d5e67d30c66fdd02ac6fbc6db04c25b28a140503800fd"
+    "sha256": "64ce3983a0ab00d385f450a0b835a04411d0ea6fc119a6d4baf97e816c6b3e5d"
   },
   {
     "id": "bluf",
@@ -1042,7 +1042,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "d8653bd04db965e142a9fc31e4ec0d26a43930dc003ba17ca409d3ef4b24e808"
+    "sha256": "d3b7f912b2e2c721373444ee23ca662ec7f7323017eeb3ff6c708d6ec5124628"
   },
   {
     "id": "mece",
@@ -1053,7 +1053,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "39f9cbec493d56443597aff49994a3b9c80c69ffb3b7fa462d1ffd1ef5932528"
+    "sha256": "a426f65eceae03a2c6961ef0fbe9d4dc3cb72b69e1044f1d2bc4fd771e673a2b"
   },
   {
     "id": "premortem",
@@ -1064,7 +1064,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "91ff9dae002f908937ca11e6e9f58f250b1ddc55a8998dc8517be796b2a7328e"
+    "sha256": "8ac7e15f76869a3725f27b91f654152113eb7f7fa8af790036fde272de078e14"
   },
   {
     "id": "rubric",
@@ -1075,7 +1075,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "8902097c5a1d909e158f04c72129886f43d4525e8611f617d7bbb5206a60d38a"
+    "sha256": "e464b344416c0640e5a353675e865f1a0bd60811082e9a9d35248dc80c8c0c79"
   },
   {
     "id": "factcheck",
@@ -1086,7 +1086,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "08e30f6a2740c05df0dcee857e2f19eb4e3e13ab64744fe4fe9f8dcf06d89f72"
+    "sha256": "6692e2f582ea13dad3afd9f3a2a6b0cb304a271f1dd49beaa5158533e1e24154"
   },
   {
     "id": "claude-loops",
@@ -1097,7 +1097,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "5cc4daf014a8ffa0375984425f492191ee0dcaf1e3027a017a66d187a1b42c5f"
+    "sha256": "4167e3fa4e7d682c94b346f27ad97a62ef19da2700f2c995bded14f0b79a788e"
   },
   {
     "id": "iphone-widget",
@@ -1108,7 +1108,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "413af41f70b5dedcc1251c40674b06dcc93590a0da0364094d91c48eaea8e14f"
+    "sha256": "779368cd802fd2951c2ac5c812087d960f059dccbf9485b948371ffd73e7ebed"
   },
   {
     "id": "website-from-inspiration",
@@ -1119,7 +1119,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "7a59e4172eb1d54250a820e2e9d315420aad4c7c4c4fa0df5bed6d8a2efa8ad0"
+    "sha256": "b30d4764cf09cad5c31f5dc66f5713b8c4082533e40b26c8e522b3c2ee56ca88"
   },
   {
     "id": "motion-canvas",
@@ -1130,7 +1130,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "68f0d349471127f5efd7cf593bc6cc4339adf2db3fb79b7820168b14cefb6022"
+    "sha256": "722f33b1343255212eead68c160ce7e5cf0cc7961ac52516a6e85f1d1c9efaf9"
   },
   {
     "id": "manim",
@@ -1141,7 +1141,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "e7726c25746e590b8710f02a1f33c67b7d29f142e41b5de9b765d1f2f08ee741"
+    "sha256": "a7af57ec3593a1e520b682c7cbd03ee5bdfe3a35510d35198de7a341f7633276"
   },
   {
     "id": "matter-js",
@@ -1152,7 +1152,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "4e85d816b01ce148f8bc2333f4f81f82666703bb177c0689ac96c89814d7ef2f"
+    "sha256": "3ef9a0b5df87a72084a5e1f46ac3da4e798c8f5e806e43039dc6299584ec317e"
   },
   {
     "id": "anime-js",
@@ -1163,7 +1163,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "30f967cead61ce886e30457b41aabc39e6a235f4e911a4877de524c1149feadf"
+    "sha256": "46d01499a5c5a02b70e0025163bba856574fb277ac1478062cef4df4825b0703"
   },
   {
     "id": "blender",
@@ -1174,7 +1174,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "7cf993e4ad5998033b906700e5b0b70557841d8f2122821b64401c62e1795889"
+    "sha256": "8cde7a28e561ef7dcf109ee9bf8b6b92d91cd85c4904e1c3ecb1df857c2c37bf"
   },
   {
     "id": "mo-js",
@@ -1185,7 +1185,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "380f0fbac2cf10a7d21fa3047ce36066ff76b094fa661af5ae45fb1736be01c1"
+    "sha256": "54bf2acc09b68c320a240a2e79e6b94714555f81e78b447ed4c2871e4a7d347a"
   },
   {
     "id": "flubber",
@@ -1196,7 +1196,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "256d20a8ffd93a397b5d55dcdd762911b0ce047a3ff76fd465a1b6dc8beee8c3"
+    "sha256": "b2942922acd969d412d06b491e88cd221e2108c5645d3b7c439104e76e331ddd"
   },
   {
     "id": "lottie-web",
@@ -1207,7 +1207,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "b4d85e77bb613a73c9e68e8d0b4c4bb3105a80a9dac321a26d88bb416ff33815"
+    "sha256": "cd69bcc17681e66ff13be90db926d16900ec49c0e01a6b58a510e51c63e08992"
   },
   {
     "id": "rive-runtime",
@@ -1218,7 +1218,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "7bb0df30de4465a71fb55c404a18bb32989800029d461e64a91a1b9261ae256b"
+    "sha256": "c16238159ea84bcf77120da13fc3c214df672947aadda32f8fd215530f547f2d"
   },
   {
     "id": "animxyz",
@@ -1229,7 +1229,7 @@
     "uploadSize": 512,
     "appSize": 256,
     "transparent": true,
-    "sha256": "1e5be2aa07043fe4b38d2a360b2c031ab9f01e4c09209699f451c636f3e50f5b"
+    "sha256": "f033fa12fc2382bb9404a214fb4ded3a4ba604790d9f7e1279aca87fc36fdb94"
   },
   {
     "id": "claude-code-setup",
@@ -1241,5 +1241,93 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "85e4392090f4a65dd091d9b9d9bc5e6c0dcd80ce0b1922ade10cd8d0e8f5bed7"
+  },
+  {
+    "id": "founder-pack",
+    "title": "Founder Skills Pack",
+    "category": "workflow",
+    "png": "founder-pack.png",
+    "webp": "founder-pack.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "a3b7f77d4e1468fd2523fc6ca07983b40e46e8c916e4b1c004ccccf4a521f647"
+  },
+  {
+    "id": "hairline",
+    "title": "Hairline Figures",
+    "category": "motion",
+    "png": "hairline.png",
+    "webp": "hairline.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "b08ca7be07a07569ebd5c1c5f0658f5088b80566b0af29efa323fc45e53d2463"
+  },
+  {
+    "id": "ask-sonner",
+    "title": "Sonner Notifications",
+    "category": "coding",
+    "png": "ask-sonner.png",
+    "webp": "ask-sonner.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "5b4249a62efb877af04fae06c4623d6e30d0e30bf3250d931e3edd34cbec1fae"
+  },
+  {
+    "id": "discernment-nudge",
+    "title": "Discernment Nudge",
+    "category": "writing",
+    "png": "discernment-nudge.png",
+    "webp": "discernment-nudge.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "bfa0fba50e36e04f58690c1d7b09f985b9518ed3e1aa07a48ea70924db14ab2d"
+  },
+  {
+    "id": "openchatcut",
+    "title": "OpenChatCut Video Editor",
+    "category": "motion",
+    "png": "openchatcut.png",
+    "webp": "openchatcut.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "1d4fe1377f381f6d6935b6f1c938a6a5721cbee213c3dfa2d03432b480b8f68c"
+  },
+  {
+    "id": "video-shotcraft",
+    "title": "Video Shotcraft",
+    "category": "motion",
+    "png": "video-shotcraft.png",
+    "webp": "video-shotcraft.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "1a85e136947af1f111ea072a9aee3f8807ec8c0a6ce42bb7299986e5d1bc7fae"
+  },
+  {
+    "id": "web-animation-effects",
+    "title": "Web Animation Effects",
+    "category": "motion",
+    "png": "web-animation-effects.png",
+    "webp": "web-animation-effects.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "8c925d392a42108ea7ea3fecb1f0f3ef279c075e9667d3c0d4c0e487fba7dbb8"
+  },
+  {
+    "id": "weknora",
+    "title": "WeKnora Knowledge Search",
+    "category": "workflow",
+    "png": "weknora.png",
+    "webp": "weknora.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "19c18c18bfe2d268218ad94a99190bcfeb71118728457ff873ef0ee4c0322bf7"
   }
 ]

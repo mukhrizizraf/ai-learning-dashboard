@@ -1,17 +1,16 @@
 // Add skills you installed on this PC to the app.
 //
 //   npm run add-skills                         -> lists installed skills the app does not show yet, with a draft card for each. Changes nothing.
-//   npm run add-skills -- --yes                -> adds all of those drafts (card + artwork) to the app
+//   npm run add-skills -- --yes                -> adds all drafts with artwork prepared for their IDs
 //   npm run add-skills -- --yes --only a,b     -> adds only skills a and b
 //   npm run add-skills -- --ignore a,b         -> never offer a and b again (kept in scripts/add-skills.ignore.json)
 //   npm run add-skills -- --repo owner/name    -> with --yes: sets the GitHub repo these skills came from, so each card shows install steps
 //
 // Where it looks: ~/.claude/skills (change with --dir <folder>). A skill counts as "already in the app" if its folder
 // name is a skill id, a pack member, or a collection id in public/skills.js.
-// What it writes: a card in public/skills.js, a spare 3D icon copied into public/assets/skills (plus manifest.json,
-// skill-images.js, sw.js), and new ?v= tags. The draft wording is plain and short: read it in skills.js and polish it,
-// then run `npm test` and `npm run push-site`.
-import { readFileSync, writeFileSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
+// Before applying, save each skill's own 512px RGBA PNG and 256px WebP in public/assets/skills/<id>.*.
+// The command adds catalog entries and registers the supplied artwork. Finish the copy and result previews before publishing.
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -108,6 +107,7 @@ if (!flag('--yes')) {
   console.log(`${drafts.length} installed skill(s) are not in the app yet (looked in ${skillsDir}):\n`);
   for (const d of drafts) console.log(`  ${d.icon} ${d.id}  [${d.cat}, ${d.level}]\n     ${d.what}\n     say: ${d.say}`);
   console.log('\nNothing was changed. Next:');
+  console.log('  Prepare each skill’s PNG and WebP in public/assets/skills, then:');
   console.log('  npm run add-skills -- --yes                    add all of them');
   console.log('  npm run add-skills -- --yes --only a,b         add some');
   console.log('  npm run add-skills -- --ignore a,b             never offer some again (helpers that belong to a pack, for example)');
@@ -119,18 +119,43 @@ const repo = val('--repo');
 if (repo && !/^[\w.-]+\/[\w.-]+$/.test(repo)) { console.error('--repo must look like owner/name'); process.exit(2); }
 const q = t => "'" + String(t).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
 
-// spare icons: not yet used by any skill (compared by file hash, because the tests need different art per skill)
-const manifestPath = P('public', 'assets', 'skills', 'manifest.json');
+const artDir = P('public', 'assets', 'skills');
+const manifestPath = join(artDir, 'manifest.json');
+const galleryPath = join(artDir, 'index.html');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-const used = new Set(manifest.map(m => m.sha256));
-const spare = JSON.parse(readFileSync(P('public', 'assets', 'future-skills', 'manifest.json'), 'utf8')).filter(m => !used.has(m.sha256));
-const takeIcon = cat => { let i = spare.findIndex(m => m.category === cat); if (i < 0) i = 0; return spare.splice(i, 1)[0]; };
-if (spare.length < chosen.length) {
-  console.error(`Only ${spare.length} spare icon(s) are left in public/assets/future-skills, but ${chosen.length} skill(s) need one. Add more icons there, or use --only.`);
+const gallery = readFileSync(galleryPath, 'utf8');
+if (!gallery.includes('</main>')) {
+  console.error('Artwork gallery layout changed: cannot append the new icons.');
   process.exit(1);
 }
+const spare = JSON.parse(readFileSync(P('public', 'assets', 'future-skills', 'manifest.json'), 'utf8'));
+const used = new Set([...manifest, ...spare].map(m => m.sha256));
+const assets = new Map();
+for (const { id, title, cat } of chosen) {
+  const png = `${id}.png`;
+  const webp = `${id}.webp`;
+  if (!existsSync(join(artDir, png)) || !existsSync(join(artDir, webp))) {
+    console.error(`Prepare artwork for ${title}: public/assets/skills/${png} and public/assets/skills/${webp}.`);
+    process.exit(1);
+  }
+  const upload = readFileSync(join(artDir, png));
+  const web = readFileSync(join(artDir, webp));
+  if (upload.length < 26 || upload.toString('hex', 0, 8) !== '89504e470d0a1a0a' ||
+      upload.readUInt32BE(16) !== 512 || upload.readUInt32BE(20) !== 512 || upload[25] !== 6 ||
+      web.toString('ascii', 0, 4) !== 'RIFF' || web.toString('ascii', 8, 12) !== 'WEBP') {
+    console.error(`Artwork for ${title} needs a 512px RGBA PNG and a WebP.`);
+    process.exit(1);
+  }
+  const sha256 = createHash('sha256').update(upload).digest('hex');
+  if (used.has(sha256)) {
+    console.error(`Artwork for ${title} duplicates another icon. Prepare a design for this skill.`);
+    process.exit(1);
+  }
+  used.add(sha256);
+  assets.set(id, { id, title, category: cat, png, webp, uploadSize: 512, appSize: 256, transparent: true, sha256 });
+}
 
-let js = readFileSync(P('public', 'skills.js'), 'utf8');
+let js = readFileSync(P('public', 'skills.js'), 'utf8').replace(/\r\n/g, '\n');
 let sourceId = 'downloaded';
 if (repo) {
   sourceId = repo.split('/')[1].toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -143,10 +168,6 @@ if (repo) {
 const today = new Date().toISOString().slice(0, 10);
 const entries = [], images = [];
 for (const d of chosen) {
-  const icon = takeIcon(d.cat);
-  for (const f of ['png', 'webp']) copyFileSync(P('public', 'assets', 'future-skills', icon[f]), P('public', 'assets', 'skills', `${d.id}.${f}`));
-  manifest.push({ id: d.id, title: d.title, category: d.cat, png: `${d.id}.png`, webp: `${d.id}.webp`, uploadSize: 512, appSize: 256, transparent: true,
-    sha256: createHash('sha256').update(readFileSync(P('public', 'assets', 'skills', `${d.id}.png`))).digest('hex') });
   images.push(d.id);
   entries.push(`    { id: ${q(d.id)}, title: ${q(d.title)}, cat: ${q(d.cat)}, icon: ${q(d.icon)}, level: ${q(d.level)}, src: ${q(sourceId)},
       what: ${q(d.what)},
@@ -157,10 +178,16 @@ const tail = /\}\s*\n  \]\n\};\s*$/;
 if (!tail.test(js)) { console.error('skills.js layout changed: cannot find the end of the skills list.'); process.exit(1); }
 js = js.replace(/\}(\s*)\n  \]\n\};\s*$/, `},\n\n    // ---------- Added ${today} (npm run add-skills: check the wording) ----------\n${entries.join(',\n')}\n  ]\n};\n`);
 writeFileSync(P('public', 'skills.js'), js);
+manifest.push(...assets.values());
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+const galleryCards = [...assets.values()].map(({ title, png, webp }) => {
+  const safeTitle = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  return `<article><a href="${png}" download><img src="${webp}" width="160" height="160" loading="lazy" alt="${safeTitle} 3D icon"></a><h2>${safeTitle}</h2><a href="${png}" download>PNG · 512px</a> <a href="${webp}" download>WebP · 256px</a></article>`;
+}).join('');
+writeFileSync(galleryPath, gallery.replace('</main>', () => galleryCards + '</main>'));
 
 const imPath = P('public', 'skill-images.js');
-let im = readFileSync(imPath, 'utf8');
+let im = readFileSync(imPath, 'utf8').replace(/\r\n/g, '\n');
 if (!/\n\]\);/.test(im)) { console.error('skill-images.js layout changed.'); process.exit(1); }
 im = im.replace(/"\n\]\);/, `",\n${images.map(i => `  "${i}"`).join(',\n')}\n]);`);
 writeFileSync(imPath, im);
@@ -177,11 +204,11 @@ for (const f of ['skills.js', 'skill-images.js']) {
   }
   sw = sw.replace(new RegExp(`${f.replace('.', '\\.')}\\?v=[\\w-]+`, 'g'), `${f}?v=${tag}`);
 }
-sw = sw.replace(/(const CACHE = 'ai-skill-shelf-art-v)(\d+)'/, (_, a, n) => `${a}${+n + 1}'`);
+sw = sw.replace(/const CACHE = 'ai-skill-shelf-[\w-]+'/, `const CACHE = 'ai-skill-shelf-${tag}'`);
 writeFileSync(swPath, sw);
 
 // check the result loads
 const after = loadData();
 for (const d of chosen) if (!after.skills.some(s => s.id === d.id)) { console.error('Something went wrong: ' + d.id + ' is missing after writing.'); process.exit(1); }
 console.log(`Added ${chosen.length}: ${chosen.map(d => d.id).join(', ')}`);
-console.log('Next: open public/skills.js (search "Added ' + today + '"), polish the wording, then:\n  npm test\n  npm run push-site');
+console.log('Next: polish the catalog entries and add their result previews, then run npm test.');

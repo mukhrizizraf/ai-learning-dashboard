@@ -70,6 +70,11 @@ test('the shelf page loads the shelf scripts', async () => {
 test('every skill with a GitHub source has what the shelf needs to write install steps', () => {
   for (const s of D.skills) {
     const src = D.sources[s.src];
+    if (src.setup) {
+      assert.ok(src.setup.length, `${s.src}: setup tabs`);
+      for (const tab of src.setup) assert.ok(tab.slice(0, 4).length === 4 && tab.slice(0, 4).every(Boolean), `${s.src}: incomplete setup tab`);
+      continue;
+    }
     if (!src.url || src.plugin) continue;
     assert.match(src.repo || '', /^[\w.-]+\/[\w.-]+$/, `${s.src}: repo`);
     assert.ok(src.branch, `${s.src}: branch`);

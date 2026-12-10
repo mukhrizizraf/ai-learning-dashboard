@@ -21,7 +21,16 @@ GROUPS = {
     'design': 'genjutsu figma ui-ux-pro-max pick-ui-library prototype',
     'motion': 'motion-design animate animation-vocabulary find-animation-opportunities review-animations improve-animations animation-performance gsap prompt-motion-design-ideas',
     'three': 'threejs',
-    'video': 'slack-gif-creator hyperframes remotion-best-practices lemo-opuscar slideshow',
+    'video': 'slack-gif-creator remotion-best-practices lemo-opuscar slideshow',
+    'hyperframes': 'hyperframes',
+    'founder': 'founder-pack',
+    'hairline': 'hairline',
+    'sonner': 'ask-sonner',
+    'discernment': 'discernment-nudge',
+    'editor': 'openchatcut',
+    'shotcraft': 'video-shotcraft',
+    'web-effects': 'web-animation-effects',
+    'weknora': 'weknora',
     'rewrite': 'humanizer caveman i-have-adhd',
     'research': 'deep-research llm-council last30days',
     'paper': 'econ-write academic-paper-writer',
@@ -83,6 +92,15 @@ GROUPS = {
     'animxyz': 'animxyz',
 }
 CAPTIONS = {
+    'hyperframes': 'A short video plan with scene timings, a source-frame comparison and the intended export.',
+    'founder': 'An illustrative break-even calculation and a plan to test demand with real buyers.',
+    'hairline': 'A static preview of an isometric greenhouse figure, with the pointer interaction described.',
+    'sonner': 'One notification moves through saving, success or error for a React form.',
+    'discernment': 'Three questions identify what to check before acting on a draft recommendation.',
+    'editor': 'An example selection of a short interview clip, with in and out points and a caption edit.',
+    'shotcraft': 'A product video storyboard using page captures and a sound cue timed to the action.',
+    'web-effects': 'An illustrated scroll reveal with a reduced-motion setting that shows cards immediately.',
+    'weknora': 'A sample answer that quotes a source passage, names its document and flags a gap.',
     'website': 'A page layout with a clear headline, useful content and a main action.',
     'brand': 'A reusable set of colours, typography and spacing rules.',
     'polish': 'A before-and-after layout showing clearer spacing and hierarchy.',
@@ -212,6 +230,24 @@ def plot():
 
 
 def make_body(skill, kind):
+    if kind == 'founder':
+        return '<h1>Weekend bakery launch</h1><div class="row gap"><div class="panel"><h3>Break-even per Saturday</h3><p class="big accent gap">30 boxes</p><p class="gap">$180 fixed costs ÷ ($12 price − $6 variable cost).</p></div><div class="paper"><h3>First real-world test</h3><p class="gap">Offer 30 pickup boxes at $12. Record paid orders by Thursday before committing to the full batch.</p></div></div>'
+    if kind == 'hairline':
+        return '<h1>Greenhouse opens with the pointer</h1><div class="art gap" style="height:270px"><svg viewBox="0 0 620 280"><g fill="none" stroke="#345c85" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M140 159L294 237 464 151 310 76ZM140 159V108L294 184 464 100V151M294 184V237M140 108L208 65 363 139M464 100L386 55 310 76M294 184L363 139 464 100M208 65L240 26 397 101 363 139M187 182V132M236 207V157M347 211V157M403 183V130"/></g><path d="M414 43l28 9-12 6-4 13z" fill="#e27966"/></svg></div><p class="small gap">Move right to raise the roof. Move left to lower it.</p>'
+    if kind == 'sonner':
+        return '<h1>One notification for a save</h1><div class="steps gap"><div class="step"><h3>Saving…</h3><p class="small gap">The request is running.</p></div><div class="arrow">→</div><div class="step"><h3>Saved</h3><p class="small gap">The request succeeded.</p></div></div><p class="note gap">If the request fails, replace Saving… with “Couldn’t save. Try again.”</p>'
+    if kind == 'discernment':
+        return '<h1>Check the proposal before approving it</h1><div class="stack gap"><div class="panel">Does the estimate include the first three months of support?</div><div class="panel">Which evidence supports the 20% adoption assumption?</div><div class="panel">What result from a pilot would change your decision?</div></div>'
+    if kind == 'editor':
+        return '<h1>Interview highlight</h1><p class="gap">In 01:42 · Out 02:12 · 30 seconds</p><div class="timeline"><span>Interview A</span><span>Selected quote</span><span>Interview B</span></div><div class="paper gap"><h3>Caption at 01:51</h3><p class="gap">Split the long line after “the first lesson” to keep the caption readable.</p></div>'
+    if kind == 'shotcraft':
+        return '<h1>20-second product promo</h1><div class="steps gap"><div class="step"><h3>0–4 s</h3><p class="small gap">Open on the dashboard.</p></div><div class="step"><h3>4–12 s</h3><p class="small gap">Follow a real search.</p></div><div class="step"><h3>12–20 s</h3><p class="small gap">Open the result and hold on the main action.</p></div></div><p class="note gap">Sound cue at 12 s · Match the click to the detail view opening.</p>'
+    if kind == 'web-effects':
+        return '<h1>Reveal cards as they enter view</h1><div class="steps gap"><div class="step"><h3>Before scrolling</h3><p class="small gap">The next row sits below the viewport.</p></div><div class="arrow">→</div><div class="step"><h3>When visible</h3><p class="small gap">Cards fade in with a short rise.</p></div></div><p class="note gap">Reduced motion · Show cards immediately.</p>'
+    if kind == 'weknora':
+        return '<h1>What happens to late submissions?</h1><div class="paper gap"><h3>Source passage</h3><p class="gap">“Assignments submitted after the deadline lose 5% per calendar day.”</p><p class="small">Course Handbook · section 4.2 · page 9</p></div><p class="note gap">Open question · The passage gives no rule for approved extensions.</p>'
+    if kind == 'hyperframes':
+        return '<h1>15-second vertical explainer</h1><div class="timeline"><span>0–3 s · Open on the shelf</span><span>3–11 s · Find a skill</span><span>11–15 s · Show the result</span></div><div class="row gap"><div class="panel"><h3>Frame comparison</h3><p class="gap">Review the source and the rebuilt title at 00:03.</p></div><div class="panel"><h3>Export</h3><p class="gap">1080 × 1920 MP4 with captions.</p></div></div>'
     if kind == 'investigation':
         return '<h1>How does this unknown system work?</h1><div class="row gap"><div class="panel"><h3>Competing explanations</h3><p class="gap">H1 &nbsp; Fixed request limit</p><p class="gap">H2 &nbsp; Replenishing token bucket</p><p class="gap">H3 &nbsp; Network timing noise</p></div><div class="paper"><h3>Evidence log</h3><p class="gap">Burst traffic is rejected.<br>Steady traffic continues.</p><div class="rule"></div><h3>Next useful test</h3><p class="gap">Vary the pause before retrying.</p></div></div><p class="small gap">Observe &#8594; Test &#8594; Validate: compare predictions to a simple baseline.</p>'
     if kind == 'research-router':

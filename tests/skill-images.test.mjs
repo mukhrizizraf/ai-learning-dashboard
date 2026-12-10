@@ -12,9 +12,17 @@ test('every skill and collection has distinct transparent upload artwork and a w
   const { SKILL_DATA: data, SkillImages: art } = context.window;
   const items = [...data.skills, ...(data.collections || [])];
   assert.equal(art.ids.length, items.length);
+  const gallery = await readFile('public/assets/skills/index.html', 'utf8');
+  const galleryImages = Array.from(gallery.matchAll(/<img src="([a-z0-9-]+)\.webp"/g), ([, id]) => id);
+  assert.deepEqual(galleryImages.sort(), items.map(item => item.id).sort(), 'Download gallery covers the complete catalog');
+  const worker = await readFile('public/sw.js', 'utf8');
+  const cached = new Set(JSON.parse(worker.match(/const ASSETS = (\[.*\]);/)[1]));
+  const spareManifest = JSON.parse(await readFile('public/assets/future-skills/manifest.json', 'utf8'));
+  const spareHashes = new Set(spareManifest.map(item => item.sha256));
   const hashes = new Set();
   for (const item of items) {
     assert.ok(art.ids.includes(item.id), item.id);
+    assert.ok(cached.has(art.src(item.id).slice(2)), `${item.id}: cache the web icon for offline use`);
     for (const format of ['png', 'webp']) {
       const bytes = await readFile('public/' + art.src(item.id, format).slice(2));
       assert.ok(bytes.length > 1000, item.id + ' ' + format);
@@ -22,7 +30,9 @@ test('every skill and collection has distinct transparent upload artwork and a w
         assert.equal(bytes.readUInt32BE(16), 512);
         assert.equal(bytes.readUInt32BE(20), 512);
         assert.equal(bytes[25], 6, 'RGBA PNG: ' + item.id);
-        hashes.add(createHash('sha256').update(bytes).digest('hex'));
+        const hash = createHash('sha256').update(bytes).digest('hex');
+        assert.ok(!spareHashes.has(hash), `${item.id}: use artwork specific to the skill`);
+        hashes.add(hash);
       } else {
         assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
         assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');

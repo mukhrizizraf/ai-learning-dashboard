@@ -1,5 +1,133 @@
 [
   {
+    "id": "founder-pack",
+    "title": "Founder Skills Pack",
+    "label": "Sample output",
+    "caption": "An illustrative break-even calculation and a plan to test demand with real buyers.",
+    "sampleSrc": "assets/previews/founder-pack-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/founder-pack-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Founder Skills Pack. An illustrative break-even calculation and a plan to test demand with real buyers.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "hairline",
+    "title": "Hairline Figures",
+    "label": "Sample output",
+    "caption": "A static preview of an isometric greenhouse figure, with the pointer interaction described.",
+    "sampleSrc": "assets/previews/hairline-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/hairline-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Hairline Figures. A static preview of an isometric greenhouse figure, with the pointer interaction described.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "ask-sonner",
+    "title": "Sonner Notifications",
+    "label": "Sample output",
+    "caption": "One notification moves through saving, success or error for a React form.",
+    "sampleSrc": "assets/previews/ask-sonner-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/ask-sonner-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Sonner Notifications. One notification moves through saving, success or error for a React form.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "discernment-nudge",
+    "title": "Discernment Nudge",
+    "label": "Sample output",
+    "caption": "Three questions identify what to check before acting on a draft recommendation.",
+    "sampleSrc": "assets/previews/discernment-nudge-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/discernment-nudge-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Discernment Nudge. Three questions identify what to check before acting on a draft recommendation.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "openchatcut",
+    "title": "OpenChatCut Video Editor",
+    "label": "Sample output",
+    "caption": "An example selection of a short interview clip, with in and out points and a caption edit.",
+    "sampleSrc": "assets/previews/openchatcut-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/openchatcut-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for OpenChatCut Video Editor. An example selection of a short interview clip, with in and out points and a caption edit.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "video-shotcraft",
+    "title": "Video Shotcraft",
+    "label": "Sample output",
+    "caption": "A product video storyboard using page captures and a sound cue timed to the action.",
+    "sampleSrc": "assets/previews/video-shotcraft-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/video-shotcraft-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Video Shotcraft. A product video storyboard using page captures and a sound cue timed to the action.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "web-animation-effects",
+    "title": "Web Animation Effects",
+    "label": "Sample output",
+    "caption": "An illustrated scroll reveal with a reduced-motion setting that shows cards immediately.",
+    "sampleSrc": "assets/previews/web-animation-effects-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/web-animation-effects-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Web Animation Effects. An illustrated scroll reveal with a reduced-motion setting that shows cards immediately.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
+    "id": "weknora",
+    "title": "WeKnora Knowledge Search",
+    "label": "Sample output",
+    "caption": "A sample answer that quotes a source passage, names its document and flags a gap.",
+    "sampleSrc": "assets/previews/weknora-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/weknora-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for WeKnora Knowledge Search. A sample answer that quotes a source passage, names its document and flags a gap.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  {
     "id": "epistemic-deconstructor",
     "title": "Epistemic Deconstructor",
     "label": "Sample output",

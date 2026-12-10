@@ -114,7 +114,15 @@
   "lottie-web",
   "rive-runtime",
   "animxyz",
-  "claude-code-setup"
+  "claude-code-setup",
+  "founder-pack",
+  "hairline",
+  "ask-sonner",
+  "discernment-nudge",
+  "openchatcut",
+  "video-shotcraft",
+  "web-animation-effects",
+  "weknora"
 ]);
   const known = new Set(ids);
   const src = (id, format = 'webp') => known.has(id) && ['webp', 'png'].includes(format) ? './assets/skills/' + id + '.' + format : '';

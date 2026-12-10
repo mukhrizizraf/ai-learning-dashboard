@@ -4,7 +4,7 @@
 
 Every AI skill I find on TikTok, GitHub and from friends, kept in one place and shared so others can learn too. Each skill explains what it does, gives the exact words to say to Claude, and writes out the install steps so nobody has to open GitHub.
 
-Double-click **OPEN DASHBOARD.html** or **index.html** in this folder to open the live site (needs internet). To see local edits before publishing, open **public/index.html** instead.
+Double-click **OPEN DASHBOARD.html** to open the live site. Open **index.html** for the local dashboard or **public/shelf.html** to go straight to the local library.
 
 ## Pages
 
@@ -29,8 +29,9 @@ Links to prompt-motion.com pages stay off after an antivirus warning on this com
 
 1. Open `public/skills.js`.
 2. Copy one entry in the `skills` list and change its text. A pack has a `members` list. For a skill from a new GitHub repo, add the repo to `sources` with `repo`, `branch` and `dir` (the folder that holds the skill folders) so the install steps can be written for it.
-3. Optional: `added: 'YYYY-MM-DD'` shows a "New" badge for 30 days and puts the skill first.
-4. Run `npm test`, then publish (see below).
+3. Add dedicated icon artwork and a labelled result preview. Use `npm run add-skills` to find installed skills missing from the catalog.
+4. Optional `added: 'YYYY-MM-DD'` shows a "New" badge for 30 days and puts the skill first.
+5. Run `npm test`, then publish when ready.
 
 A skill without a public source (for example a skill made on this computer) shows "no public download link yet" instead of install steps.
 

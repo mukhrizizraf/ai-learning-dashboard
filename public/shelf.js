@@ -259,7 +259,7 @@
     if (i.none) {
       const text = i.none === 'claudeapp' ? 'This one already comes with the Claude app. Nothing to install.'
         : i.none === 'plugin' ? 'This one comes in a Claude Code plugin. In Claude Code, type <code>/plugin</code>, find it in the list, install from there.'
-        : "No public download link for this one yet. Just message me and I'll send you the folder.";
+        : 'No public download is listed for this skill.';
       return `<h3>How to install</h3><p class="note" style="margin-top:0">${text}</p>`;
     }
     const block = (code, label) => `<pre class="code">${esc(code)}</pre><div class="code-row"><button class="btn small" type="button" data-copy="${esc(code)}" data-done="${esc(label)}">Copy</button></div>`;
