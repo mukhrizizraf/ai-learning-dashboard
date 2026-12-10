@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public/assets/previews'
 GROUPS = {
     'website': 'awwwards frontend-design web-artifacts-builder motionsites-web-builder',
+    'gemini-design': 'gemini-frontend-design',
     'brand': 'design-dna design-inspiration theme-factory brand-guidelines',
     'polish': 'unslop emil-design-eng impeccable taste',
     'audit': 'jury break-ui',
@@ -102,6 +103,7 @@ CAPTIONS = {
     'web-effects': 'An illustrated scroll reveal with a reduced-motion setting that shows cards immediately.',
     'weknora': 'A sample answer that quotes a source passage, names its document and flags a gap.',
     'website': 'A page layout with a clear headline, useful content and a main action.',
+    'gemini-design': 'An illustrative art direction for a bakery site, with a subject-led palette, clear opening screen and visual review checklist.',
     'brand': 'A reusable set of colours, typography and spacing rules.',
     'polish': 'A before-and-after layout showing clearer spacing and hierarchy.',
     'audit': 'A visual review with specific issues and suggested fixes.',
@@ -260,6 +262,8 @@ def make_body(skill, kind):
     if kind == 'website':
         image = (ROOT / 'public/assets/skills/frontend-design.webp').as_uri()
         return f'<div class="nav"><b>FIELDNOTES</b><span>Work &nbsp; About &nbsp; Contact</span></div><div class="hero"><h1>Make room<br>for a clear idea.</h1><p class="gap">A useful page, designed around its content.</p><img src="{image}"></div><div class="row gap">' + ''.join(f'<div class="tile"><b>{ESC(u)}</b><span>One clear place to start.</span></div>' for u in uses[:3]) + '</div>'
+    if kind == 'gemini-design':
+        return '<h1>A bakery for the morning crowd</h1><p class="gap">A warm, lively page built around fresh bread and quick pickup.</p><div class="row gap"><div class="panel"><div class="label">VISUAL DIRECTION</div><h3>Sunlit bakery window</h3><div class="swatches gap"><i style="background:#183f8f"></i><i style="background:#ff6958"></i><i style="background:#f5c348"></i><i style="background:#f2f4fa"></i></div><p class="small gap">Two type families · three body sizes · readable contrast</p></div><div class="panel"><div class="label">OPENING SCREEN</div><h2>Warm bread.<br>On your way.</h2><p class="gap">Fresh loaves, ready for the walk to work.</p><span class="pill gap">See today’s menu</span><div class="rule"></div><p class="small">Review: phone layout · contrast · reduced motion</p></div></div>'
     if kind == 'brand':
         return f'<h1>{title}</h1><p class="gap">A consistent visual language</p><div class="swatches gap"><i></i><i></i><i></i><i></i></div><div class="row gap"><div><h2>Headings with character.</h2><p class="gap">Readable body text and one accent.</p></div><div class="panel"><h3>Spacing</h3><p class="gap">4 &nbsp; 8 &nbsp; 16 &nbsp; 24 &nbsp; 32</p><div class="bar blue"></div><div class="bar"></div></div></div>'
     if kind in ['polish', 'audit']:

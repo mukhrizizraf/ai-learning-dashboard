@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-wall="manual">
 <head>
   <meta charset="utf-8">
@@ -36,13 +36,13 @@
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     } }
   </script>
-  <script defer src="./skills.js?v=20261210-catalog"></script>
+  <script defer src="./skills.js?v=v20261210-q4fv"></script>
   <script defer src="./toys.js?v=20261113-jury"></script>
-  <script defer src="./skill-images.js?v=20261210-catalog"></script>
+  <script defer src="./skill-images.js?v=v20261210-q4fv"></script>
   <link rel="stylesheet" href="./skill-previews.css?v=20261122-previews">
-  <script defer src="./preview-data.js?v=20261210-catalog"></script>
+  <script defer src="./preview-data.js?v=20261210-gemini-design"></script>
   <script defer src="./skill-previews.js?v=20261122-previews"></script>
-  <script defer src="./skill-images-home.js?v=20261122-icons"></script>
+  <script defer src="./skill-images-home.js?v=20261210-gemini-design"></script>
 </head>
 <body data-page="home">
   <a class="skip" href="#ch-share">Skip to the shelf link</a>
@@ -165,10 +165,10 @@
       popEl.style.setProperty('--fy', `${Math.round(y - innerHeight / 2)}px`);
       popEl.style.setProperty('--fr', `${x < innerWidth / 2 ? 14 : -14}deg`);
       document.getElementById('pop-body').innerHTML = `<div class="pop-in">
-        <div class="pop-top"><span class="pop-skill-art" aria-hidden="true">${window.SkillImages?.markup(s.id, false) || cube(s.cat)}</span><div><p class="pop-cat">${esc(label[s.cat])}</p><h2 id="pop-title">${esc(s.title)}</h2></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
+        <div class="pop-top"><span class="pop-skill-art" aria-hidden="true">${window.SkillImages?.markup(s.id, false) || cube(s.cat)}</span><div><p class="pop-cat">${esc(label[s.cat])}</p><h2 id="pop-title">${esc(s.title)}</h2></div><button class="close" type="button" data-close aria-label="Close">Ã—</button></div>
         <p class="pop-what">${esc(s.what)}</p>
         ${window.SkillPreviews?.markup(s.id) || ''}
-        <div class="pop-say"><p>“${esc(s.say)}”</p><button class="copy-btn" type="button" data-copy="${esc(s.say)}">Copy</button></div>
+        <div class="pop-say"><p>â€œ${esc(s.say)}â€</p><button class="copy-btn" type="button" data-copy="${esc(s.say)}">Copy</button></div>
         <div class="pop-actions"><a class="pill" href="./shelf.html#skill=${encodeURIComponent(s.id)}">How do I install it?</a></div></div>`;
       popEl.dataset.skill = s.id;
       popEl.classList.remove('closing');
@@ -241,7 +241,7 @@
         const words = String(text).split(' '); let line = '', n = 0;
         for (const w of words) {
           const test = line ? line + ' ' + w : w;
-          if (ctx.measureText(test).width > max && line) { ctx.fillText(n === lines - 1 ? line + '…' : line, x, y + n * lh); line = w; if (++n >= lines) return; }
+          if (ctx.measureText(test).width > max && line) { ctx.fillText(n === lines - 1 ? line + 'â€¦' : line, x, y + n * lh); line = w; if (++n >= lines) return; }
           else line = test;
         }
         ctx.fillText(line, x, y + n * lh);
@@ -326,7 +326,7 @@
           x.fillStyle = ink; x.beginPath(); x.roundRect(90, 330, 480, 230, 34); x.fill();
           x.fillStyle = "#fff"; x.beginPath(); x.roundRect(82, 320, 480, 230, 34); x.fill(); x.lineWidth = 8; x.strokeStyle = ink; x.stroke();
           x.fillStyle = ink; x.font = 'italic 400 44px "Instrument Serif"';
-          wrap(x, '“' + s.say.replace(/\s*:\s*…$/, '…') + '”', 110, 384, 420, 50, 5);
+          wrap(x, 'â€œ' + s.say.replace(/\s*:\s*â€¦$/, 'â€¦') + 'â€', 110, 384, 420, 50, 5);
           x.font = '800 54px "Bricolage Grotesque"'; x.fillStyle = '#fff'; x.lineWidth = 12; x.strokeStyle = ink;
           x.strokeText(s.title, 92, 720); x.fillText(s.title, 92, 720);
         } else {

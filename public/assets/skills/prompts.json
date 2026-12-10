@@ -551,6 +551,12 @@
       "id": "animxyz",
       "prompt": "Create one square transparent PNG decorative app icon for a colorful book-themed AI skill library. Isolated glossy molded enamel and ivory plastic miniature with rounded bevels, vibrant cobalt, coral and gold accents and soft studio lighting. Three-quarter view, large bold silhouette readable at 60 pixels. Entire coherent subject visible with at least 10% margin. Genuine transparent background, no floor or external cast shadow, no readable text, no watermark, no brand logo. Subject: Three layered glossy web cards at different depths on a cream platform, with a chunky coral arrow pointing upward and a short cobalt arrow pointing right. Represents CSS animations along different axes.",
       "revised": "2026-12-10"
+    },
+    {
+      "id": "gemini-frontend-design",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: single transparent 3D icon for a learning skill catalog. Depict the Gemini Frontend Design skill as a distinctive sculptural website art-direction kit: one upright miniature web page with an editorial hero layout, a colour swatch fan and two type specimen tiles, as one cohesive object. Polished toy-like 3D render with rounded forms and subtle material detail, matching the glossy 3D skill icon set. Centered compact square icon with breathing room. Bright studio light, cobalt blue, clear cyan, warm coral and restrained gold. True transparent background, no floor plane, text, letters, logos or watermark. Original composition, not a recolored existing icon.",
+      "revised": "2026-12-10"
     }
   ]
 }

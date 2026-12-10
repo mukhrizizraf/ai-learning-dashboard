@@ -1329,5 +1329,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "19c18c18bfe2d268218ad94a99190bcfeb71118728457ff873ef0ee4c0322bf7"
+  },
+  {
+    "id": "gemini-frontend-design",
+    "title": "Gemini Frontend Design",
+    "category": "design",
+    "png": "gemini-frontend-design.png",
+    "webp": "gemini-frontend-design.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "9b0fb5387a2552be9d5e56b5bfae80a54454075323f32823d3f191e515678a9d"
   }
 ]

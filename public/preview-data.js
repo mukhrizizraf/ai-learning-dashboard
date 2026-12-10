@@ -1985,6 +1985,22 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "gemini-frontend-design": {
+    "id": "gemini-frontend-design",
+    "title": "Gemini Frontend Design",
+    "label": "Sample output",
+    "caption": "An illustrative art direction for a bakery site, with a subject-led palette, clear opening screen and visual review checklist.",
+    "sampleSrc": "assets/previews/gemini-frontend-design-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/gemini-frontend-design-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Gemini Frontend Design. An illustrative art direction for a bakery site, with a subject-led palette, clear opening screen and visual review checklist.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",

@@ -60,7 +60,11 @@ with sync_playwright() as p:
     page.locator('.book .skill-art img').evaluate_all("images => images.forEach(image => image.loading = 'eager')")
     page.wait_for_function("() => [...document.querySelectorAll('.book .skill-art img')].every(i => i.complete && i.naturalWidth > 0)")
     checks['mobileMotionImages'] = page.locator('.book .skill-art img').count()
-    assert checks['mobileMotionImages'] == sum(item['category'] == 'motion' for item in records)
+    # The image manifest also includes individual artwork for skills inside packs,
+    # while the shelf renders those skills as one pack card. Compare with the
+    # category count shown by the same shelf UI, not the raw asset category total.
+    checks['mobileMotionTabCount'] = int(page.locator('#tabs .tab[data-cat="motion"] .tab-count').inner_text())
+    assert checks['mobileMotionImages'] == checks['mobileMotionTabCount']
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=str(OUT / 'motion-phone.png'), full_page=True)
     page.locator('[data-skill="review-animations"]').click()

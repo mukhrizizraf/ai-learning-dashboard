@@ -243,6 +243,7 @@ window.SKILL_DATA = {
       usageNote: 'A CSS animation library: you add ready-made animation classes to elements, such as fade in or slide up. Claude can write the HTML for you. Shown in a TikTok by Nick Saraev, from a list of animation tools by eigen on X.',
       setup: [['ask', 'Ask Claude', 'Open Claude Code in an empty folder and paste this. Claude writes the code and tells you how to run it.', 'Use AnimXYZ to make a list of cards that fade and slide in one after another when the page loads. Put it all in one HTML file.', 'Copied! Now paste it into Claude.'],
               ['install', 'Add to a project', 'Only needed for your own project. Claude can also load it in a single HTML file.', 'npm install @animxyz/core', 'Copied! Paste it into a terminal.']] },
+    demolab: { name: 'google-gemini/demolab', url: 'https://github.com/google-gemini/demolab', repo: 'google-gemini/demolab', branch: 'main', dir: 'skills' },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -1014,6 +1015,12 @@ window.SKILL_DATA = {
     { id: 'claude-code-setup', title: 'Claude Code Setup', cat: 'workflow', icon: '🧭', level: 'easy', src: 'claudecodesetup', added: '2026-12-09',
       what: 'Looks at your project and recommends Claude Code automations that fit it: hooks, skills, subagents, plugins and MCP servers.',
       useFor: ['Finding useful automations for a project', 'Deciding which plugins to add', 'Improving how Claude Code works on a repo'],
-      say: 'Run the Claude Code setup review on this project. Recommend the two automations worth adding first, with what each would do, before you change anything.' }
+      say: 'Run the Claude Code setup review on this project. Recommend the two automations worth adding first, with what each would do, before you change anything.' },
+
+    // ---------- Added 2026-12-10 (npm run add-skills: check the wording) ----------
+    { id: 'gemini-frontend-design', title: 'Gemini Frontend Design', cat: 'design', icon: '\u{1F3A8}', level: 'medium', src: 'demolab', added: '2026-12-10',
+      what: 'Guides Gemini to shape a distinctive website with deliberate layout, colour, type, imagery and motion, then review the finished page visually.',
+      useFor: ['Planning a new website or web app', 'Redesigning an existing interface', 'Reviewing the whole page before delivery'],
+      say: 'Use Gemini Frontend Design to plan and build a distinctive homepage for my bakery. Show the visual direction first, then review the finished page on desktop and mobile.' }
   ]
 };
