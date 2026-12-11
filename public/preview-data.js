@@ -84,13 +84,13 @@ window.SKILL_PREVIEW_DATA = {
     "id": "video-shotcraft",
     "title": "Video Shotcraft",
     "label": "Sample output",
-    "caption": "A product video storyboard using page captures and a sound cue timed to the action.",
+    "caption": "AI-generated illustration of a product video storyboard and timeline. This is an example, not a skill run.",
     "sampleSrc": "assets/previews/video-shotcraft-sample.webp",
     "images": [
       {
-        "src": "assets/previews/video-shotcraft-sample.webp",
+        "src": "assets/previews/video-shotcraft-illustration.webp",
         "label": "Example",
-        "alt": "Illustrative example for Video Shotcraft. A product video storyboard using page captures and a sound cue timed to the action.",
+        "alt": "Illustration of three product video scenes and an editing timeline.",
         "width": 960,
         "height": 600
       }
@@ -1797,13 +1797,13 @@ window.SKILL_PREVIEW_DATA = {
     "id": "website-from-inspiration",
     "title": "Website from Inspiration",
     "label": "Sample output",
-    "caption": "A site's look reused for a new page, built from five questions answered one at a time.",
+    "caption": "AI-generated illustration of a possible travel website design. This is an example, not a skill run.",
     "sampleSrc": "assets/previews/website-from-inspiration-sample.webp",
     "images": [
       {
-        "src": "assets/previews/website-from-inspiration-sample.webp",
+        "src": "assets/previews/website-from-inspiration-illustration.webp",
         "label": "Example",
-        "alt": "Illustrative example for Website from Inspiration. A site's look reused for a new page, built from five questions answered one at a time.",
+        "alt": "Illustration of a travel website with a coastal resort and a Find your quiet headline.",
         "width": 960,
         "height": 600
       }

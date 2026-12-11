@@ -1,0 +1,26 @@
+{
+  "website-from-inspiration": {
+    "caption": "AI-generated illustration of a possible travel website design. This is an example, not a skill run.",
+    "images": [
+      {
+        "src": "assets/previews/website-from-inspiration-illustration.webp",
+        "label": "Example",
+        "alt": "Illustration of a travel website with a coastal resort and a Find your quiet headline.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "video-shotcraft": {
+    "caption": "AI-generated illustration of a product video storyboard and timeline. This is an example, not a skill run.",
+    "images": [
+      {
+        "src": "assets/previews/video-shotcraft-illustration.webp",
+        "label": "Example",
+        "alt": "Illustration of three product video scenes and an editing timeline.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  }
+}
