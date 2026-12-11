@@ -44,6 +44,15 @@ test('every published skill has a local result preview with honest provenance', 
   }
 });
 
+test('metadata-only TikTok example does not promise video or audio analysis', async () => {
+  const { SKILL_PREVIEW_DATA: previews } = await load();
+  assert.match(previews['tiktok-reader'].caption, /metadata|caption|creator/i);
+  assert.doesNotMatch(previews['tiktok-reader'].caption, /transcript|video frame/i);
+  const generator = await readFile('scripts/build-skill-previews.py', 'utf8');
+  assert.match(generator, /'tiktok-metadata': 'tiktok-reader'/);
+  assert.match(generator, /not video or audio analysis/);
+});
+
 test('preview markup rejects private paths and escapes labels and credits', async () => {
   const source = await readFile('public/skill-previews.js', 'utf8');
   const context = vm.createContext({ window: { SKILL_PREVIEW_DATA: {

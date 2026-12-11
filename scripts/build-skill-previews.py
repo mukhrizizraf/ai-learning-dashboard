@@ -32,7 +32,8 @@ GROUPS = {
     'shotcraft': 'video-shotcraft',
     'web-effects': 'web-animation-effects',
     'weknora': 'weknora',
-    'rewrite': 'humanizer caveman i-have-adhd',
+    'rewrite': 'humanizer caveman',
+    'adhd': 'i-have-adhd',
     'research': 'deep-research llm-council last30days',
     'paper': 'econ-write academic-paper-writer',
     'document': 'doc-coauthoring docx',
@@ -45,7 +46,8 @@ GROUPS = {
     'test': 'webapp-testing playwright-mcp agent-browser',
     'connector': 'mcp-builder',
     'skill': 'skill-creator',
-    'video-read': 'tiktok-reader watch',
+    'video-read': 'watch',
+    'tiktok-metadata': 'tiktok-reader',
     'memory': 'claude-mem',
     'code': 'ponytail codex-build',
     'review': 'codex-review',
@@ -114,6 +116,7 @@ CAPTIONS = {
     'three': 'An interactive 3D object with camera and lighting controls.',
     'video': 'An editable video sequence with scenes, captions and a timeline.',
     'rewrite': 'A wordy paragraph rewritten into direct, natural language.',
+    'adhd': 'An answer that starts with the next action and uses numbered steps.',
     'research': 'A research brief that connects a question, sources and findings.',
     'paper': 'An academic draft with a question, method, evidence and limitations.',
     'document': 'An editable document with a clear structure and styled headings.',
@@ -127,6 +130,7 @@ CAPTIONS = {
     'connector': 'A connector lets an agent read from a tool or data source.',
     'skill': 'A reusable skill folder with instructions, references and checks.',
     'video-read': 'A video frame paired with a transcript and useful notes.',
+    'tiktok-metadata': 'A TikTok link with its creator, caption, hashtags and engagement data.',
     'memory': 'Project decisions and next steps saved for a later session.',
     'code': 'A focused code change, with the implementation and checks together.',
     'review': 'A code review pointing to a concrete issue and a possible fix.',
@@ -288,6 +292,8 @@ def make_body(skill, kind):
         return f'<h1>{title}</h1><div class="art gap">{art}</g></svg></div>'
     if kind == 'rewrite':
         return '<h1>Say it like a person.</h1><div class="row gap"><div class="panel"><div class="label">FIRST DRAFT</div><p class="quote">Utilize our robust solution to unlock seamless, cutting-edge productivity.</p></div><div class="paper"><div class="label">REWRITTEN</div><p class="quote">Turn your notes into a clear first draft.</p><div class="rule"></div><p class="small">Same idea. Fewer empty words.</p></div></div>'
+    if kind == 'adhd':
+        return '<h1>Start with the next action.</h1><div class="paper gap"><h2>Open your project folder.</h2><p class="gap">1. Find the file you want to change.</p><p class="gap">2. Write down the result you need.</p><p class="gap">3. Make one small change and check it.</p></div>'
     if kind == 'research':
         return f'<h1>{topic}</h1><div class="row gap"><div class="paper"><h2>Research brief</h2><div class="rule"></div><p><b>Question</b><br>What does the evidence tell us?</p><p class="gap"><b>Findings</b><br>Connect each point to a source and explain its limits.</p></div><div class="stack">' + ''.join(f'<div class="panel"><span class="tag">{i+1}</span><h3 class="gap">{x}</h3><p class="small gap">Notes and links kept together.</p></div>' for i,x in enumerate(labels)) + '</div></div>'
     if kind in ['paper', 'document', 'update']:
@@ -310,6 +316,8 @@ def make_body(skill, kind):
         return '<h1>A reusable skill</h1><div class="row gap"><div class="code">my-skill/\n  SKILL.md\n  references/\n  scripts/\n  examples/</div><div class="paper"><h2>When to use it</h2><p class="gap">A specific task and a clear trigger.</p><h3 class="gap">Steps</h3><p>Inputs, actions and checks.</p><h3 class="gap">Expected result</h3><p>Something the user can verify.</p></div></div>'
     if kind == 'video-read':
         return f'<h1>{topic}</h1><div class="row gap"><div><div class="frame" style="height:220px"><i style="width:70px;height:70px;left:40%;top:70px;clip-path:polygon(0 0,100% 50%,0 100%)"></i></div><p class="small gap">00:08 &nbsp; A useful frame</p></div><div class="paper"><h3>Transcript / notes</h3><p class="gap">The main idea, the tools mentioned, and the next step.</p><div class="rule"></div><p>Keep timestamps so the source is easy to revisit.</p></div></div>'
+    if kind == 'tiktok-metadata':
+        return '<h1>A TikTok link, organised</h1><div class="paper gap"><h3>Creator</h3><p class="gap">Example creator</p><h3 class="gap">Caption and hashtags</h3><p class="gap">A short caption · #example</p><h3 class="gap">Engagement</h3><p class="gap">Views, likes and comments</p></div><p class="small gap">This example uses link metadata, not video or audio analysis.</p>'
     if kind == 'memory':
         return '<h1>Pick up where you left off.</h1><div class="row gap"><div class="stack"><div class="panel"><h3>Project direction</h3><p class="gap">The choices already agreed.</p></div><div class="panel"><h3>Last session</h3><p class="gap">What changed and why.</p></div></div><div class="paper"><h2>Next session</h2><p class="gap">The relevant decisions come back with the task.</p><div class="rule"></div><h3>Next step</h3><p class="gap">Continue from the verified state.</p></div></div>'
     if kind in ['code', 'review', 'terminal', 'standards']:

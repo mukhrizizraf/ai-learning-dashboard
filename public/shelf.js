@@ -309,10 +309,12 @@
   }
   // A clip loads only when someone presses play, straight from its creator's site. If the network
   // or an antivirus blocks that server, the card says so and the prompt below still works.
+  const clipIllustrations = {'Shape morphing through UI states':'morph', 'Landing page 3D scroll':'scroll', 'Real-time 3D template':'gallery', 'Motion design showreel template':'showreel', 'HTML app demo skill':'demo', 'TasteSkill dashboard showcase':'dashboard', 'Cinetic skill launch film':'launch', 'Product film with Remotion':'product'};
   function clip(l) {
     if (!l.video) return '';
-    return `<div class="clip"><video preload="none" controls playsinline loop muted ${l.poster ? `poster="${esc(l.poster)}"` : ''} src="${esc(l.video)}" aria-label="${esc(l.title)} clip"></video>
-      <p class="clip-blocked" hidden>Oops, this clip won't load. Your network or antivirus might be blocking prompt-motion.com. No worries, the prompt below still works.</p></div>`;
+    const fallback = clipIllustrations[l.title] ? `./assets/previews/prompt-motion-${clipIllustrations[l.title]}-illustration.webp` : '';
+    return `<div class="clip"><video preload="none" controls playsinline loop muted ${l.poster ? `poster="${esc(l.poster)}"` : ''} ${fallback ? `data-fallback-poster="${fallback}"` : ''} src="${esc(l.video)}" aria-label="${esc(l.title)} clip"></video>
+      <p class="clip-blocked" hidden>The creator's preview is unavailable. The image shown is an AI-generated illustration; the original clip may also be unavailable. The prompt below is still available.</p></div>`;
   }
   function openCollection(c, push) {
     $('#detail').dataset.cat = c.cat;
@@ -339,7 +341,7 @@
     window.SkillPreviews?.mount($('#detail-body'));
     // Show the "blocked" note if a clip fails to load.
     $('#detail-body').querySelectorAll('.clip video').forEach(v => {
-      const blocked = () => { v.parentElement.querySelector('.clip-blocked').hidden = false; v.parentElement.classList.add('is-blocked'); };
+      const blocked = () => { if (v.dataset.fallbackPoster) v.poster = v.dataset.fallbackPoster; v.parentElement.querySelector('.clip-blocked').hidden = false; v.parentElement.classList.add('is-blocked'); };
       v.addEventListener('error', blocked, { once: true });
       // If even the preview image cannot load, say so straight away instead of showing a black box.
       const poster = v.getAttribute('poster');

@@ -19,13 +19,13 @@
     "id": "hairline",
     "title": "Hairline Figures",
     "label": "Sample output",
-    "caption": "A static preview of an isometric greenhouse figure, with the pointer interaction described.",
+    "caption": "AI-generated illustration for Hairline Figures. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/hairline-sample.webp",
     "images": [
       {
-        "src": "assets/previews/hairline-sample.webp",
+        "src": "assets/previews/hairline-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Hairline Figures. A static preview of an isometric greenhouse figure, with the pointer interaction described.",
+        "alt": "Illustrative example for Hairline Figures. Builds an interactive isometric line drawing as a self-contained HTML file, starting from an idea or an SVG.",
         "width": 960,
         "height": 600
       }
@@ -35,13 +35,13 @@
     "id": "ask-sonner",
     "title": "Sonner Notifications",
     "label": "Sample output",
-    "caption": "One notification moves through saving, success or error for a React form.",
+    "caption": "AI-generated illustration for Sonner Notifications. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/ask-sonner-sample.webp",
     "images": [
       {
-        "src": "assets/previews/ask-sonner-sample.webp",
+        "src": "assets/previews/ask-sonner-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Sonner Notifications. One notification moves through saving, success or error for a React form.",
+        "alt": "Illustrative example for Sonner Notifications. Helps build and debug the small status messages that Sonner shows in a React app.",
         "width": 960,
         "height": 600
       }
@@ -67,13 +67,13 @@
     "id": "openchatcut",
     "title": "OpenChatCut Video Editor",
     "label": "Sample output",
-    "caption": "An example selection of a short interview clip, with in and out points and a caption edit.",
+    "caption": "AI-generated illustration for OpenChatCut Video Editor. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/openchatcut-sample.webp",
     "images": [
       {
-        "src": "assets/previews/openchatcut-sample.webp",
+        "src": "assets/previews/openchatcut-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for OpenChatCut Video Editor. An example selection of a short interview clip, with in and out points and a caption edit.",
+        "alt": "Illustrative example for OpenChatCut Video Editor. Connects your coding agent to a running OpenChatCut desktop editor so it can work on your video timeline.",
         "width": 960,
         "height": 600
       }
@@ -99,13 +99,13 @@
     "id": "web-animation-effects",
     "title": "Web Animation Effects",
     "label": "Sample output",
-    "caption": "An illustrated scroll reveal with a reduced-motion setting that shows cards immediately.",
+    "caption": "AI-generated illustration for Web Animation Effects. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/web-animation-effects-sample.webp",
     "images": [
       {
-        "src": "assets/previews/web-animation-effects-sample.webp",
+        "src": "assets/previews/web-animation-effects-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Web Animation Effects. An illustrated scroll reveal with a reduced-motion setting that shows cards immediately.",
+        "alt": "Illustrative example for Web Animation Effects. Adds one focused web effect, such as a scroll reveal, pointer trail, logo marquee, tilt card or interactive globe.",
         "width": 960,
         "height": 600
       }
@@ -399,13 +399,13 @@
     "id": "design-inspiration",
     "title": "Design Inspiration",
     "label": "Sample output",
-    "caption": "A reusable set of colours, typography and spacing rules.",
+    "caption": "AI-generated illustration for Design Inspiration. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/design-inspiration-sample.webp",
     "images": [
       {
-        "src": "assets/previews/design-inspiration-sample.webp",
+        "src": "assets/previews/design-inspiration-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Design Inspiration. A reusable set of colours, typography and spacing rules.",
+        "alt": "Illustrative example for Design Inspiration. Finds real examples from the best design galleries before Claude starts designing.",
         "width": 960,
         "height": 600
       }
@@ -415,13 +415,13 @@
     "id": "canvas-design",
     "title": "Canvas Design",
     "label": "Sample output",
-    "caption": "An original graphic built from colour, composition and geometric forms.",
+    "caption": "AI-generated illustration for Canvas Design. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/canvas-design-sample.webp",
     "images": [
       {
-        "src": "assets/previews/canvas-design-sample.webp",
+        "src": "assets/previews/canvas-design-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Canvas Design. An original graphic built from colour, composition and geometric forms.",
+        "alt": "Illustrative example for Canvas Design. Creates posters and art pieces as PNG or PDF files from your idea.",
         "width": 960,
         "height": 600
       }
@@ -463,13 +463,13 @@
     "id": "apple-design",
     "title": "Apple-style Design",
     "label": "Sample output",
-    "caption": "An app screen with navigation, readable content and touch controls.",
+    "caption": "AI-generated illustration for Apple-style Design. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/apple-design-sample.webp",
     "images": [
       {
-        "src": "assets/previews/apple-design-sample.webp",
+        "src": "assets/previews/apple-design-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Apple-style Design. An app screen with navigation, readable content and touch controls.",
+        "alt": "Illustrative example for Apple-style Design. Brings Apple-style design to the web: springy motion, glass materials and clean type.",
         "width": 960,
         "height": 600
       }
@@ -479,13 +479,13 @@
     "id": "mobile-native",
     "title": "Feels Like an App",
     "label": "Sample output",
-    "caption": "An app screen with navigation, readable content and touch controls.",
+    "caption": "AI-generated illustration for Feels Like an App. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/mobile-native-sample.webp",
     "images": [
       {
-        "src": "assets/previews/mobile-native-sample.webp",
+        "src": "assets/previews/mobile-native-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Feels Like an App. An app screen with navigation, readable content and touch controls.",
+        "alt": "Illustrative example for Feels Like an App. Makes a website feel like a real phone app: no zoom bugs, no notch problems, smooth taps.",
         "width": 960,
         "height": 600
       }
@@ -495,13 +495,13 @@
     "id": "break-ui",
     "title": "Break My UI",
     "label": "Sample output",
-    "caption": "A visual review with specific issues and suggested fixes.",
+    "caption": "AI-generated illustration for Break My UI. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/break-ui-sample.webp",
     "images": [
       {
-        "src": "assets/previews/break-ui-sample.webp",
+        "src": "assets/previews/break-ui-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Break My UI. A visual review with specific issues and suggested fixes.",
+        "alt": "Illustrative example for Break My UI. Stress-tests a page with silly worst-case content (very long names, empty lists) to find what breaks.",
         "width": 960,
         "height": 600
       }
@@ -511,13 +511,13 @@
     "id": "brand-guidelines",
     "title": "Anthropic Brand Style",
     "label": "Sample output",
-    "caption": "A reusable set of colours, typography and spacing rules.",
+    "caption": "AI-generated illustration inspired by the skill?s palette. Colours are approximate; consult the skill for exact values.",
     "sampleSrc": "assets/previews/brand-guidelines-sample.webp",
     "images": [
       {
-        "src": "assets/previews/brand-guidelines-sample.webp",
+        "src": "assets/previews/brand-guidelines-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Anthropic Brand Style. A reusable set of colours, typography and spacing rules.",
+        "alt": "Illustrative example for Anthropic Brand Style. Applies Anthropic's official colours and fonts to anything Claude makes.",
         "width": 960,
         "height": 600
       }
@@ -527,13 +527,13 @@
     "id": "algorithmic-art",
     "title": "Algorithmic Art",
     "label": "Sample output",
-    "caption": "An original graphic built from colour, composition and geometric forms.",
+    "caption": "AI-generated illustration for Algorithmic Art. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/algorithmic-art-sample.webp",
     "images": [
       {
-        "src": "assets/previews/algorithmic-art-sample.webp",
+        "src": "assets/previews/algorithmic-art-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Algorithmic Art. An original graphic built from colour, composition and geometric forms.",
+        "alt": "Illustrative example for Algorithmic Art. Creates generative art with code (flow fields, particles) that you can tweak with sliders.",
         "width": 960,
         "height": 600
       }
@@ -559,13 +559,13 @@
     "id": "genjutsu",
     "title": "Genjutsu Design Pack",
     "label": "Sample output",
-    "caption": "A component board showing layouts, controls and design choices.",
+    "caption": "AI-generated illustration for Genjutsu Design Pack. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/genjutsu-sample.webp",
     "images": [
       {
-        "src": "assets/previews/genjutsu-sample.webp",
+        "src": "assets/previews/genjutsu-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Genjutsu Design Pack. A component board showing layouts, controls and design choices.",
+        "alt": "Illustrative example for Genjutsu Design Pack. A full design pipeline: art direction, a design system, motion, and a complete website build.",
         "width": 960,
         "height": 600
       }
@@ -575,13 +575,13 @@
     "id": "figma",
     "title": "Figma Pack",
     "label": "Sample output",
-    "caption": "A component board showing layouts, controls and design choices.",
+    "caption": "AI-generated illustration for Figma Pack. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/figma-sample.webp",
     "images": [
       {
-        "src": "assets/previews/figma-sample.webp",
+        "src": "assets/previews/figma-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Figma Pack. A component board showing layouts, controls and design choices.",
+        "alt": "Illustrative example for Figma Pack. Lets Claude read and create Figma designs, and turn designs into code and back.",
         "width": 960,
         "height": 600
       }
@@ -591,13 +591,13 @@
     "id": "motion-design",
     "title": "Motion Design",
     "label": "Sample output",
-    "caption": "Animation poses and timing, shown as a small motion plan.",
+    "caption": "AI-generated illustration for Motion Design. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/motion-design-sample.webp",
     "images": [
       {
-        "src": "assets/previews/motion-design-sample.webp",
+        "src": "assets/previews/motion-design-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Motion Design. Animation poses and timing, shown as a small motion plan.",
+        "alt": "Illustrative example for Motion Design. Applies classic animation principles (timing, easing, the Disney principles) to web motion.",
         "width": 960,
         "height": 600
       }
@@ -607,13 +607,13 @@
     "id": "animate",
     "title": "Animate",
     "label": "Sample output",
-    "caption": "Animation poses and timing, shown as a small motion plan.",
+    "caption": "AI-generated illustration for Animate. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/animate-sample.webp",
     "images": [
       {
-        "src": "assets/previews/animate-sample.webp",
+        "src": "assets/previews/animate-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Animate. Animation poses and timing, shown as a small motion plan.",
+        "alt": "Illustrative example for Animate. Builds an animation step by step: should it move, why, how fast, which curve, how it exits.",
         "width": 960,
         "height": 600
       }
@@ -623,13 +623,13 @@
     "id": "animation-vocabulary",
     "title": "Animation Dictionary",
     "label": "Sample output",
-    "caption": "Animation poses and timing, shown as a small motion plan.",
+    "caption": "AI-generated illustration for Animation Dictionary. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/animation-vocabulary-sample.webp",
     "images": [
       {
-        "src": "assets/previews/animation-vocabulary-sample.webp",
+        "src": "assets/previews/animation-vocabulary-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Animation Dictionary. Animation poses and timing, shown as a small motion plan.",
+        "alt": "Illustrative example for Animation Dictionary. Tells you the real name of an effect you can only describe.",
         "width": 960,
         "height": 600
       }
@@ -639,13 +639,13 @@
     "id": "find-animation-opportunities",
     "title": "Where Should It Move?",
     "label": "Sample output",
-    "caption": "Animation poses and timing, shown as a small motion plan.",
+    "caption": "AI-generated illustration for Where Should It Move?. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/find-animation-opportunities-sample.webp",
     "images": [
       {
-        "src": "assets/previews/find-animation-opportunities-sample.webp",
+        "src": "assets/previews/find-animation-opportunities-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Where Should It Move?. Animation poses and timing, shown as a small motion plan.",
+        "alt": "Illustrative example for Where Should It Move?. Looks at a page and suggests where motion would help, and where it would just distract.",
         "width": 960,
         "height": 600
       }
@@ -655,13 +655,13 @@
     "id": "review-animations",
     "title": "Animation Review",
     "label": "Sample output",
-    "caption": "Animation poses and timing, shown as a small motion plan.",
+    "caption": "AI-generated illustration for Animation Review. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/review-animations-sample.webp",
     "images": [
       {
-        "src": "assets/previews/review-animations-sample.webp",
+        "src": "assets/previews/review-animations-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Animation Review. Animation poses and timing, shown as a small motion plan.",
+        "alt": "Illustrative example for Animation Review. Reviews existing animations against a high craft bar and lists what to fix.",
         "width": 960,
         "height": 600
       }
@@ -671,13 +671,13 @@
     "id": "improve-animations",
     "title": "Animation Audit",
     "label": "Sample output",
-    "caption": "Animation poses and timing, shown as a small motion plan.",
+    "caption": "AI-generated illustration for Animation Audit. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/improve-animations-sample.webp",
     "images": [
       {
-        "src": "assets/previews/improve-animations-sample.webp",
+        "src": "assets/previews/improve-animations-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Animation Audit. Animation poses and timing, shown as a small motion plan.",
+        "alt": "Illustrative example for Animation Audit. Audits all the motion in a project and writes a ranked plan of fixes.",
         "width": 960,
         "height": 600
       }
@@ -687,13 +687,13 @@
     "id": "animation-performance",
     "title": "Smooth Animation (60 fps)",
     "label": "Sample output",
-    "caption": "Animation poses and timing, shown as a small motion plan.",
+    "caption": "AI-generated illustration for Smooth Animation (60 fps). An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/animation-performance-sample.webp",
     "images": [
       {
-        "src": "assets/previews/animation-performance-sample.webp",
+        "src": "assets/previews/animation-performance-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Smooth Animation (60 fps). Animation poses and timing, shown as a small motion plan.",
+        "alt": "Illustrative example for Smooth Animation (60 fps). Finds why an animation is choppy and makes it run smoothly.",
         "width": 960,
         "height": 600
       }
@@ -703,13 +703,13 @@
     "id": "gsap",
     "title": "GSAP Animation Pack",
     "label": "Sample output",
-    "caption": "Animation poses and timing, shown as a small motion plan.",
+    "caption": "AI-generated illustration for GSAP Animation Pack. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/gsap-sample.webp",
     "images": [
       {
-        "src": "assets/previews/gsap-sample.webp",
+        "src": "assets/previews/gsap-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for GSAP Animation Pack. Animation poses and timing, shown as a small motion plan.",
+        "alt": "Illustrative example for GSAP Animation Pack. Official skills for GSAP, a popular animation library: timelines, scroll effects and text effects.",
         "width": 960,
         "height": 600
       }
@@ -719,13 +719,13 @@
     "id": "threejs",
     "title": "Three.js 3D Pack",
     "label": "Sample output",
-    "caption": "An interactive 3D object with camera and lighting controls.",
+    "caption": "AI-generated illustration for Three.js 3D Pack. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/threejs-sample.webp",
     "images": [
       {
-        "src": "assets/previews/threejs-sample.webp",
+        "src": "assets/previews/threejs-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Three.js 3D Pack. An interactive 3D object with camera and lighting controls.",
+        "alt": "Illustrative example for Three.js 3D Pack. Everything needed to build 3D scenes in the browser: models, lights, materials, effects.",
         "width": 960,
         "height": 600
       }
@@ -735,13 +735,13 @@
     "id": "slack-gif-creator",
     "title": "GIF Maker",
     "label": "Sample output",
-    "caption": "An editable video sequence with scenes, captions and a timeline.",
+    "caption": "AI-generated illustration for GIF Maker. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/slack-gif-creator-sample.webp",
     "images": [
       {
-        "src": "assets/previews/slack-gif-creator-sample.webp",
+        "src": "assets/previews/slack-gif-creator-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for GIF Maker. An editable video sequence with scenes, captions and a timeline.",
+        "alt": "Illustrative example for GIF Maker. Makes small animated GIFs sized for chat apps like Slack.",
         "width": 960,
         "height": 600
       }
@@ -783,13 +783,13 @@
     "id": "llm-council",
     "title": "LLM Council",
     "label": "Sample output",
-    "caption": "A research brief that connects a question, sources and findings.",
+    "caption": "AI-generated illustration for LLM Council. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/llm-council-sample.webp",
     "images": [
       {
-        "src": "assets/previews/llm-council-sample.webp",
+        "src": "assets/previews/llm-council-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for LLM Council. A research brief that connects a question, sources and findings.",
+        "alt": "Illustrative example for LLM Council. Sends your question to 5 AI advisers who think alone, review each other, then give one verdict.",
         "width": 960,
         "height": 600
       }
@@ -847,13 +847,13 @@
     "id": "pptx",
     "title": "PowerPoint Slides",
     "label": "Sample output",
-    "caption": "A presentation with a clear story across several slides.",
+    "caption": "AI-generated illustration for PowerPoint Slides. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/pptx-sample.webp",
     "images": [
       {
-        "src": "assets/previews/pptx-sample.webp",
+        "src": "assets/previews/pptx-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for PowerPoint Slides. A presentation with a clear story across several slides.",
+        "alt": "Illustrative example for PowerPoint Slides. Creates and edits PowerPoint slide decks.",
         "width": 960,
         "height": 600
       }
@@ -991,13 +991,13 @@
     "id": "tiktok-reader",
     "title": "TikTok Reader",
     "label": "Sample output",
-    "caption": "A video frame paired with a transcript and useful notes.",
+    "caption": "AI-generated example of link metadata: creator, caption, hashtags and engagement. No video or audio analysis is shown.",
     "sampleSrc": "assets/previews/tiktok-reader-sample.webp",
     "images": [
       {
-        "src": "assets/previews/tiktok-reader-sample.webp",
+        "src": "assets/previews/tiktok-reader-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for TikTok Reader. A video frame paired with a transcript and useful notes.",
+        "alt": "Illustrative example for TikTok Reader. Pulls the caption, creator, hashtags and stats out of a TikTok link, so Claude can use the idea in the video. It reads the text, not the picture or sound.",
         "width": 960,
         "height": 600
       }
@@ -1076,13 +1076,13 @@
     "id": "watch",
     "title": "Watch Video",
     "label": "Sample output",
-    "caption": "A video frame paired with a transcript and useful notes.",
+    "caption": "AI-generated illustration for Watch Video. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/watch-sample.webp",
     "images": [
       {
-        "src": "assets/previews/watch-sample.webp",
+        "src": "assets/previews/watch-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Watch Video. A video frame paired with a transcript and useful notes.",
+        "alt": "Illustrative example for Watch Video. Reads timestamped video frames and available captions so Claude or Codex can answer questions about a link or local file.",
         "width": 960,
         "height": 600
       }
@@ -1119,13 +1119,13 @@
     "id": "remotion-best-practices",
     "title": "Remotion Video",
     "label": "Sample output",
-    "caption": "An editable video sequence with scenes, captions and a timeline.",
+    "caption": "AI-generated illustration for Remotion Video. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/remotion-best-practices-sample.webp",
     "images": [
       {
-        "src": "assets/previews/remotion-best-practices-sample.webp",
+        "src": "assets/previews/remotion-best-practices-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Remotion Video. An editable video sequence with scenes, captions and a timeline.",
+        "alt": "Illustrative example for Remotion Video. Guides Claude Code or Codex through creating, previewing and rendering Remotion videos, with built-in references for captions, maps and animation.",
         "width": 960,
         "height": 600
       }
@@ -1135,13 +1135,13 @@
     "id": "animate-expo",
     "title": "Animate Expo",
     "label": "Sample output",
-    "caption": "An app screen with navigation, readable content and touch controls.",
+    "caption": "AI-generated illustration for Animate Expo. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/animate-expo-sample.webp",
     "images": [
       {
-        "src": "assets/previews/animate-expo-sample.webp",
+        "src": "assets/previews/animate-expo-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Animate Expo. An app screen with navigation, readable content and touch controls.",
+        "alt": "Illustrative example for Animate Expo. Teaches Claude to add smooth animations, gestures and sheets to React Native and Expo apps.",
         "width": 960,
         "height": 600
       }
@@ -1263,13 +1263,13 @@
     "id": "prototype",
     "title": "Prototype",
     "label": "Sample output",
-    "caption": "A component board showing layouts, controls and design choices.",
+    "caption": "AI-generated illustration for Prototype. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/prototype-sample.webp",
     "images": [
       {
-        "src": "assets/previews/prototype-sample.webp",
+        "src": "assets/previews/prototype-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Prototype. A component board showing layouts, controls and design choices.",
+        "alt": "Illustrative example for Prototype. Makes several clearly different versions of one piece of UI so you can compare them.",
         "width": 960,
         "height": 600
       }
@@ -1295,13 +1295,13 @@
     "id": "slideshow",
     "title": "Live Slideshow",
     "label": "Sample output",
-    "caption": "An editable video sequence with scenes, captions and a timeline.",
+    "caption": "AI-generated illustration for Live Slideshow. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/slideshow-sample.webp",
     "images": [
       {
-        "src": "assets/previews/slideshow-sample.webp",
+        "src": "assets/previews/slideshow-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Live Slideshow. An editable video sequence with scenes, captions and a timeline.",
+        "alt": "Illustrative example for Live Slideshow. Builds a slideshow you present live, with reveals, links between slides and speaker notes.",
         "width": 960,
         "height": 600
       }
@@ -1311,13 +1311,13 @@
     "id": "taste",
     "title": "Taste",
     "label": "Sample output",
-    "caption": "A before-and-after layout showing clearer spacing and hierarchy.",
+    "caption": "AI-generated illustration for Taste. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/taste-sample.webp",
     "images": [
       {
-        "src": "assets/previews/taste-sample.webp",
+        "src": "assets/previews/taste-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Taste. A before-and-after layout showing clearer spacing and hierarchy.",
+        "alt": "Illustrative example for Taste. Studies any website and writes down its design style so you can copy the look.",
         "width": 960,
         "height": 600
       }
@@ -1327,13 +1327,13 @@
     "id": "ui-ux-pro-max",
     "title": "UI UX Pro Max",
     "label": "Sample output",
-    "caption": "A component board showing layouts, controls and design choices.",
+    "caption": "AI-generated illustration for UI UX Pro Max. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/ui-ux-pro-max-sample.webp",
     "images": [
       {
-        "src": "assets/previews/ui-ux-pro-max-sample.webp",
+        "src": "assets/previews/ui-ux-pro-max-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for UI UX Pro Max. A component board showing layouts, controls and design choices.",
+        "alt": "Illustrative example for UI UX Pro Max. Gives Claude Code or Codex a searchable library of styles, colours, fonts and design guidance for apps and websites.",
         "width": 960,
         "height": 600
       }
@@ -1343,13 +1343,13 @@
     "id": "write-swift",
     "title": "Write Swift",
     "label": "Sample output",
-    "caption": "An app screen with navigation, readable content and touch controls.",
+    "caption": "AI-generated illustration for Write Swift. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/write-swift-sample.webp",
     "images": [
       {
-        "src": "assets/previews/write-swift-sample.webp",
+        "src": "assets/previews/write-swift-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Write Swift. An app screen with navigation, readable content and touch controls.",
+        "alt": "Illustrative example for Write Swift. Helps Claude write clean, modern Swift code for iPhone and Mac apps.",
         "width": 960,
         "height": 600
       }
@@ -1444,13 +1444,13 @@
     "id": "i-have-adhd",
     "title": "I Have ADHD",
     "label": "Sample output",
-    "caption": "A wordy paragraph rewritten into direct, natural language.",
+    "caption": "AI-generated illustration for I Have ADHD. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/i-have-adhd-sample.webp",
     "images": [
       {
-        "src": "assets/previews/i-have-adhd-sample.webp",
+        "src": "assets/previews/i-have-adhd-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for I Have ADHD. A wordy paragraph rewritten into direct, natural language.",
+        "alt": "Illustrative example for I Have ADHD. Makes Claude start with the next action, number the steps and skip the preamble and recap.",
         "width": 960,
         "height": 600
       }
@@ -1460,13 +1460,13 @@
     "id": "agent-browser",
     "title": "Agent Browser",
     "label": "Sample output",
-    "caption": "A browser check that records what was tested and what needs attention.",
+    "caption": "AI-generated illustration for Agent Browser. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/agent-browser-sample.webp",
     "images": [
       {
-        "src": "assets/previews/agent-browser-sample.webp",
+        "src": "assets/previews/agent-browser-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Agent Browser. A browser check that records what was tested and what needs attention.",
+        "alt": "Illustrative example for Agent Browser. A browser command line that lets Claude Code or Codex open pages, read them as text and click or type.",
         "width": 960,
         "height": 600
       }
@@ -1556,13 +1556,13 @@
     "id": "anatomy",
     "title": "Anatomy",
     "label": "Sample output",
-    "caption": "An idea shown as an interactive machine with parts that respond to clicks.",
+    "caption": "AI-generated illustration for Anatomy. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/anatomy-sample.webp",
     "images": [
       {
-        "src": "assets/previews/anatomy-sample.webp",
+        "src": "assets/previews/anatomy-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Anatomy. An idea shown as an interactive machine with parts that respond to clicks.",
+        "alt": "Illustrative example for Anatomy. Explains an idea by building it as an interactive isometric machine you can click and play with.",
         "width": 960,
         "height": 600
       }
@@ -1668,13 +1668,13 @@
     "id": "animation-styles",
     "title": "Animation Styles",
     "label": "Sample output",
-    "caption": "Ten styles from the screenshot, with a Kuala Lumpur delivery-rider prompt in Clay 3D claymation.",
+    "caption": "AI-generated examples of six styles; the skill contains a wider reference of 27 styles.",
     "sampleSrc": "assets/previews/animation-styles-sample.webp",
     "images": [
       {
-        "src": "assets/previews/animation-styles-sample.webp",
+        "src": "assets/previews/animation-styles-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Animation Styles. Ten styles from the screenshot, with a Kuala Lumpur delivery-rider prompt in Clay 3D claymation.",
+        "alt": "Illustrative example for Animation Styles. A 27-style prompt reference, adding Chalkboard, Line Art, PS2 3D, Flat Vector, Gold Line Art, 3D CGI and Lego Style to the original list.",
         "width": 960,
         "height": 600
       }
@@ -1780,13 +1780,13 @@
     "id": "iphone-widget",
     "title": "iPhone Widget",
     "label": "Sample output",
-    "caption": "A small widget showing one bold instruction with the temperature and city underneath.",
+    "caption": "AI-generated illustration for iPhone Widget. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/iphone-widget-sample.webp",
     "images": [
       {
-        "src": "assets/previews/iphone-widget-sample.webp",
+        "src": "assets/previews/iphone-widget-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for iPhone Widget. A small widget showing one bold instruction with the temperature and city underneath.",
+        "alt": "Illustrative example for iPhone Widget. Have Claude design a small iPhone Home Screen widget, pick a style, then write the Scriptable script that runs it.",
         "width": 960,
         "height": 600
       }
@@ -1812,13 +1812,13 @@
     "id": "motion-canvas",
     "title": "Motion Canvas",
     "label": "Sample output",
-    "caption": "An idea turned into scene code, then previewed as an animation in the browser.",
+    "caption": "AI-generated illustration for Motion Canvas. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/motion-canvas-sample.webp",
     "images": [
       {
-        "src": "assets/previews/motion-canvas-sample.webp",
+        "src": "assets/previews/motion-canvas-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Motion Canvas. An idea turned into scene code, then previewed as an animation in the browser.",
+        "alt": "Illustrative example for Motion Canvas. A free tool that turns code into animated explainers. Claude writes the scenes and you preview them in the browser.",
         "width": 960,
         "height": 600
       }
@@ -1828,13 +1828,13 @@
     "id": "manim",
     "title": "Manim",
     "label": "Sample output",
-    "caption": "An equation turned into a Python scene file, then rendered as a video.",
+    "caption": "AI-generated illustration for Manim. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/manim-sample.webp",
     "images": [
       {
-        "src": "assets/previews/manim-sample.webp",
+        "src": "assets/previews/manim-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Manim. An equation turned into a Python scene file, then rendered as a video.",
+        "alt": "Illustrative example for Manim. A Python tool that turns maths into animated videos, such as graphs and equations. Claude writes the scene and you render it.",
         "width": 960,
         "height": 600
       }
@@ -1844,13 +1844,13 @@
     "id": "matter-js",
     "title": "Matter.js",
     "label": "Sample output",
-    "caption": "Objects falling, colliding and bouncing under 2D physics.",
+    "caption": "AI-generated illustration for Matter.js. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/matter-js-sample.webp",
     "images": [
       {
-        "src": "assets/previews/matter-js-sample.webp",
+        "src": "assets/previews/matter-js-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Matter.js. Objects falling, colliding and bouncing under 2D physics.",
+        "alt": "Illustrative example for Matter.js. A free 2D physics engine for the web. Add gravity, bounce and collisions to your animations. Claude writes the page.",
         "width": 960,
         "height": 600
       }
@@ -1860,13 +1860,13 @@
     "id": "anime-js",
     "title": "Anime.js",
     "label": "Sample output",
-    "caption": "Items animating one after another on a timeline, with staggered delays.",
+    "caption": "AI-generated illustration for Anime.js. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/anime-js-sample.webp",
     "images": [
       {
-        "src": "assets/previews/anime-js-sample.webp",
+        "src": "assets/previews/anime-js-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Anime.js. Items animating one after another on a timeline, with staggered delays.",
+        "alt": "Illustrative example for Anime.js. A small JavaScript library for web animation: timelines, staggered delays and loops. Claude writes the animation code.",
         "width": 960,
         "height": 600
       }
@@ -1876,13 +1876,13 @@
     "id": "blender",
     "title": "Blender",
     "label": "Sample output",
-    "caption": "A description turned into a Blender scene, with a model, a rig and keyframes.",
+    "caption": "AI-generated illustration for Blender. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/blender-sample.webp",
     "images": [
       {
-        "src": "assets/previews/blender-sample.webp",
+        "src": "assets/previews/blender-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Blender. A description turned into a Blender scene, with a model, a rig and keyframes.",
+        "alt": "Illustrative example for Blender. Lets Claude control Blender 3D. Describe a scene or a character and Claude builds, rigs and animates it for you.",
         "width": 960,
         "height": 600
       }
@@ -1892,13 +1892,13 @@
     "id": "mo-js",
     "title": "mo.js",
     "label": "Sample output",
-    "caption": "A click that sends small circles bursting outward from one point.",
+    "caption": "AI-generated illustration for mo.js. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/mo-js-sample.webp",
     "images": [
       {
-        "src": "assets/previews/mo-js-sample.webp",
+        "src": "assets/previews/mo-js-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for mo.js. A click that sends small circles bursting outward from one point.",
+        "alt": "Illustrative example for mo.js. A toolbelt for motion graphics on the web: bursts, shapes and small effects. Claude writes the code for you.",
         "width": 960,
         "height": 600
       }
@@ -1908,13 +1908,13 @@
     "id": "flubber",
     "title": "Flubber",
     "label": "Sample output",
-    "caption": "One shape morphing smoothly into a second and third shape.",
+    "caption": "AI-generated illustration for Flubber. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/flubber-sample.webp",
     "images": [
       {
-        "src": "assets/previews/flubber-sample.webp",
+        "src": "assets/previews/flubber-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Flubber. One shape morphing smoothly into a second and third shape.",
+        "alt": "Illustrative example for Flubber. Smoothly morphs one shape into another, such as a circle into a star. Good for icons and simple illustrations.",
         "width": 960,
         "height": 600
       }
@@ -1924,13 +1924,13 @@
     "id": "lottie-web",
     "title": "Lottie Web",
     "label": "Sample output",
-    "caption": "An animation file from After Effects playing and looping in a web page.",
+    "caption": "AI-generated illustration for Lottie Web. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/lottie-web-sample.webp",
     "images": [
       {
-        "src": "assets/previews/lottie-web-sample.webp",
+        "src": "assets/previews/lottie-web-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Lottie Web. An animation file from After Effects playing and looping in a web page.",
+        "alt": "Illustrative example for Lottie Web. Plays animations exported from After Effects on a web page, from a small Lottie file. Light and easy to reuse.",
         "width": 960,
         "height": 600
       }
@@ -1940,13 +1940,13 @@
     "id": "rive-runtime",
     "title": "Rive Runtime",
     "label": "Sample output",
-    "caption": "An interactive animation switching between two states when clicked.",
+    "caption": "AI-generated illustration for Rive Runtime. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/rive-runtime-sample.webp",
     "images": [
       {
-        "src": "assets/previews/rive-runtime-sample.webp",
+        "src": "assets/previews/rive-runtime-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Rive Runtime. An interactive animation switching between two states when clicked.",
+        "alt": "Illustrative example for Rive Runtime. A runtime that plays interactive Rive animations, such as buttons that change state, on a web page.",
         "width": 960,
         "height": 600
       }
@@ -1956,13 +1956,13 @@
     "id": "animxyz",
     "title": "AnimXYZ",
     "label": "Sample output",
-    "caption": "Cards fading and sliding in one after another.",
+    "caption": "AI-generated illustration for AnimXYZ. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/animxyz-sample.webp",
     "images": [
       {
-        "src": "assets/previews/animxyz-sample.webp",
+        "src": "assets/previews/animxyz-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for AnimXYZ. Cards fading and sliding in one after another.",
+        "alt": "Illustrative example for AnimXYZ. A CSS animation library. Add ready-made animation classes to cards, lists and headings to bring a page to life.",
         "width": 960,
         "height": 600
       }
@@ -1988,13 +1988,13 @@
     "id": "gemini-frontend-design",
     "title": "Gemini Frontend Design",
     "label": "Sample output",
-    "caption": "An illustrative art direction for a bakery site, with a subject-led palette, clear opening screen and visual review checklist.",
+    "caption": "AI-generated illustration for Gemini Frontend Design. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/gemini-frontend-design-sample.webp",
     "images": [
       {
-        "src": "assets/previews/gemini-frontend-design-sample.webp",
+        "src": "assets/previews/gemini-frontend-design-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for Gemini Frontend Design. An illustrative art direction for a bakery site, with a subject-led palette, clear opening screen and visual review checklist.",
+        "alt": "Illustrative example for Gemini Frontend Design. Guides Gemini to shape a distinctive website with deliberate layout, colour, type, imagery and motion, then review the finished page visually.",
         "width": 960,
         "height": 600
       }
@@ -2004,13 +2004,13 @@
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
     "label": "Sample output",
-    "caption": "Animation poses and timing, shown as a small motion plan.",
+    "caption": "AI-generated illustration for PROMPT MOTION DESIGN IDEAS. An illustrative example, not an actual skill run.",
     "sampleSrc": "assets/previews/prompt-motion-design-ideas-sample.webp",
     "images": [
       {
-        "src": "assets/previews/prompt-motion-design-ideas-sample.webp",
+        "src": "assets/previews/prompt-motion-design-ideas-visual-20261211.webp",
         "label": "Example",
-        "alt": "Illustrative example for PROMPT MOTION DESIGN IDEAS. Animation poses and timing, shown as a small motion plan.",
+        "alt": "Illustrative example for PROMPT MOTION DESIGN IDEAS. Study eight examples of UI morphing, 3D camera moves, showreels and product demos.",
         "width": 960,
         "height": 600
       }
