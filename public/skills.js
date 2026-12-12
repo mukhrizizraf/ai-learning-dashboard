@@ -247,6 +247,11 @@ window.SKILL_DATA = {
     demolab: { name: 'google-gemini/demolab', url: 'https://github.com/google-gemini/demolab', repo: 'google-gemini/demolab', branch: 'main', dir: 'skills' },
     motionmaxxing: { name: 'Tejas Makwana', url: 'https://github.com/Tejashmakwana/motionmaxxing', repo: 'Tejashmakwana/motionmaxxing', branch: 'main', dir: '', root: true,
       usageNote: 'Needs Node.js 22 or newer, Python 3, ffmpeg and Google Chrome. Videos render on your own computer. Voice, music and sound effects are optional and need an ElevenLabs key. It is an early release. Found in a TikTok by coachspitz.ai.' },
+    contentskills: { name: 'Blotato', url: 'https://github.com/blotato/contentskills', repo: 'blotato/contentskills', branch: 'main', dir: '',
+      usageNote: 'A free video app with skills, not a single skill. It downloads about 2.5 GB (lite: about 1 GB) and needs Node.js 22 or newer, FFmpeg and uv. Videos, voice and captions run on your computer with no account or key. The built-in voice is English only. Posting to social media goes through Blotato, which is paid; skip it and upload the video yourself. Found in a TikTok by Sabrina Ramonov.',
+      setup: [['ask', 'Ask Claude', 'Paste this into Claude Code. It downloads the app, sets it up and tells you when it is ready.', 'setup https://github.com/blotato/contentskills', 'Copied! Now paste it into Claude.'],
+              ['lite', 'Lite', 'Smaller, for videos from a topic or script. It cannot edit your own clips.', 'setup lite https://github.com/blotato/contentskills', 'Copied! Now paste it into Claude.'],
+              ['open', 'Open it later', 'Open the contentskills folder in Claude Code and paste this. Your videos appear at http://localhost:3000.', 'open my studio', 'Copied! Now paste it into Claude.']] },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -1030,6 +1035,12 @@ window.SKILL_DATA = {
     { id: 'motionmaxxing', title: 'Motionmaxxing', cat: 'motion', icon: '🎬', level: 'technical', src: 'motionmaxxing', added: '2026-12-12',
       what: 'Makes motion graphics films such as launch videos and promos. Claude plans the idea, animates with timing measured from professional work, renders the film and checks it.',
       useFor: ['Launch and promo videos', 'Short brand stings and moving text', 'Rating and fixing a weak video draft'],
-      say: '/motionmaxxing make a 20s launch film for [your website]. I want to see the idea and the storyboard before you build.' }
+      say: '/motionmaxxing make a 20s launch film for [your website]. I want to see the idea and the storyboard before you build.' },
+
+    // ---------- Added 2026-12-12 ----------
+    { id: 'contentskills', title: 'ContentSkills', cat: 'motion', icon: '🎙', level: 'medium', src: 'contentskills', added: '2026-12-12',
+      what: 'Ask for a short vertical video, check the storyboard in your browser, leave notes and approve. It can also edit your own clips or copy the style of a video you like.',
+      useFor: ['Reels, TikToks and Shorts', 'Editing a talking-head clip with captions', 'Videos from a topic or script, without filming'],
+      say: 'Make a 30-second video about [your topic]. Show me the storyboard before you make it.' }
   ]
 };

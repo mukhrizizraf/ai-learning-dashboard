@@ -1,6 +1,6 @@
 # Future skill icons
 
-19 spare 3D-style illustrations for future skills.
+18 spare 3D-style illustrations for future skills.
 
 - PNG: 512 x 512, transparent, suitable for uploads.
 - WebP: 256 x 256, transparent, optimised for the app.

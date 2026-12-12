@@ -1351,5 +1351,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "5264ffd7d3149f7090d48611056d5b03f3510cf2fb08860c15a761d6611708d6"
+  },
+  {
+    "id": "contentskills",
+    "title": "Contentskills",
+    "category": "motion",
+    "png": "contentskills.png",
+    "webp": "contentskills.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "079ceebf6eebc7f7756e579e1fad4b59deae8e4d26fadab90f057200408616e7"
   }
 ]

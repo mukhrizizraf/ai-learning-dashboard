@@ -48,18 +48,6 @@
     "sha256": "5fef0e23dfd3555d902f5023f6093801063a6e2cc80c2ce95531b419bfb6913c"
   },
   {
-    "id": "audio-studio",
-    "title": "Audio Studio",
-    "category": "motion",
-    "status": "available for a future skill",
-    "png": "audio-studio.png",
-    "webp": "audio-studio.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "079ceebf6eebc7f7756e579e1fad4b59deae8e4d26fadab90f057200408616e7"
-  },
-  {
     "id": "automation",
     "title": "Workflow Automation",
     "category": "workflow",

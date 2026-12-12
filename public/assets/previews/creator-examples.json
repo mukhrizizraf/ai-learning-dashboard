@@ -205,5 +205,23 @@
       "url": "https://github.com/Tejashmakwana/motionmaxxing",
       "license": "Apache-2.0"
     }
+  },
+  "contentskills": {
+    "label": "Creator's example",
+    "caption": "The repository’s showcase: 100 looks made from one take. Not made on your computer.",
+    "images": [
+      {
+        "src": "assets/previews/contentskills-showcase.webp",
+        "width": 1600,
+        "height": 760,
+        "label": "Example",
+        "alt": "Grid of 100 short-video frames showing different effects, themes, captions and charts applied to one recording."
+      }
+    ],
+    "credit": {
+      "name": "Blotato",
+      "url": "https://github.com/blotato/contentskills",
+      "license": "MIT"
+    }
   }
 }

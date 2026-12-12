@@ -2029,6 +2029,27 @@ window.SKILL_PREVIEW_DATA = {
       "license": "Apache-2.0"
     }
   },
+  "contentskills": {
+    "id": "contentskills",
+    "title": "ContentSkills",
+    "label": "Creator's example",
+    "caption": "The repository’s showcase: 100 looks made from one take. Not made on your computer.",
+    "sampleSrc": "assets/previews/contentskills-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/contentskills-showcase.webp",
+        "width": 1600,
+        "height": 760,
+        "label": "Example",
+        "alt": "Grid of 100 short-video frames showing different effects, themes, captions and charts applied to one recording."
+      }
+    ],
+    "credit": {
+      "name": "Blotato",
+      "url": "https://github.com/blotato/contentskills",
+      "license": "MIT"
+    }
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
