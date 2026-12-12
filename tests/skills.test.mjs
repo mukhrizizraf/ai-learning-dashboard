@@ -91,3 +91,12 @@ test('the homepage front-book text in the HTML matches the first home book', asy
   assert.match(html, new RegExp(`id="front-name"[^>]*>${esc(s.title)}</button>`));
   assert.ok(html.includes(`id="front-what">${esc(s.what)}</p>`), 'front-what equals ' + first + '.what');
 });
+
+test('step-by-step guides have a source and a title and text for every step', async () => {
+  const context = vm.createContext({ window: {} });
+  vm.runInContext(await readFile('public/skills.js', 'utf8'), context);
+  for (const s of context.window.SKILL_DATA.skills.filter(item => item.steps)) {
+    assert.ok(s.stepsFrom, s.id);
+    for (const step of s.steps) assert.ok(step[0] && step[1], s.id);
+  }
+});

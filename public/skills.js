@@ -1041,6 +1041,14 @@ window.SKILL_DATA = {
     { id: 'contentskills', title: 'ContentSkills', cat: 'motion', icon: '🎙', level: 'medium', src: 'contentskills', added: '2026-12-12',
       what: 'Ask for a short vertical video, check the storyboard in your browser, leave notes and approve. It can also edit your own clips or copy the style of a video you like.',
       useFor: ['Reels, TikToks and Shorts', 'Editing a talking-head clip with captions', 'Videos from a topic or script, without filming'],
-      say: 'Make a 30-second video about [your topic]. Show me the storyboard before you make it.' }
+      say: 'Make a 30-second video about [your topic]. Show me the storyboard before you make it.',
+      stepsFrom: 'Sabrina Ramonov’s TikTok',
+      steps: [['Open your agent', 'Claude Code, Grok Bot or ChatGPT Codex.'],
+        ['Type the setup line', 'It installs everything and connects. If your agent cannot find it, use the line with the link under How to install.', 'setup blotato contentskills'],
+        ['Ask for a video', 'Say what it should be about. The video’s example:', 'make a video about why cats knock things off tables'],
+        ['Drop in a viral reel you love', 'It copies the hook, pace and style. Saving the video and dropping the file works better than pasting a TikTok or Instagram link.'],
+        ['Review the storyboard', 'Check it in your browser, scene by scene, then press Approve.'],
+        ['Talk to your editor', 'If something feels off, just say so, like a real editor. For example:', 'make the hook punchier'],
+        ['Post to social media', 'This needs a paid Blotato account. To stay free, download the video and upload it yourself.', 'post to socials with blotato']] }
   ]
 };

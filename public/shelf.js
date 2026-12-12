@@ -360,6 +360,7 @@
       <p class="lead">${esc(s.what)}</p>
       ${window.SkillPreviews?.markup(s.id) || ''}
       <h3>Best for</h3><ul class="uses">${s.useFor.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
+      ${s.steps ? `<h3>How to use, step by step</h3><p class="note" style="margin-top:0">From ${esc(s.stepsFrom)}.</p><ol class="uses">${s.steps.map(([t, d, line]) => `<li><strong>${esc(t)}.</strong> ${esc(d)}${line ? `<pre class="code">${esc(line)}</pre><div class="code-row"><button class="btn small" type="button" data-copy="${esc(line)}" data-done="Copied! Now paste it into your agent.">Copy</button></div>` : ''}</li>`).join('')}</ol>` : ''}
       <h3>What to type</h3><div class="say"><p>“${esc(s.say)}”</p><button class="btn primary" type="button" data-copy="${esc(s.say)}">Copy</button></div>
       <p class="note">${esc(D.levels[s.level].hint)} ${src.usageNote ? esc(src.usageNote) : src.mcp ? 'After connecting, ask Claude Code or Codex to use the Playwright browser tools.' : `In Claude Code you can also type <code>/${esc(s.members ? s.members[0][0] : s.id)}</code> to start it right away.`}</p>
       ${installHtml(s)}
