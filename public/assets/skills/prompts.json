@@ -557,6 +557,12 @@
       "tool": "built-in image_gen",
       "prompt": "Use case: stylized-concept. Asset type: single transparent 3D icon for a learning skill catalog. Depict the Gemini Frontend Design skill as a distinctive sculptural website art-direction kit: one upright miniature web page with an editorial hero layout, a colour swatch fan and two type specimen tiles, as one cohesive object. Polished toy-like 3D render with rounded forms and subtle material detail, matching the glossy 3D skill icon set. Centered compact square icon with breathing room. Bright studio light, cobalt blue, clear cyan, warm coral and restrained gold. True transparent background, no floor plane, text, letters, logos or watermark. Original composition, not a recolored existing icon.",
       "revised": "2026-12-10"
+    },
+    {
+      "id": "motionmaxxing",
+      "tool": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: ONE individual skill icon for a colourful learning app. Create ONE polished miniature 3D object composition: a chunky violet vintage movie camera with two amber circular reels on top, coral lens housing and a small ivory tripod. Toy-like resin and softly frosted acrylic with selective chrome details, rounded bevels, tactile substantial depth, isometric three-quarter view, soft studio light from upper left, coherent premium collectible style. Bright cobalt #2f6bff, coral #ff5f68, amber #ffbd3d, violet #a259ff and ivory; keep shapes distinctive. Large centred subject occupying 78% of the square canvas with generous empty margin. Transparent background with genuine alpha, no floor plane, no circular badge, no backdrop, no text, no letters or numbers, no watermark. Readable silhouette as an app icon at 80 pixels. Full object visible, nothing cut off.",
+      "revised": "2026-12-12"
     }
   ]
 }

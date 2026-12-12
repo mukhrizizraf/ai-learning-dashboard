@@ -123,7 +123,8 @@
   "video-shotcraft",
   "web-animation-effects",
   "weknora",
-  "gemini-frontend-design"
+  "gemini-frontend-design",
+  "motionmaxxing"
 ]);
   const known = new Set(ids);
   const src = (id, format = 'webp') => known.has(id) && ['webp', 'png'].includes(format) ? './assets/skills/' + id + '.' + format : '';

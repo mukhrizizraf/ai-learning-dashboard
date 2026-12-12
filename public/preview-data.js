@@ -2001,6 +2001,34 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "motionmaxxing": {
+    "id": "motionmaxxing",
+    "title": "Motionmaxxing",
+    "label": "Creator's example",
+    "caption": "From the repository’s study strip: a default choice next to the decision the skill pushes for. Invented brand, still images, not a rendered film.",
+    "sampleSrc": "assets/previews/motionmaxxing-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/motionmaxxing-after.webp",
+        "width": 779,
+        "height": 437,
+        "label": "With the skill’s thinking",
+        "alt": "A logo turned into the product’s own switch: Round up every purchase. Invented brand, from the motionmaxxing repository."
+      },
+      {
+        "src": "assets/previews/motionmaxxing-before.webp",
+        "width": 779,
+        "height": 437,
+        "label": "Default choice",
+        "alt": "A plain logo, glow and tagline on a purple gradient. Invented brand, from the motionmaxxing repository."
+      }
+    ],
+    "credit": {
+      "name": "Tejas Makwana",
+      "url": "https://github.com/Tejashmakwana/motionmaxxing",
+      "license": "Apache-2.0"
+    }
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",

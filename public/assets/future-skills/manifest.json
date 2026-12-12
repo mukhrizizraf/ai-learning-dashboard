@@ -226,17 +226,5 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "237591b85ef301e62d8e04f628c4be234702bc6e298df7551c15301906e84e0b"
-  },
-  {
-    "id": "video-production",
-    "title": "Video Production",
-    "category": "motion",
-    "status": "available for a future skill",
-    "png": "video-production.png",
-    "webp": "video-production.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "5264ffd7d3149f7090d48611056d5b03f3510cf2fb08860c15a761d6611708d6"
   }
 ]

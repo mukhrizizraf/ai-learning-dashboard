@@ -245,6 +245,8 @@ window.SKILL_DATA = {
       setup: [['ask', 'Ask Claude', 'Open Claude Code in an empty folder and paste this. Claude writes the code and tells you how to run it.', 'Use AnimXYZ to make a list of cards that fade and slide in one after another when the page loads. Put it all in one HTML file.', 'Copied! Now paste it into Claude.'],
               ['install', 'Add to a project', 'Only needed for your own project. Claude can also load it in a single HTML file.', 'npm install @animxyz/core', 'Copied! Paste it into a terminal.']] },
     demolab: { name: 'google-gemini/demolab', url: 'https://github.com/google-gemini/demolab', repo: 'google-gemini/demolab', branch: 'main', dir: 'skills' },
+    motionmaxxing: { name: 'Tejas Makwana', url: 'https://github.com/Tejashmakwana/motionmaxxing', repo: 'Tejashmakwana/motionmaxxing', branch: 'main', dir: '', root: true,
+      usageNote: 'Needs Node.js 22 or newer, Python 3, ffmpeg and Google Chrome. Videos render on your own computer. Voice, music and sound effects are optional and need an ElevenLabs key. It is an early release. Found in a TikTok by coachspitz.ai.' },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -1022,6 +1024,12 @@ window.SKILL_DATA = {
     { id: 'gemini-frontend-design', title: 'Gemini Frontend Design', cat: 'design', icon: '\u{1F3A8}', level: 'medium', src: 'demolab', added: '2026-12-10',
       what: 'Guides Gemini to shape a distinctive website with deliberate layout, colour, type, imagery and motion, then review the finished page visually.',
       useFor: ['Planning a new website or web app', 'Redesigning an existing interface', 'Reviewing the whole page before delivery'],
-      say: 'Use Gemini Frontend Design to plan and build a distinctive homepage for my bakery. Show the visual direction first, then review the finished page on desktop and mobile.' }
+      say: 'Use Gemini Frontend Design to plan and build a distinctive homepage for my bakery. Show the visual direction first, then review the finished page on desktop and mobile.' },
+
+    // ---------- Added 2026-12-12 ----------
+    { id: 'motionmaxxing', title: 'Motionmaxxing', cat: 'motion', icon: '🎬', level: 'technical', src: 'motionmaxxing', added: '2026-12-12',
+      what: 'Makes motion graphics films such as launch videos and promos. Claude plans the idea, animates with timing measured from professional work, renders the film and checks it.',
+      useFor: ['Launch and promo videos', 'Short brand stings and moving text', 'Rating and fixing a weak video draft'],
+      say: '/motionmaxxing make a 20s launch film for [your website]. I want to see the idea and the storyboard before you build.' }
   ]
 };
