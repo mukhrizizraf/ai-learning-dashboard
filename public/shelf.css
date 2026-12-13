@@ -209,6 +209,16 @@ dialog[open] .sheet>:nth-child(2){animation-delay:.05s}dialog[open] .sheet>:nth-
 code{font-family:var(--mono);font-size:.85em}
 #combinations{width:min(760px,calc(100% - 28px))}
 #combinations .sheet{padding-top:22px}
+.recipe-launch{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0 20px;padding:14px 16px;border:1.5px solid #c8c5ec;border-radius:15px;background:#efedff;color:var(--ink);text-align:left;cursor:pointer}
+.recipe-launch>span:nth-child(2){display:grid;gap:3px;flex:1}.recipe-launch strong{font-size:.95rem}.recipe-launch small{font-size:.8rem;line-height:1.3;color:var(--ink-2)}
+.recipe-launch-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:11px;background:#d9d4ff;font-size:1.3rem}
+.recipe-launch:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.combo-setup{margin:16px 0;padding:14px;border-radius:12px;background:#f1f0fb;font-size:.85rem;line-height:1.5;color:var(--ink-2)}
+.combo summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.combo summary::-webkit-details-marker{display:none}
+.combo summary>span:first-child{display:grid;gap:5px;flex:1}.combo summary strong{font-size:1rem}.combo summary small{font-size:.82rem;line-height:1.4;color:var(--ink-2)}
+.combo summary::after{content:'+';font-size:1.4rem}.combo[open] summary::after{content:'−'}
+.combo summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px}.combo-count{white-space:nowrap;font-size:.75rem;font-weight:700;color:var(--ink-3)}
+.combo-prompt{margin-top:16px;padding:16px;border-radius:12px;background:#f4f4f7}.combo-prompt h4{margin:0 0 8px;font-size:.9rem}.combo-prompt p{font-size:.85rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .combo{padding:22px 0;border-bottom:1px solid var(--line)}
 .combo h3{margin:0;font-size:1.05rem;line-height:1.3}
 .combo-when,.combo-why{margin-top:8px;color:var(--ink-2);font-size:.875rem;line-height:1.6}

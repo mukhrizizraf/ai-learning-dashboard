@@ -7,6 +7,14 @@
   if (!D) { $('#groups').innerHTML = '<p class="empty"><strong>The skills did not load.</strong>Keep skills.js in the same folder as this page.</p>'; return; }
 
   const COMBINATIONS = [
+    { title: 'Build a dashboard without generic AI styling', when: 'You have data or a dashboard idea and want an original, useful interface.',
+      steps: [['ui-ux-pro-max', 'Choose a visual direction, layout, type and colours that suit the audience.'], ['frontend-design', 'Build the dashboard around the real data, decisions and user tasks.'], ['unslop', 'Review and polish generic layouts, copy, spacing and visual details.'], ['playwright-mcp', 'Check the dashboard and interactions at desktop and phone sizes.']],
+      why: 'Design guidance, implementation, visual review and browser testing each cover a different part of the job.',
+      prompt: 'Build a dashboard for [project and audience] using [data or files]. Its main purpose is [decisions users need to make]. Use ui-ux-pro-max to propose a visual direction, frontend-design to build it, unslop to review and improve generic-looking design, and Playwright Browser to test the result on desktop and phone. Use real data, label any sample data, and report what you tested. If a skill or browser tool is unavailable, tell me and suggest the closest available alternative.' },
+    { title: 'Make a one-minute project video montage', when: 'You have project photos, footage or screen recordings and want a short edited video.',
+      steps: [['hyperframes', 'Plan the 60-second timeline, arrange the supplied visuals and build an editable video.'], ['video-shotcraft', 'Improve shot order, pacing and sound using its video-production guidance.'], ['hyperframes', 'Preview and render the finished video, then check the result.']],
+      why: 'HyperFrames provides the editable composition and render tools; Video Shotcraft adds practical pacing and shot guidance.',
+      prompt: 'Create a 60-second montage for [project and audience] using my supplied files in [folder]. The message is [main message]; use [landscape or portrait] format. Use hyperframes to plan and build an editable timeline, and video-shotcraft to improve pacing, shot order and sound. Add concise captions, use only media I provide or have permission to use, render an MP4, and check the timing and readability. Ask for missing assets before inventing project facts. Tell me if either skill or a required tool is unavailable.' },
     { title: 'Polish and check a website', when: 'You have a site or app that needs a clearer design and a final browser check.',
       steps: [['modern-web-guidance', 'Check current browser, accessibility and platform guidance before editing.'], ['ui-ux-pro-max', 'Choose a fitting style, colours and type for the interface.'], ['unslop', 'Review the screen and make focused visual improvements.'], ['playwright-mcp', 'Open the result in a browser and check the main interactions.']],
       why: 'The stack moves from current constraints to design choices, then polish and a real browser check.',
@@ -16,7 +24,7 @@
       why: 'One skill gathers runtime evidence, one follows the code paths, and one keeps the repair focused.',
       prompt: 'Investigate this unfamiliar app before editing. Use reverse-engineer-anything to reproduce and record the behaviour, graphify to trace the relevant code paths, then Ponytail to propose the smallest complete fix. Show me the evidence and proposed change before making edits.' },
     { title: 'Take a panel study from method to paper', when: 'You have a panel-data research question and want a reproducible analysis and a paper draft.',
-      steps: [['auto-empirical-research-skills', 'Find a suitable empirical workflow and method-specific skill.'], ['python-panel-data', 'Plan and run an appropriate panel or causal analysis after the design is confirmed.'], ['academic-paper-writer', 'Draft the paper from the actual code, estimates and results.']],
+      steps: [['auto-empirical-research-skills', 'Find a suitable empirical workflow and method-specific skill.'], ['econ-agent-skills', 'Use the panel-data and academic-writing skills in this pack for the analysis and paper.']],
       why: 'The first step routes the research task; the next handles the analysis; the last ties the writing back to real results.',
       prompt: 'Help me take this panel-data study from method choice to a paper. Start with auto-empirical-research-skills to identify a suitable workflow. Use python-panel-data to plan the analysis and ask me to confirm the research question, data structure and design before estimation. Then use academic-paper-writer to draft from the actual code and results only; flag anything not yet established.' },
     { title: 'Turn a video reference into an explainer', when: 'You have a lecture or demo video and want to create a new short visual explanation from its key ideas.',
@@ -102,10 +110,10 @@
     workflow: 'M6 6h12v12H6z M9 9h6v6H9z M9 2v4 M15 2v4 M9 18v4 M15 18v4 M2 9h4 M2 15h4 M18 9h4 M18 15h4' };
   const svg = (d, w = 16) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 
-  $('#combination-list').innerHTML = COMBINATIONS.map(combo => `<section class="combo"><h3>${esc(combo.title)}</h3><p class="combo-when"><strong>Use this when:</strong> ${esc(combo.when)}</p><ol class="combo-steps">${combo.steps.map(([id, detail], i) => {
+  $('#combination-list').innerHTML = COMBINATIONS.map(combo => `<details class="combo"><summary><span><strong>${esc(combo.title)}</strong><small>${esc(combo.when)}</small></span><span class="combo-count">${new Set(combo.steps.map(step => step[0])).size} skills</span></summary><ol class="combo-steps">${combo.steps.map(([id, detail], i) => {
     const skill = items.find(item => item.id === id);
     return `<li class="combo-step"><span class="combo-n" aria-hidden="true">${i + 1}</span><div><button class="combo-skill" type="button" data-combo-skill="${esc(id)}">${esc(skill?.title || id)}</button><p>${esc(detail)}</p></div></li>`;
-    }).join('')}</ol><p class="combo-why"><strong>Why the stack helps:</strong> ${esc(combo.why)}</p><div class="combo-actions"><button class="btn primary" type="button" aria-label="Copy workflow: ${esc(combo.title)}" data-copy="${esc(combo.prompt)}" data-done="Workflow copied. Paste it into your assistant.">Copy workflow</button></div></section>`).join('');
+    }).join('')}</ol><p class="combo-why"><strong>Why these skills:</strong> ${esc(combo.why)}</p><div class="combo-prompt"><h4>Example prompt</h4><p>${esc(combo.prompt)}</p><div class="combo-actions"><button class="btn primary" type="button" aria-label="Copy prompt: ${esc(combo.title)}" data-copy="${esc(combo.prompt)}" data-done="Prompt copied. Change the bracketed details before sending.">Copy prompt</button></div></div></details>`).join('');
 
   // ---------- small helpers ----------
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400); }
