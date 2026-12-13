@@ -39,9 +39,9 @@
   <script defer src="./skills.js?v=20261212-steps"></script>
   <script defer src="./toys.js?v=20261113-jury"></script>
   <script defer src="./skill-images.js?v=v20261212-m2yw"></script>
-  <link rel="stylesheet" href="./skill-previews.css?v=20261122-previews">
+  <link rel="stylesheet" href="./skill-previews.css?v=20261213-guide">
   <script defer src="./preview-data.js?v=20261212-contentskills"></script>
-  <script defer src="./skill-previews.js?v=20261122-previews"></script>
+  <script defer src="./skill-previews.js?v=20261213-guide"></script>
   <script defer src="./skill-images-home.js?v=20261210-gemini-design"></script>
 </head>
 <body data-page="home">
@@ -167,9 +167,11 @@
       document.getElementById('pop-body').innerHTML = `<div class="pop-in">
         <div class="pop-top"><span class="pop-skill-art" aria-hidden="true">${window.SkillImages?.markup(s.id, false) || cube(s.cat)}</span><div><p class="pop-cat">${esc(label[s.cat])}</p><h2 id="pop-title">${esc(s.title)}</h2></div><button class="close" type="button" data-close aria-label="Close">Ã—</button></div>
         <p class="pop-what">${esc(s.what)}</p>
+        ${window.SkillPreviews?.guide(s) || ''}
         ${window.SkillPreviews?.markup(s.id) || ''}
+        <h3>Example prompt to try</h3><p>Copy and change the details for your own project.</p>
         <div class="pop-say"><p>â€œ${esc(s.say)}â€</p><button class="copy-btn" type="button" data-copy="${esc(s.say)}">Copy</button></div>
-        <div class="pop-actions"><a class="pill" href="./shelf.html#skill=${encodeURIComponent(s.id)}">How do I install it?</a></div></div>`;
+        <div class="pop-actions"><a class="pill" href="./shelf.html#skill=${encodeURIComponent(s.id)}">Full guide and installation</a></div></div>`;
       popEl.dataset.skill = s.id;
       popEl.classList.remove('closing');
       if (popEl.open) popEl.close();
