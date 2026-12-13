@@ -59,6 +59,10 @@ svg{flex:none}
 
 /* ---------- Title bar ---------- */
 .bar{grid-area:bar;position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:14px;min-height:var(--bar);padding:12px 28px;background:rgba(245,245,247,.94);border-bottom:1px solid var(--line)}
+.sort-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 20px;font-size:.85rem;font-weight:700}
+.sort-bar select{min-height:44px;max-width:100%;padding:0 34px 0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.sort-bar select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sort-bar span{font-size:.8rem;font-weight:400;color:var(--ink-3)}
 .bar-home{display:none}
 .bar-title{display:flex;align-items:baseline;gap:10px;min-width:0}
 .bar-title h1{font-size:1.6rem;font-weight:800;letter-spacing:-.035em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -31,7 +31,7 @@
   const isNew = s => s.added && (Date.now() - new Date(s.added + 'T00:00:00').getTime()) < 30 * 864e5;
   // '3 Dec' (the year only when it is not this year); '' when a skill has no recorded date.
   const dateText = s => { if (!s.added) return ''; const d = new Date(s.added + 'T00:00:00'); const o = { day: 'numeric', month: 'short' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-GB', o); };
-  const skills = [...D.skills].sort((a, b) => (isNew(b) ? 1 : 0) - (isNew(a) ? 1 : 0));
+  const skills = [...D.skills];
   const items = [...collections, ...skills];
   const searchAliases = {
     pptx: 'make slides, create a presentation, slide decks',
@@ -75,7 +75,24 @@
   const storedSaved = readPreference('saved', []);
   const saved = new Set(Array.isArray(storedSaved) ? storedSaved.filter(id => items.some(s => s.id === id)) : []);
   const preferredCat = readPreference('category', 'all');
-  const state = { cat: cats[preferredCat] ? preferredCat : 'all', q: '', easy: false, savedOnly: false, view: readPreference('view', 'cards') === 'list' ? 'list' : 'cards' };
+  const state = { cat: cats[preferredCat] ? preferredCat : 'all', q: '', easy: false, savedOnly: false, sort: readPreference('sort', 'name') === 'date' ? 'date' : 'name', view: readPreference('view', 'cards') === 'list' ? 'list' : 'cards' };
+  const byName = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true });
+  function compareSkills(a, b) {
+    if (state.sort === 'date') {
+      const aDate = /^\d{4}-\d{2}-\d{2}$/.test(a.added || '') ? a.added : '';
+      const bDate = /^\d{4}-\d{2}-\d{2}$/.test(b.added || '') ? b.added : '';
+      if (aDate !== bDate) return aDate < bDate ? 1 : -1;
+    }
+    return byName(a, b);
+  }
+  $('#sort-order').value = state.sort;
+  $('#sort-note').hidden = state.sort !== 'date';
+  $('#sort-order').addEventListener('change', event => {
+    state.sort = event.target.value === 'date' ? 'date' : 'name';
+    savePreference('sort', state.sort);
+    $('#sort-note').hidden = state.sort !== 'date';
+    renderShelf();
+  });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Small line icons, only for the phone tab bar where labels are short.
@@ -187,7 +204,7 @@
       return;
     }
     $('#groups').innerHTML = D.categories.map(c => {
-      const list = found.filter(s => s.cat === c.id);
+      const list = found.filter(s => s.cat === c.id).sort(compareSkills);
       if (!list.length) return '';
       return `<section class="group" data-cat="${c.id}" aria-labelledby="g-${c.id}"><div class="group-head">${headCube(c.id)}<h2 id="g-${c.id}">${esc(c.label)}</h2><span>${list.length}</span></div><ul class="rows">${(groupC = [], list.map((s, i) => row(s, i, list[i + 1], list))).join('')}</ul></section>`;
     }).join('');

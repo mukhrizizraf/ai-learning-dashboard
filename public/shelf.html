@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="./pop.css?v=20261112-cards">
-  <link rel="stylesheet" href="./shelf.css?v=20261203-added">
+  <link rel="stylesheet" href="./shelf.css?v=20261213-sort">
   <link rel="stylesheet" href="./skill-images.css?v=20261113-art">
   <script>
     // The browser sometimes skips the page transition and rejects a promise this page can't reach; don't report it as an error.
@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="./skill-previews.css?v=20261213-guide">
   <script defer src="./preview-data.js?v=20261212-contentskills"></script>
   <script defer src="./skill-previews.js?v=20261213-guide"></script>
-  <script defer src="./shelf.js?v=20261213-guide"></script>
+  <script defer src="./shelf.js?v=20261213-sort"></script>
   <script defer src="./app.js?v=20261112-books"></script>
   <script defer src="./motion.js?v=20261113-jury"></script>
 </head>
@@ -64,6 +64,7 @@
       <button class="btn install-button" id="install-app" type="button" hidden>Install app</button>
     </header>
     <main class="shelf" id="shelf" tabindex="-1" data-view="cards">
+      <div class="sort-bar"><label for="sort-order">Sort within categories</label><select id="sort-order"><option value="name">Name A–Z</option><option value="date">Date added · newest first</option></select><span id="sort-note" hidden>Skills without a recorded date appear last.</span></div>
       <button class="link reset-filters" id="reset-filters" type="button" hidden>Clear filters</button>
       <div id="groups"></div>
     </main>
