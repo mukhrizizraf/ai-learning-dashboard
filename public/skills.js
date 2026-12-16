@@ -10,6 +10,7 @@ window.SKILL_DATA = {
     'nocode-5-skills': { by: 'nocode.joshua', title: '5 new Claude skills', url: 'https://vt.tiktok.com/ZSGPSuXgS/' },
     'soltane-openmotion': { by: 'scalingwithsoltane', title: 'Launch videos with OpenMotion', url: 'https://www.tiktok.com/@scalingwithsoltane/video/7719174727641730324' },
     'coachspitz-motionmaxxing': { by: 'coachspitz.ai', title: 'Motionmaxxing' },
+    'saraevdaily-cinecode': { by: 'saraevdaily', title: '8 free GitHub repos: Cinecode', url: 'https://vt.tiktok.com/ZSGDRxWBV/' },
     'sabrina-contentskills': { by: 'Sabrina Ramonov', title: 'ContentSkills by Blotato' }
   },
   categories: [
@@ -280,6 +281,11 @@ window.SKILL_DATA = {
       usageNote: 'Needs Python 3 with Pillow and NumPy. Works in Claude Code, Codex, Cursor and other agents. Found in a TikTok by nocode.joshua.',
       setup: [['terminal', 'Install the skill', 'Needs Node.js 22.20 or newer. Choose your coding agent when asked, then start a new session.', 'npx skills add danielwh2/sprite-stacking'],
               ['python', 'Add the Python tools', 'The skill uses these two packages to build the sprites.', 'pip install pillow numpy']] },
+    cinecode: { name: 'sarpstar', url: 'https://github.com/sarpstar/cinecode', repo: 'sarpstar/cinecode', branch: 'main', dir: '', root: true,
+      usageNote: 'Free (MIT). Makes the film on your own computer, nothing is uploaded. Needs Node.js 22, Python 3, ffmpeg and Chrome; the agent offers to install what is missing. Voice-over is optional and uses your own Gemini or ElevenLabs key. Install it in one place only. Found in a TikTok by saraevdaily.',
+      setup: [['ask', 'Ask Claude Code', 'Paste this into Claude Code, then open a new chat.', 'Install the cinecode skill from https://github.com/sarpstar/cinecode', 'Copied! Now paste it into Claude Code.'],
+              ['terminal', 'Mac, Linux or Git Bash', 'Paste into a terminal. You will need Git.', 'git clone https://github.com/sarpstar/cinecode.git ~/.claude/skills/cinecode'],
+              ['windows', 'Windows PowerShell', 'Paste into PowerShell. You will need Git.', 'git clone https://github.com/sarpstar/cinecode.git "$env:USERPROFILE\\.claude\\skills\\cinecode"']] },
     openmotion: { name: 'nexu-io', url: 'https://github.com/nexu-io/openmotion', repo: 'nexu-io/openmotion', branch: 'main', dir: 'skills',
       usageNote: 'Free and open source (Apache 2.0). You bring your own agent and your own keys for images, voice and music. Installing the skill only copies instructions: your agent must then connect OpenMotion Cloud MCP, a hosted service you sign in to. A desktop app for Windows and Mac is on its GitHub Releases page. Found in a TikTok by scalingwithsoltane.',
       setup: [['terminal', 'Install the skill', 'Needs Node.js. Choose your coding agent when asked, then start a new session.', 'npx skills add nexu-io/openmotion --skill openmotion'],
@@ -1107,6 +1113,10 @@ window.SKILL_DATA = {
     { id: 'openmotion', title: 'OpenMotion', cat: 'motion', icon: '🎥', level: 'medium', src: 'openmotion', added: '2026-12-16', drop: 'soltane-openmotion',
       what: 'An open-source video studio for your agent. Give it a reference video or a template and it rebuilds the shots and transitions with your own brand and words, ready to edit and render.',
       useFor: ['Remaking a reference video with your brand', 'Starting from one of hundreds of video templates', 'Editing the timing, then rendering an MP4'],
-      say: 'Use OpenMotion to remake this product launch video with my brand colours and my words. Show me the shot list before you build it.' }
+      say: 'Use OpenMotion to remake this product launch video with my brand colours and my words. Show me the shot list before you build it.' },
+    { id: 'cinecode', title: 'Cinecode', cat: 'motion', icon: '🎬', level: 'medium', src: 'cinecode', added: '2026-12-16', drop: 'saraevdaily-cinecode',
+      what: 'Makes a short film with code and no AI video model. You give one idea, it asks a few questions, writes a script, builds every frame, adds sound and hands you an MP4.',
+      useFor: ['A 30 to 60 second film from one sentence', 'A product ad or vertical explainer', 'A music video for your own song'],
+      say: 'Use cinecode to make a 36-second documentary-style film about the first mechanical watch. Show me the first two scenes before you build the rest.' }
   ]
 };

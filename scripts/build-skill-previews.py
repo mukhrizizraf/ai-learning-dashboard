@@ -99,6 +99,7 @@ GROUPS = {
     'shorts': 'claude-shorts',
     'sprites': 'sprite-stacking',
     'openmotion': 'openmotion',
+    'cinefilm': 'cinecode',
 }
 CAPTIONS = {
     'hyperframes': 'A short video plan with scene timings, a source-frame comparison and the intended export.',
@@ -188,6 +189,7 @@ CAPTIONS = {
     'shorts': 'A cartoon Short planned in four stages: story, scenes, captions and render.',
     'sprites': 'Four pixel-art views stacked into a sprite that turns through a full rotation.',
     'openmotion': 'A reference video rebuilt shot by shot with your own brand and words.',
+    'cinefilm': 'A short film planned as idea, script and two approved scenes before the full render.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -430,6 +432,8 @@ def make_body(skill, kind):
         return '<h1>Four views become a spinning sprite</h1><div class="row gap"><div class="panel"><h3>Top</h3></div><div class="panel"><h3>Front</h3></div><div class="panel"><h3>Side</h3></div><div class="panel"><h3>Back</h3></div></div><div class="timeline"><span>Stack the layers</span><span>Turn 360&deg;</span></div>'
     if kind == 'openmotion':
         return '<h1>Remake a reference video with your brand</h1><div class="timeline"><span>Reference &middot; 13 s</span><span>Shots rebuilt</span><span>Your brand and words</span></div><div class="row gap"><div class="panel"><h3>Shot list</h3><p class="small gap">Opening, product, call to action</p></div><div class="panel"><h3>Timeline</h3><p class="small gap">Edit the timing, then render an MP4</p></div></div>'
+    if kind == 'cinefilm':
+        return '<h1>A 36-second film, built from code</h1><div class="steps gap"><div class="step"><h3>Idea</h3><p class="small gap">One sentence</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Script</h3><p class="small gap">Timed scenes</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Two scenes</h3><p class="small gap">You approve them</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Render</h3><p class="small gap">An MP4 with sound</p></div></div>'
     raise ValueError(kind)
 
 

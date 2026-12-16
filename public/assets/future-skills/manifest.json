@@ -48,18 +48,6 @@
     "sha256": "ba6782f335635897ac617263a530772c38cccfb2f5b898288513690ce60d2e54"
   },
   {
-    "id": "computer-vision",
-    "title": "Computer Vision",
-    "category": "workflow",
-    "status": "available for a future skill",
-    "png": "computer-vision.png",
-    "webp": "computer-vision.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "14b572352a6fadf94a356552fc25c2fc834e81dfb58ea8aeae05f1c20a558fe0"
-  },
-  {
     "id": "cybersecurity",
     "title": "Cybersecurity",
     "category": "coding",

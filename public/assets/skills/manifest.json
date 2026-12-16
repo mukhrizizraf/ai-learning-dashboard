@@ -1428,5 +1428,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "13ca268a16ba24385dfd315714d04d4b26a9c29084289d0deb785e5fa07765fb"
+  },
+  {
+    "id": "cinecode",
+    "title": "Cinecode",
+    "category": "motion",
+    "png": "cinecode.png",
+    "webp": "cinecode.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "14b572352a6fadf94a356552fc25c2fc834e81dfb58ea8aeae05f1c20a558fe0"
   }
 ]

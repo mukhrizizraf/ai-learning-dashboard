@@ -2146,6 +2146,22 @@ window.SKILL_PREVIEW_DATA = {
       }
     ]
   },
+  "cinecode": {
+    "id": "cinecode",
+    "title": "Cinecode",
+    "label": "Sample output",
+    "caption": "A short film planned as idea, script and two approved scenes before the full render.",
+    "sampleSrc": "assets/previews/cinecode-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/cinecode-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Cinecode. A short film planned as idea, script and two approved scenes before the full render.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",
