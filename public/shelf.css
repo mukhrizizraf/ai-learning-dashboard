@@ -397,3 +397,14 @@ html{scrollbar-gutter:stable}
 .drop-chip{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 .875rem/1 var(--ui);cursor:pointer}
 .drop-chip[aria-pressed="true"]{background:#ffd60a}
 @media(max-width:760px){.lib-switch{width:100%}.lib-switch button{flex:1}}
+.rail-drops{margin-top:10px}
+.rail-drops[aria-current="page"]{background:var(--ink);color:#fff}
+.drop-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.drop-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;padding:16px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;box-shadow:4px 5px 0 var(--ink)}
+.drop-top{display:flex;align-items:center;gap:14px;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.drop-top b{display:block;font-size:1.1875rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.drop-top small{display:block;margin-top:2px;font-size:.8125rem;font-weight:600;color:var(--ink-2)}
+.drop-what{margin:0;font-size:.9375rem;line-height:1.5}
+.drop-say{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff7e0}
+.drop-say strong{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.drop-say p{margin:0;font-size:.9375rem;line-height:1.5}

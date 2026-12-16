@@ -151,10 +151,13 @@
     }
     const drops = state.lib === 'drops';
     document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-current', String(!drops && b.dataset.cat === state.cat)));
-    document.querySelectorAll('[data-lib]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lib === state.lib)));
+    document.querySelectorAll('[data-lib]').forEach(b => {
+      const on = b.dataset.lib === state.lib;
+      if (b.closest('.lib-switch')) b.setAttribute('aria-pressed', String(on)); else if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
     $('#shelf').dataset.lib = state.lib;
     document.querySelectorAll('[data-section]').forEach(b => {
-      if (b.dataset.section === (state.savedOnly ? 'saved' : 'library')) b.setAttribute('aria-current', 'page');
+      if (b.dataset.section === (state.savedOnly ? 'saved' : drops ? '' : 'library')) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     });
     document.querySelectorAll('[data-saved-count]').forEach(el => { el.textContent = saved.size; });
@@ -225,6 +228,14 @@
     }).join('');
     watchRows();
   }
+  // One skill in the Drops list: what it is, the prompt to copy, and a button for the install steps.
+  function dropCard(s, i) {
+    coverOf.set(s.id, COVERS[i % COVERS.length]);
+    return `<li class="drop-card"><button class="drop-top" type="button" data-skill="${esc(s.id)}" aria-label="Open ${esc(s.title)}">${miniBook(s)}<span><b>${esc(s.title)}</b><small>${esc(levelLabel(s))} · ${esc(cats[s.cat].label)}</small></span></button>
+      <p class="drop-what">${esc(s.what)}</p>
+      ${s.say ? `<div class="drop-say"><strong>Prompt</strong><p>“${esc(s.say)}”</p><button class="btn small primary" type="button" data-copy="${esc(s.say)}" data-done="Prompt copied! Change the details, then paste it into Claude.">Copy prompt</button></div>` : ''}
+      <button class="btn small" type="button" data-skill="${esc(s.id)}">${s.lessons ? 'See the ideas' : 'How to install'}</button></li>`;
+  }
   // Drops: one day at a time (newest first). Under the date: the video(s) its skills came from, topic chips, then the books.
   function dropsHtml(found) {
     const dates = [...new Set(found.map(s => s.added))].sort().reverse();
@@ -244,7 +255,7 @@
       <div class="drop-dates" role="group" aria-label="Day added">${dates.map(d => `<button class="drop-date" type="button" data-drop-date="${d}" aria-pressed="${d === state.date}"><b>${esc(dateLabel(d))}</b><span>${count(found.filter(s => s.added === d).length)}</span></button>`).join('')}</div>
       <div class="drop-head"><h2>${esc(dateLabel(state.date))}</h2><span>${count(day.length)}</span></div>${videos}
       <div class="drop-topics" role="group" aria-label="Topic">${chip(day.length, 'All', state.topic === 'all', 'drop-topic', 'all')}${topics.map(c => chip(day.filter(s => s.cat === c.id).length, c.label, state.topic === c.id, 'drop-topic', c.id)).join('')}</div>
-      <ul class="rows">${list.map((s, i) => row(s, i, list[i + 1], list)).join('')}</ul></section>`;
+      <ul class="drop-list">${list.map(dropCard).join('')}</ul></section>`;
   }
   // Shelf boards: mark the first and last book of every visual row so the board gets its end caps.
   // If the column count changed (window resized), colours are dealt again so no two books above each other match.
@@ -493,7 +504,7 @@
     const t = e.target.closest('button, a'); if (!t) return;
     if (t.id === 'open-combinations') $('#combinations').showModal();
     else if (t.dataset.comboSkill) { $('#combinations').close(); lastClick = t; openSkill(t.dataset.comboSkill); }
-    else if (t.dataset.lib) { state.lib = t.dataset.lib; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    else if (t.dataset.lib) { state.lib = t.dataset.lib; state.savedOnly = false; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
     else if (t.dataset.dropDate || t.dataset.dropTopic) {
       if (t.dataset.dropDate) { state.date = t.dataset.dropDate; state.topic = 'all'; } else state.topic = t.dataset.dropTopic;
       renderShelf();
