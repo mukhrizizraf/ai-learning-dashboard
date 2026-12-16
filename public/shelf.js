@@ -583,7 +583,7 @@
   document.querySelectorAll('[data-view][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
   savePreference('view', state.view);
   if (location.hash === '#saved') state.savedOnly = true;
-  if (location.hash === '#drops') state.lib = 'drops';
+  { const m = /^#drops(?:=(\d{4}-\d\d-\d\d))?$/.exec(location.hash); if (m) { state.lib = 'drops'; if (m[1]) state.date = m[1]; } }
   render();
   const start = /^#skill=([\w-]+)/.exec(location.hash);
   if (start) openSkill(start[1], false);

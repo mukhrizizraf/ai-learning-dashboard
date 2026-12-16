@@ -84,7 +84,8 @@ test('every skill with a GitHub source has what the shelf needs to write install
 
 test('the homepage front-book text in the HTML matches the first home book', async () => {
   const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
-  const first = /const ids = \['([^']+)'/.exec(html)[1];
+  // Same order as index.html: newest `added` first, later entries first on a tie.
+  const first = D.skills.map((s, i) => ({ s, i })).filter(x => x.s.added).sort((a, b) => b.s.added.localeCompare(a.s.added) || b.i - a.i)[0].s.id;
   const s = D.skills.find(item => item.id === first);
   assert.ok(s, first);
   const esc = t => t.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
