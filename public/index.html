@@ -203,6 +203,8 @@
       if (!D) { root.classList.add('no-webgl'); return; }
       // Frame rate first: the glass refraction is the heaviest step, so it renders at half
       // resolution (it is blurry glass, the difference is not visible) and phones draw fewer pixels.
+      // If the phone drops the graphics context, hide the canvas (a lost context paints black) and keep the date, book name and buttons.
+      renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.add('no-webgl'); root.classList.remove('scene-ready'); });
       renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 820 ? 1 : 1.25));
       renderer.transmissionResolutionScale = 0.5;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -232,7 +234,7 @@
       // The fan holds the newest skills, newest first (today's drop, then older days); the big date follows the front book.
       // tests/skills.test.mjs recomputes this order to check the front-book text in the HTML below.
       const ids = D.skills.map((s, i) => ({ s, i })).filter(x => x.s.added)
-        .sort((a, b) => b.s.added.localeCompare(a.s.added) || b.i - a.i).slice(0, 12).map(x => x.s.id);
+        .sort((a, b) => b.s.added.localeCompare(a.s.added) || b.i - a.i).slice(0, innerWidth < 820 ? 9 : 12).map(x => x.s.id);   // phones: 9 books, less graphics memory
       const picks = ids.map(id => D.skills.find(s => s.id === id)).filter(Boolean);
       // Load only the nine visible books; artwork is painted once into each cover texture.
       const coverArt = new Map();
@@ -284,7 +286,8 @@
       // Covers in a fixed order so neighbouring books never look alike (the loop wraps cream back to tomato).
       const CARTOON = ['#ff3b30', '#2f6bff', '#ffd60a', '#a259ff', '#ff8a00', '#4cc9ff', '#ff5fa2', '#1d1d1f', '#fff1c9'];
       function face(s, isHero, i) {
-        const c = document.createElement('canvas'); c.width = 600; c.height = 800; const x = c.getContext('2d');
+        const k = innerWidth < 820 ? 0.75 : 1;   // phones: smaller cover textures
+        const c = document.createElement('canvas'); c.width = 600 * k; c.height = 800 * k; const x = c.getContext('2d'); x.scale(k, k);
         const ink = '#1d1d1f', col = CARTOON[i % CARTOON.length];
         // Cover: flat colour inside a thick black border; hardback, so the spine corners (left) are squarer
         const R = [14, 44, 44, 14];
