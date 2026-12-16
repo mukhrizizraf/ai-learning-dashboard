@@ -38,7 +38,8 @@
   const collections = D.collections || [];
   const isNew = s => s.added && (Date.now() - new Date(s.added + 'T00:00:00').getTime()) < 30 * 864e5;
   // '3 Dec' (the year only when it is not this year); '' when a skill has no recorded date.
-  const dateText = s => { if (!s.added) return ''; const d = new Date(s.added + 'T00:00:00'); const o = { day: 'numeric', month: 'short' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-GB', o); };
+  const dateLabel = iso => { const d = new Date(iso + 'T00:00:00'); const o = { day: 'numeric', month: 'short' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-GB', o); };
+  const dateText = s => s.added ? dateLabel(s.added) : '';
   const skills = [...D.skills];
   const items = [...collections, ...skills];
   const searchAliases = {
@@ -83,7 +84,8 @@
   const storedSaved = readPreference('saved', []);
   const saved = new Set(Array.isArray(storedSaved) ? storedSaved.filter(id => items.some(s => s.id === id)) : []);
   const preferredCat = readPreference('category', 'all');
-  const state = { cat: cats[preferredCat] ? preferredCat : 'all', q: '', easy: false, savedOnly: false, sort: readPreference('sort', 'name') === 'date' ? 'date' : 'name', view: readPreference('view', 'cards') === 'list' ? 'list' : 'cards' };
+  // lib: 'shelves' (by category) or 'drops' (by the day a skill was added, then by topic).
+  const state = { lib: 'shelves', date: '', topic: 'all', cat: cats[preferredCat] ? preferredCat : 'all', q: '', easy: false, savedOnly: false, sort: readPreference('sort', 'name') === 'date' ? 'date' : 'name', view: readPreference('view', 'cards') === 'list' ? 'list' : 'cards' };
   const byName = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true });
   function compareSkills(a, b) {
     if (state.sort === 'date') {
@@ -124,9 +126,9 @@
   }
   const pageUrl = () => location.href.split('#')[0];
   const levelLabel = s => s.lessons ? `${s.lessons.length} ideas` : s.members ? `${s.members.length} skills` : D.levels[s.level].label;
-  function matches(s) {
+  function matches(s, anyCat = state.lib === 'drops') {
     if (state.savedOnly && !saved.has(s.id)) return false;
-    if (state.cat !== 'all' && s.cat !== state.cat) return false;
+    if (!anyCat && state.cat !== 'all' && s.cat !== state.cat) return false;
     if (state.easy && s.level !== 'easy') return false;
     return searchTerms.every(term => searchIndex.get(s).some(word => word.startsWith(term)));
   }
@@ -147,15 +149,18 @@
       $('#tabs').innerHTML = list.map(c => `<button class="tab" type="button" data-cat="${c.id}" aria-label="${esc(c.label)}" aria-current="false">${window.ShelfToys ? ShelfToys.toy(c.id, 'dock-toy') : appIc(c.id)}<span class="tab-label">${esc(c.short || c.label)}</span><span class="tab-count">${c.id === 'all' ? items.length : items.filter(s => s.cat === c.id).length}</span></button>`).join('');
       tabsBuilt = true;
     }
-    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-current', String(b.dataset.cat === state.cat)));
+    const drops = state.lib === 'drops';
+    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-current', String(!drops && b.dataset.cat === state.cat)));
+    document.querySelectorAll('[data-lib]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lib === state.lib)));
+    $('#shelf').dataset.lib = state.lib;
     document.querySelectorAll('[data-section]').forEach(b => {
       if (b.dataset.section === (state.savedOnly ? 'saved' : 'library')) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     });
     document.querySelectorAll('[data-saved-count]').forEach(el => { el.textContent = saved.size; });
     $('#library-count').textContent = items.length;
-    $('#library-title').textContent = state.savedOnly ? 'Saved skills' : state.cat === 'all' ? 'All skills' : cats[state.cat].label;
-    $('#shelf').dataset.category = state.cat;
+    $('#library-title').textContent = drops ? 'Drops' : state.savedOnly ? 'Saved skills' : state.cat === 'all' ? 'All skills' : cats[state.cat].label;
+    $('#shelf').dataset.category = drops ? 'all' : state.cat;
     $('#location-label').textContent = state.savedOnly ? 'Saved' : 'Library';
     $('#library-description').textContent = '';
     document.title = $('#library-title').textContent + ' · AI Skill Shelf';
@@ -195,12 +200,13 @@
   function renderShelf() {
     clearTimeout(searchTimer);
     coverN = 0; prevC = ''; prevC2 = ''; cols = gridCols();
-    const found = items.filter(matches);
+    const drops = state.lib === 'drops';
+    const found = items.filter(s => matches(s) && (!drops || s.added));
     $('#surprise').disabled = !found.some(s => !s.lessons);
     $('#surprise').title = $('#surprise').disabled ? 'No matching skills. Change your filters to try again.' : 'Choose a skill from your current results';
     const result = `${found.length} ${found.length === 1 ? 'skill' : 'skills'}${state.q ? ' found' : ''}`;
     if ($('#result').textContent !== result) $('#result').textContent = result;
-    const hasFilters = state.easy || state.cat !== 'all';
+    const hasFilters = state.easy || (!drops && state.cat !== 'all');
     $('#reset-filters').hidden = found.length ? !state.q && !hasFilters : !state.q || !hasFilters;
     if (!found.length) {
       const noSaved = state.savedOnly && !saved.size;
@@ -211,12 +217,34 @@
       $('#groups').innerHTML = `<div class="empty">${svg(noSaved ? 'M6 3h12v18l-6-4-6 4Z' : G.search)}<strong>${noSaved ? 'Keep your favourites here' : 'No matching skills'}</strong>${hint}<br><button class="btn" type="button" id="${buttonId}">${action}</button></div>`;
       return;
     }
+    if (drops) { $('#groups').innerHTML = dropsHtml(found); watchRows(); return; }
     $('#groups').innerHTML = D.categories.map(c => {
       const list = found.filter(s => s.cat === c.id).sort(compareSkills);
       if (!list.length) return '';
       return `<section class="group" data-cat="${c.id}" aria-labelledby="g-${c.id}"><div class="group-head">${headCube(c.id)}<h2 id="g-${c.id}">${esc(c.label)}</h2><span>${list.length}</span></div><ul class="rows">${(groupC = [], list.map((s, i) => row(s, i, list[i + 1], list))).join('')}</ul></section>`;
     }).join('');
     watchRows();
+  }
+  // Drops: one day at a time (newest first). Under the date: the video(s) its skills came from, topic chips, then the books.
+  function dropsHtml(found) {
+    const dates = [...new Set(found.map(s => s.added))].sort().reverse();
+    if (!dates.includes(state.date)) state.date = dates[0];
+    const day = found.filter(s => s.added === state.date);
+    const topics = D.categories.filter(c => day.some(s => s.cat === c.id));
+    if (state.topic !== 'all' && !topics.some(c => c.id === state.topic)) state.topic = 'all';
+    const list = day.filter(s => state.topic === 'all' || s.cat === state.topic).sort(compareSkills);
+    const count = n => `${n} ${n === 1 ? 'skill' : 'skills'}`;
+    const videos = [...new Set(day.map(s => s.drop))].map(id => (D.drops || {})[id]).filter(Boolean).map(v => {
+      const by = v.url && /^https:\/\//.test(v.url) ? `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.by)}</a>` : esc(v.by);
+      return `<p class="drop-video">TikTok · ${by} · <b>${esc(v.title)}</b></p>`;
+    }).join('');
+    const chip = (n, label, on, attr, val) => `<button class="drop-chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${on}">${esc(label)} · ${n}</button>`;
+    groupC = [];
+    return `<section class="drops" aria-label="Skills by the day they were added">
+      <div class="drop-dates" role="group" aria-label="Day added">${dates.map(d => `<button class="drop-date" type="button" data-drop-date="${d}" aria-pressed="${d === state.date}"><b>${esc(dateLabel(d))}</b><span>${count(found.filter(s => s.added === d).length)}</span></button>`).join('')}</div>
+      <div class="drop-head"><h2>${esc(dateLabel(state.date))}</h2><span>${count(day.length)}</span></div>${videos}
+      <div class="drop-topics" role="group" aria-label="Topic">${chip(day.length, 'All', state.topic === 'all', 'drop-topic', 'all')}${topics.map(c => chip(day.filter(s => s.cat === c.id).length, c.label, state.topic === c.id, 'drop-topic', c.id)).join('')}</div>
+      <ul class="rows">${list.map((s, i) => row(s, i, list[i + 1], list)).join('')}</ul></section>`;
   }
   // Shelf boards: mark the first and last book of every visual row so the board gets its end caps.
   // If the column count changed (window resized), colours are dealt again so no two books above each other match.
@@ -434,7 +462,7 @@
   shelf.addEventListener('pointerdown', e => {
     swiped = false;
     swipeStart = undefined;
-    if (phoneWidth.matches && !state.savedOnly && e.pointerType === 'touch' && e.isPrimary) {
+    if (phoneWidth.matches && !state.savedOnly && state.lib === 'shelves' && e.pointerType === 'touch' && e.isPrimary) {
       swipeStart = { id: e.pointerId, x: e.clientX, y: e.clientY };
     }
   });
@@ -465,6 +493,14 @@
     const t = e.target.closest('button, a'); if (!t) return;
     if (t.id === 'open-combinations') $('#combinations').showModal();
     else if (t.dataset.comboSkill) { $('#combinations').close(); lastClick = t; openSkill(t.dataset.comboSkill); }
+    else if (t.dataset.lib) { state.lib = t.dataset.lib; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    else if (t.dataset.dropDate || t.dataset.dropTopic) {
+      if (t.dataset.dropDate) { state.date = t.dataset.dropDate; state.topic = 'all'; } else state.topic = t.dataset.dropTopic;
+      renderShelf();
+      // The strip was redrawn: keep keyboard focus on the same chip and keep it in view.
+      const again = document.querySelector(t.dataset.dropDate ? `[data-drop-date="${state.date}"]` : `[data-drop-topic="${state.topic}"]`);
+      again?.focus({ preventScroll: true }); again?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+    }
     else if (t.dataset.view) {
       state.view = t.dataset.view; $('#shelf').dataset.view = state.view;
       savePreference('view', state.view);
@@ -486,7 +522,7 @@
       toast(storageAvailable ? (saved.has(id) ? 'Skill saved' : 'Skill removed from saved') : 'Saved for this session. Device storage is unavailable.');
     }
     else if (t.dataset.section) {
-      state.savedOnly = t.dataset.section === 'saved'; clearFilters();
+      state.savedOnly = t.dataset.section === 'saved'; state.lib = 'shelves'; clearFilters();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
     else if (t.id === 'surprise') {
@@ -498,7 +534,7 @@
       lastSurprise = chosen.id; lastClick = t; openSkill(chosen.id);
     }
     else if (t.dataset.skill) { lastClick = t; openSkill(t.dataset.skill); }
-    else if (t.dataset.cat) { state.cat = t.dataset.cat; savePreference('category', state.cat); updateCategoryUrl(); render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    else if (t.dataset.cat) { state.lib = 'shelves'; state.cat = t.dataset.cat; savePreference('category', state.cat); updateCategoryUrl(); render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
     else if (t.dataset.copy !== undefined) copy(t.dataset.copy, t.dataset.done || 'Copied! Now paste it into Claude.');
     else if (t.dataset.share) copy(pageUrl() + '#skill=' + t.dataset.share, 'Link copied! Send it to a friend.');
     else if (t.dataset.way) {
@@ -536,6 +572,7 @@
   document.querySelectorAll('[data-view][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
   savePreference('view', state.view);
   if (location.hash === '#saved') state.savedOnly = true;
+  if (location.hash === '#drops') state.lib = 'drops';
   render();
   const start = /^#skill=([\w-]+)/.exec(location.hash);
   if (start) openSkill(start[1], false);

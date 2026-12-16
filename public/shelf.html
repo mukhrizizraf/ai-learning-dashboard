@@ -26,19 +26,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="./pop.css?v=20261112-cards">
-  <link rel="stylesheet" href="./shelf.css?v=20261213-recipes">
+  <link rel="stylesheet" href="./shelf.css?v=20261216-drops">
   <link rel="stylesheet" href="./skill-images.css?v=20261113-art">
   <script>
     // The browser sometimes skips the page transition and rejects a promise this page can't reach; don't report it as an error.
     addEventListener('unhandledrejection', e => { if (e.reason?.name === 'InvalidStateError' && /Transition was aborted/.test(e.reason.message)) e.preventDefault(); });
   </script>
-  <script defer src="./skills.js?v=20261212-steps"></script>
+  <script defer src="./skills.js?v=20261216-drops"></script>
   <script defer src="./toys.js?v=20261113-jury"></script>
-  <script defer src="./skill-images.js?v=v20261212-m2yw"></script>
+  <script defer src="./skill-images.js?v=20261216-drops"></script>
   <link rel="stylesheet" href="./skill-previews.css?v=20261213-guide">
-  <script defer src="./preview-data.js?v=20261212-contentskills"></script>
+  <script defer src="./preview-data.js?v=20261216-drops"></script>
   <script defer src="./skill-previews.js?v=20261213-guide"></script>
-  <script defer src="./shelf.js?v=20261213-recipes"></script>
+  <script defer src="./shelf.js?v=20261216-drops"></script>
   <script defer src="./app.js?v=20261112-books"></script>
   <script defer src="./motion.js?v=20261113-jury"></script>
 </head>
@@ -64,6 +64,7 @@
     </header>
     <main class="shelf" id="shelf" tabindex="-1" data-view="cards">
       <button class="recipe-launch" type="button" id="open-combinations"><span class="recipe-launch-icon" aria-hidden="true">✦</span><span><strong>Which skills should I use together?</strong><small>Choose a task and copy a ready-to-use prompt</small></span><span aria-hidden="true">→</span></button>
+      <div class="lib-switch" role="group" aria-label="Library view"><button type="button" data-lib="shelves" aria-pressed="true">Shelves</button><button type="button" data-lib="drops" aria-pressed="false">Drops</button></div>
       <div class="sort-bar"><label for="sort-order">Sort within categories</label><select id="sort-order"><option value="name">Name A–Z</option><option value="date">Date added · newest first</option></select><span id="sort-note" hidden>Skills without a recorded date appear last.</span></div>
       <button class="link reset-filters" id="reset-filters" type="button" hidden>Clear filters</button>
       <div id="groups"></div>

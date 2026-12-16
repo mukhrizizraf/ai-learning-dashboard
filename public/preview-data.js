@@ -2050,6 +2050,102 @@ window.SKILL_PREVIEW_DATA = {
       "license": "MIT"
     }
   },
+  "antialgorithm": {
+    "id": "antialgorithm",
+    "title": "Antialgorithm",
+    "label": "Sample output",
+    "caption": "An obvious first name beside a less predictable one, with the reason it is different.",
+    "sampleSrc": "assets/previews/antialgorithm-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/antialgorithm-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Antialgorithm. An obvious first name beside a less predictable one, with the reason it is different.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "ai-studio": {
+    "id": "ai-studio",
+    "title": "AI Studio",
+    "label": "Sample output",
+    "caption": "A page that changes at 0%, 50% and 100% of the scroll.",
+    "sampleSrc": "assets/previews/ai-studio-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/ai-studio-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for AI Studio. A page that changes at 0%, 50% and 100% of the scroll.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "visualize": {
+    "id": "visualize",
+    "title": "Visualize",
+    "label": "Sample output",
+    "caption": "A step-through explainer: a figure, a voice, then a prediction to try.",
+    "sampleSrc": "assets/previews/visualize-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/visualize-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Visualize. A step-through explainer: a figure, a voice, then a prediction to try.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "claude-shorts": {
+    "id": "claude-shorts",
+    "title": "Claude Shorts",
+    "label": "Sample output",
+    "caption": "A cartoon Short planned in four stages: story, scenes, captions and render.",
+    "sampleSrc": "assets/previews/claude-shorts-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/claude-shorts-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Claude Shorts. A cartoon Short planned in four stages: story, scenes, captions and render.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "sprite-stacking": {
+    "id": "sprite-stacking",
+    "title": "Sprite Stacking",
+    "label": "Sample output",
+    "caption": "Four pixel-art views stacked into a sprite that turns through a full rotation.",
+    "sampleSrc": "assets/previews/sprite-stacking-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/sprite-stacking-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for Sprite Stacking. Four pixel-art views stacked into a sprite that turns through a full rotation.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
+  "openmotion": {
+    "id": "openmotion",
+    "title": "OpenMotion",
+    "label": "Sample output",
+    "caption": "A reference video rebuilt shot by shot with your own brand and words.",
+    "sampleSrc": "assets/previews/openmotion-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/openmotion-sample.webp",
+        "label": "Example",
+        "alt": "Illustrative example for OpenMotion. A reference video rebuilt shot by shot with your own brand and words.",
+        "width": 960,
+        "height": 600
+      }
+    ]
+  },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
     "title": "PROMPT MOTION DESIGN IDEAS",

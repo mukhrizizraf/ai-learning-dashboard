@@ -100,3 +100,15 @@ test('step-by-step guides have a source and a title and text for every step', as
     for (const step of s.steps) assert.ok(step[0] && step[1], s.id);
   }
 });
+
+test('every skill that names a video points at a real drop, and drops have a creator and a title', () => {
+  for (const s of D.skills.filter(item => item.drop)) {
+    assert.ok(D.drops[s.drop], `${s.id}: unknown drop ${s.drop}`);
+    assert.match(s.added || '', /^\d{4}-\d{2}-\d{2}$/, `${s.id}: a drop needs the date added`);
+  }
+  for (const [id, d] of Object.entries(D.drops)) {
+    assert.ok(d.by && d.title, `${id}: by and title`);
+    if (d.url) assert.match(d.url, /^https:\/\//, `${id}: url`);
+    assert.ok(D.skills.some(s => s.drop === id), `${id}: no skill uses this drop`);
+  }
+});

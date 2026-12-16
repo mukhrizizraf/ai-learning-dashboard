@@ -2,8 +2,16 @@
 // Fields: id, title, cat (a category id), icon (one emoji), level ('easy' | 'medium' | 'technical'),
 // what (one plain sentence), useFor (2-3 short uses), say (an example request), src (a source id),
 // builtIn (true if the Claude app already has it), members (only for packs: [name, what it does]),
-// added ('YYYY-MM-DD', optional: shows a "New" badge for 30 days and sorts the skill to the top).
+// added ('YYYY-MM-DD', optional: shows a "New" badge for 30 days and sorts the skill to the top),
+// drop (optional: an id in `drops` below, the video it was found in; the Drops view groups skills by `added`, then shows this).
 window.SKILL_DATA = {
+  // Videos that skills were found in. Add one entry per video, then put its id in each skill's `drop`.
+  drops: {
+    'nocode-5-skills': { by: 'nocode.joshua', title: '5 new Claude skills', url: 'https://vt.tiktok.com/ZSGPSuXgS/' },
+    'soltane-openmotion': { by: 'scalingwithsoltane', title: 'Launch videos with OpenMotion', url: 'https://www.tiktok.com/@scalingwithsoltane/video/7719174727641730324' },
+    'coachspitz-motionmaxxing': { by: 'coachspitz.ai', title: 'Motionmaxxing' },
+    'sabrina-contentskills': { by: 'Sabrina Ramonov', title: 'ContentSkills by Blotato' }
+  },
   categories: [
     { id: 'design', label: 'Web & design', short: 'Design', icon: '🎨' },
     { id: 'motion', label: 'Motion & 3D', short: 'Motion', icon: '✨' },
@@ -252,6 +260,30 @@ window.SKILL_DATA = {
       setup: [['ask', 'Ask Claude', 'Paste this into Claude Code. It downloads the app, sets it up and tells you when it is ready.', 'setup https://github.com/blotato/contentskills', 'Copied! Now paste it into Claude.'],
               ['lite', 'Lite', 'Smaller, for videos from a topic or script. It cannot edit your own clips.', 'setup lite https://github.com/blotato/contentskills', 'Copied! Now paste it into Claude.'],
               ['open', 'Open it later', 'Open the contentskills folder in Claude Code and paste this. Your videos appear at http://localhost:3000.', 'open my studio', 'Copied! Now paste it into Claude.']] },
+    antialgorithm: { name: 'mankidev', url: 'https://github.com/mankidev/antialgorithm', repo: 'mankidev/antialgorithm', branch: 'main', dir: '', root: true,
+      usageNote: 'The skill is a set of instructions that works in Claude Code, Codex and other agents. Its optional helper scripts need Python. Found in a TikTok by nocode.joshua.',
+      setup: [['terminal', 'Terminal', 'Needs Node.js. Choose your coding agent when asked, then start a new session.', 'npx skills add mankidev/antialgorithm'],
+              ['plugin', 'Claude Code plugin', 'Type these two lines into Claude Code, one at a time.', '/plugin marketplace add mankidev/antialgorithm\n/plugin install antialgorithm --marketplace mankidev/antialgorithm', 'Copied! Now paste it into Claude Code.']] },
+    aistudio: { name: 'Scrolltide', url: 'https://github.com/scrolltide/ai-studio-skill', repo: 'scrolltide/ai-studio-skill', branch: 'main', dir: 'skills',
+      usageNote: 'Its GitHub page calls it a free Claude skill but lists no standard licence, so check the repo before reusing its files. Checking a page on desktop and phone needs Playwright. Found in a TikTok by nocode.joshua.',
+      setup: [['claude', 'Claude Code', 'Type these two lines into Claude Code, one at a time.', '/plugin marketplace add scrolltide/ai-studio-skill\n/plugin install ai-studio@scrolltide', 'Copied! Now paste it into Claude Code.'],
+              ['app', 'Claude app', 'Open this link to download the ZIP, then upload it in the Claude app under Settings, Capabilities, Skills.', 'https://github.com/scrolltide/ai-studio-skill/releases/latest/download/scrolltide-ai-studio.zip', 'Link copied! Open it in your browser to download the ZIP.']] },
+    visualize: { name: 'Aaryan1524', url: 'https://github.com/Aaryan1524/Visualize', repo: 'Aaryan1524/Visualize', branch: 'main', dir: '', root: true,
+      usageNote: 'Needs Node.js 24 or newer, and Chrome or Chromium for its browser checks. Found in a TikTok by nocode.joshua.',
+      setup: [['ask', 'Ask Claude Code', 'Paste this into Claude Code. It downloads the skill and runs its install step.', 'Install the Visualize skill: clone https://github.com/Aaryan1524/Visualize.git into ~/.claude/skills/visualize, run npm install inside it, then tell me how to use it.', 'Copied! Now paste it into Claude Code.'],
+              ['terminal', 'Mac, Linux or Git Bash', 'Paste into a terminal. You will need Git and Node.js.', 'git clone https://github.com/Aaryan1524/Visualize.git ~/.claude/skills/visualize && cd ~/.claude/skills/visualize && npm install']] },
+    shorts: { name: 'fahniazz', url: 'https://github.com/fahniazz/claude-shorts-skills', repo: 'fahniazz/claude-shorts-skills', branch: 'main', dir: 'skills',
+      usageNote: 'Four skills in one repo: 3D cartoon story Shorts, captions, Minecraft short scripts and Minecraft story videos. Needs Node.js 20 or newer, Remotion, Python 3 and ffmpeg. Videos are made on your own computer. Found in a TikTok by nocode.joshua.',
+      setup: [['ask', 'Ask Claude Code', 'Paste this into Claude Code. It copies the skills and lists the tools you still need.', 'Install the skills from https://github.com/fahniazz/claude-shorts-skills: copy every folder inside its skills folder into ~/.claude/skills. Then tell me which tools I still need (Node.js, Remotion, Python 3, ffmpeg) and how to start.', 'Copied! Now paste it into Claude Code.'],
+              ['mac', 'Mac or Linux', 'Paste into Terminal. You will need Git.', 'rm -rf /tmp/claude-shorts-skills\ngit clone --depth 1 https://github.com/fahniazz/claude-shorts-skills.git /tmp/claude-shorts-skills\nmkdir -p ~/.claude/skills\ncp -R /tmp/claude-shorts-skills/skills/* ~/.claude/skills/', 'Copied! Now paste it into Terminal.']] },
+    spritestacking: { name: 'danielwh2', url: 'https://github.com/danielwh2/sprite-stacking', repo: 'danielwh2/sprite-stacking', branch: 'main', dir: 'skills',
+      usageNote: 'Needs Python 3 with Pillow and NumPy. Works in Claude Code, Codex, Cursor and other agents. Found in a TikTok by nocode.joshua.',
+      setup: [['terminal', 'Install the skill', 'Needs Node.js 22.20 or newer. Choose your coding agent when asked, then start a new session.', 'npx skills add danielwh2/sprite-stacking'],
+              ['python', 'Add the Python tools', 'The skill uses these two packages to build the sprites.', 'pip install pillow numpy']] },
+    openmotion: { name: 'nexu-io', url: 'https://github.com/nexu-io/openmotion', repo: 'nexu-io/openmotion', branch: 'main', dir: 'skills',
+      usageNote: 'Free and open source (Apache 2.0). You bring your own agent and your own keys for images, voice and music. Installing the skill only copies instructions: your agent must then connect OpenMotion Cloud MCP, a hosted service you sign in to. A desktop app for Windows and Mac is on its GitHub Releases page. Found in a TikTok by scalingwithsoltane.',
+      setup: [['terminal', 'Install the skill', 'Needs Node.js. Choose your coding agent when asked, then start a new session.', 'npx skills add nexu-io/openmotion --skill openmotion'],
+              ['connect', 'Connect it', 'Paste this into your agent after installing. It connects OpenMotion Cloud MCP and asks you to sign in.', 'Use OpenMotion to connect Cloud MCP, then help me make a video.', 'Copied! Now paste it into your agent.']] },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -1032,13 +1064,13 @@ window.SKILL_DATA = {
       say: 'Use Gemini Frontend Design to plan and build a distinctive homepage for my bakery. Show the visual direction first, then review the finished page on desktop and mobile.' },
 
     // ---------- Added 2026-12-12 ----------
-    { id: 'motionmaxxing', title: 'Motionmaxxing', cat: 'motion', icon: '🎬', level: 'technical', src: 'motionmaxxing', added: '2026-12-12',
+    { id: 'motionmaxxing', title: 'Motionmaxxing', cat: 'motion', icon: '🎬', level: 'technical', src: 'motionmaxxing', added: '2026-12-12', drop: 'coachspitz-motionmaxxing',
       what: 'Makes motion graphics films such as launch videos and promos. Claude plans the idea, animates with timing measured from professional work, renders the film and checks it.',
       useFor: ['Launch and promo videos', 'Short brand stings and moving text', 'Rating and fixing a weak video draft'],
       say: '/motionmaxxing make a 20s launch film for [your website]. I want to see the idea and the storyboard before you build.' },
 
     // ---------- Added 2026-12-12 ----------
-    { id: 'contentskills', title: 'ContentSkills', cat: 'motion', icon: '🎙', level: 'medium', src: 'contentskills', added: '2026-12-12',
+    { id: 'contentskills', title: 'ContentSkills', cat: 'motion', icon: '🎙', level: 'medium', src: 'contentskills', added: '2026-12-12', drop: 'sabrina-contentskills',
       what: 'Ask for a short vertical video, check the storyboard in your browser, leave notes and approve. It can also edit your own clips or copy the style of a video you like.',
       useFor: ['Reels, TikToks and Shorts', 'Editing a talking-head clip with captions', 'Videos from a topic or script, without filming'],
       say: 'Make a 30-second video about [your topic]. Show me the storyboard before you make it.',
@@ -1049,6 +1081,32 @@ window.SKILL_DATA = {
         ['Drop in a viral reel you love', 'It copies the hook, pace and style. Saving the video and dropping the file works better than pasting a TikTok or Instagram link.'],
         ['Review the storyboard', 'Check it in your browser, scene by scene, then press Approve.'],
         ['Talk to your editor', 'If something feels off, just say so, like a real editor. For example:', 'make the hook punchier'],
-        ['Post to social media', 'This needs a paid Blotato account. To stay free, download the video and upload it yourself.', 'post to socials with blotato']] }
+        ['Post to social media', 'This needs a paid Blotato account. To stay free, download the video and upload it yourself.', 'post to socials with blotato']] },
+
+    // ---------- Added 2026-12-16: two TikToks (see `drops` at the top) ----------
+    { id: 'antialgorithm', title: 'Antialgorithm', cat: 'design', icon: '🎲', level: 'easy', src: 'antialgorithm', added: '2026-12-16', drop: 'nocode-5-skills',
+      what: 'Stops Claude giving its first, most average idea. For names, logos, posters and screens, it pushes Claude past the obvious pick towards something less predictable.',
+      useFor: ['Naming a product or business', 'Logo, poster and screen ideas', 'Getting out of a generic first draft'],
+      say: 'Use Antialgorithm to name my new coffee cart. Give me five names that are not the obvious ones, and say why each is different.' },
+    { id: 'ai-studio', title: 'AI Studio', cat: 'design', icon: '🚀', level: 'medium', src: 'aistudio', added: '2026-12-16', drop: 'nocode-5-skills',
+      what: 'Builds websites that move as you scroll: scroll films, layered parallax and lines that draw themselves. It checks the page at scroll points on desktop and phone.',
+      useFor: ['Landing pages that tell a story as you scroll', 'Parallax and scroll-driven effects', 'Checking a scrolling page on desktop and phone'],
+      say: 'Use AI Studio to build a scrolling website for a lunar expedition concept. Describe the scenes first, then build it and check it on desktop and phone.' },
+    { id: 'visualize', title: 'Visualize', cat: 'writing', icon: '🔭', level: 'medium', src: 'visualize', added: '2026-12-16', drop: 'nocode-5-skills',
+      what: 'Turns one line into a step-through visual explainer. The figure is checked against a running model, a voice explains each step, and you predict and practise as you go.',
+      useFor: ['Explaining how something works', 'Study aids and lessons', 'Interactive explainers for a website'],
+      say: 'Use Visualize to explain how a jet engine works, step by step, with a voice and a quick quiz at the end.' },
+    { id: 'claude-shorts', title: 'Claude Shorts', cat: 'motion', icon: '🎞', level: 'technical', src: 'shorts', added: '2026-12-16', drop: 'nocode-5-skills',
+      what: 'Turns your PC into an animation studio: 3D cartoon story Shorts, captions that follow each spoken word, and Minecraft story videos, made with code and no AI video generator.',
+      useFor: ['3D cartoon story Shorts', 'Captions that follow each spoken word', 'Minecraft short scripts and story videos'],
+      say: 'Use Claude Shorts to make a 40-second 3D cartoon Short about a robot learning to bake bread. Show me the story and scenes before you render.' },
+    { id: 'sprite-stacking', title: 'Sprite Stacking', cat: 'motion', icon: '🧱', level: 'medium', src: 'spritestacking', added: '2026-12-16', drop: 'nocode-5-skills',
+      what: 'Turns four pixel-art views (top, front, side and back) into a fake-3D sprite that spins when you rotate it.',
+      useFor: ['Pixel-art game objects', 'Spinning 3D-look sprites without 3D modelling', 'Small game scenes with cars, trees and buildings'],
+      say: 'Use Sprite Stacking to make a small red car from four pixel-art views, then show it spinning on a road.' },
+    { id: 'openmotion', title: 'OpenMotion', cat: 'motion', icon: '🎥', level: 'medium', src: 'openmotion', added: '2026-12-16', drop: 'soltane-openmotion',
+      what: 'An open-source video studio for your agent. Give it a reference video or a template and it rebuilds the shots and transitions with your own brand and words, ready to edit and render.',
+      useFor: ['Remaking a reference video with your brand', 'Starting from one of hundreds of video templates', 'Editing the timing, then rendering an MP4'],
+      say: 'Use OpenMotion to remake this product launch video with my brand colours and my words. Show me the shot list before you build it.' }
   ]
 };

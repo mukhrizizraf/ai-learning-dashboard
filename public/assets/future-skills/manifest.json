@@ -12,18 +12,6 @@
     "sha256": "08e5a4643495c0e70ee23c64d3105dc551b2aa60607adf59cc6a28692cf85cd9"
   },
   {
-    "id": "ai-agents",
-    "title": "AI Agents",
-    "category": "workflow",
-    "status": "available for a future skill",
-    "png": "ai-agents.png",
-    "webp": "ai-agents.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "13ca268a16ba24385dfd315714d04d4b26a9c29084289d0deb785e5fa07765fb"
-  },
-  {
     "id": "analytics",
     "title": "Data Analytics",
     "category": "docs",
@@ -58,18 +46,6 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "ba6782f335635897ac617263a530772c38cccfb2f5b898288513690ce60d2e54"
-  },
-  {
-    "id": "cloud-deploy",
-    "title": "Cloud Deployment",
-    "category": "coding",
-    "status": "available for a future skill",
-    "png": "cloud-deploy.png",
-    "webp": "cloud-deploy.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "cac4f86d6d93e27633342afb0eddc361e76694faf0600ddd158b808c72cd051e"
   },
   {
     "id": "computer-vision",
@@ -144,42 +120,6 @@
     "sha256": "7529a42a0a534ee5e3b4c1dfacfb310b50b9cca0d3ee3536dd15a5dca3c69dfd"
   },
   {
-    "id": "learning-coach",
-    "title": "Learning Coach",
-    "category": "workflow",
-    "status": "available for a future skill",
-    "png": "learning-coach.png",
-    "webp": "learning-coach.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "fd5a875b53687935598df266e17642247c216277826a45811437278fa429167c"
-  },
-  {
-    "id": "prompt-lab",
-    "title": "Prompt Lab",
-    "category": "workflow",
-    "status": "available for a future skill",
-    "png": "prompt-lab.png",
-    "webp": "prompt-lab.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "a11406243c5386f43412140adcbc16a60ca1bf9849e110e1b5e0497ecd235458"
-  },
-  {
-    "id": "semantic-search",
-    "title": "Semantic Search",
-    "category": "coding",
-    "status": "available for a future skill",
-    "png": "semantic-search.png",
-    "webp": "semantic-search.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "2af694d1b7bd6eee418d5740b282509672b5c8f04ec19f9e84b59755dd002dd3"
-  },
-  {
     "id": "seo-discovery",
     "title": "Search Discovery",
     "category": "design",
@@ -202,17 +142,5 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "b3c0245155a3d4bfb9dc912263debef1e09b23ca721ecf4080c9b64c70c96368"
-  },
-  {
-    "id": "translation",
-    "title": "Translation",
-    "category": "writing",
-    "status": "available for a future skill",
-    "png": "translation.png",
-    "webp": "translation.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "237591b85ef301e62d8e04f628c4be234702bc6e298df7551c15301906e84e0b"
   }
 ]

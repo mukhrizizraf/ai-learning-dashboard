@@ -1362,5 +1362,71 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "079ceebf6eebc7f7756e579e1fad4b59deae8e4d26fadab90f057200408616e7"
+  },
+  {
+    "id": "antialgorithm",
+    "title": "Antialgorithm",
+    "category": "design",
+    "png": "antialgorithm.png",
+    "webp": "antialgorithm.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "a11406243c5386f43412140adcbc16a60ca1bf9849e110e1b5e0497ecd235458"
+  },
+  {
+    "id": "ai-studio",
+    "title": "AI Studio",
+    "category": "design",
+    "png": "ai-studio.png",
+    "webp": "ai-studio.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "cac4f86d6d93e27633342afb0eddc361e76694faf0600ddd158b808c72cd051e"
+  },
+  {
+    "id": "visualize",
+    "title": "Visualize",
+    "category": "writing",
+    "png": "visualize.png",
+    "webp": "visualize.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "fd5a875b53687935598df266e17642247c216277826a45811437278fa429167c"
+  },
+  {
+    "id": "claude-shorts",
+    "title": "Claude Shorts",
+    "category": "motion",
+    "png": "claude-shorts.png",
+    "webp": "claude-shorts.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "237591b85ef301e62d8e04f628c4be234702bc6e298df7551c15301906e84e0b"
+  },
+  {
+    "id": "sprite-stacking",
+    "title": "Sprite Stacking",
+    "category": "motion",
+    "png": "sprite-stacking.png",
+    "webp": "sprite-stacking.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "2af694d1b7bd6eee418d5740b282509672b5c8f04ec19f9e84b59755dd002dd3"
+  },
+  {
+    "id": "openmotion",
+    "title": "OpenMotion",
+    "category": "motion",
+    "png": "openmotion.png",
+    "webp": "openmotion.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "13ca268a16ba24385dfd315714d04d4b26a9c29084289d0deb785e5fa07765fb"
   }
 ]

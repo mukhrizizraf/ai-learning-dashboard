@@ -93,6 +93,12 @@ GROUPS = {
     'lottie': 'lottie-web',
     'rive': 'rive-runtime',
     'animxyz': 'animxyz',
+    'antialg': 'antialgorithm',
+    'scrollsite': 'ai-studio',
+    'visualize': 'visualize',
+    'shorts': 'claude-shorts',
+    'sprites': 'sprite-stacking',
+    'openmotion': 'openmotion',
 }
 CAPTIONS = {
     'hyperframes': 'A short video plan with scene timings, a source-frame comparison and the intended export.',
@@ -176,6 +182,12 @@ CAPTIONS = {
     'lottie': 'An animation file from After Effects playing and looping in a web page.',
     'rive': 'An interactive animation switching between two states when clicked.',
     'animxyz': 'Cards fading and sliding in one after another.',
+    'antialg': 'An obvious first name beside a less predictable one, with the reason it is different.',
+    'scrollsite': 'A page that changes at 0%, 50% and 100% of the scroll.',
+    'visualize': 'A step-through explainer: a figure, a voice, then a prediction to try.',
+    'shorts': 'A cartoon Short planned in four stages: story, scenes, captions and render.',
+    'sprites': 'Four pixel-art views stacked into a sprite that turns through a full rotation.',
+    'openmotion': 'A reference video rebuilt shot by shot with your own brand and words.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -406,6 +418,18 @@ def make_body(skill, kind):
         return '<h1>Interactive state</h1><div class="row gap"><div class="panel"><h3>Off</h3><p class="small gap">Default state</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>On</h3><p class="small gap">Reacts to a click</p></div></div>'
     if kind == 'animxyz':
         return '<h1>Cards slide in</h1><div class="stack gap"><div class="panel"><h3>Card 1</h3></div><div class="panel"><h3>Card 2</h3></div><div class="panel"><h3>Card 3</h3></div></div>'
+    if kind == 'antialg':
+        return '<h1>Names that are not the obvious ones</h1><div class="row gap"><div class="panel"><h3>First idea</h3><p class="big gap">BrewCart</p><p class="small gap">The most average pick.</p></div><div class="arrow">&#8594;</div><div class="panel"><h3>After Antialgorithm</h3><p class="big accent gap">Second Wind</p><p class="small gap">Less predictable, and it still says coffee.</p></div></div>'
+    if kind == 'scrollsite':
+        return '<h1>A page that changes as you scroll</h1><div class="steps gap"><div class="step"><h3>0%</h3><p class="small gap">Dust covers the Moon</p></div><div class="arrow">&#8594;</div><div class="step"><h3>50%</h3><p class="small gap">The title appears</p></div><div class="arrow">&#8594;</div><div class="step"><h3>100%</h3><p class="small gap">Earth rises</p></div></div>'
+    if kind == 'visualize':
+        return '<h1>How a jet engine works, step by step</h1><div class="steps gap"><div class="step"><h3>1 &nbsp; Figure</h3><p class="small gap">The fan splits the air</p></div><div class="arrow">&#8594;</div><div class="step"><h3>2 &nbsp; Voice</h3><p class="small gap">Each step is explained aloud</p></div><div class="arrow">&#8594;</div><div class="step"><h3>3 &nbsp; Predict</h3><p class="small gap">Guess before it plays</p></div></div>'
+    if kind == 'shorts':
+        return '<h1>A cartoon Short, built from code</h1><div class="steps gap"><div class="step"><h3>Story</h3><p class="small gap">Three scenes</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Scenes</h3><p class="small gap">3D, in a browser</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Captions</h3><p class="small gap">Follow each word</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Render</h3><p class="small gap">A vertical video</p></div></div>'
+    if kind == 'sprites':
+        return '<h1>Four views become a spinning sprite</h1><div class="row gap"><div class="panel"><h3>Top</h3></div><div class="panel"><h3>Front</h3></div><div class="panel"><h3>Side</h3></div><div class="panel"><h3>Back</h3></div></div><div class="timeline"><span>Stack the layers</span><span>Turn 360&deg;</span></div>'
+    if kind == 'openmotion':
+        return '<h1>Remake a reference video with your brand</h1><div class="timeline"><span>Reference &middot; 13 s</span><span>Shots rebuilt</span><span>Your brand and words</span></div><div class="row gap"><div class="panel"><h3>Shot list</h3><p class="small gap">Opening, product, call to action</p></div><div class="panel"><h3>Timeline</h3><p class="small gap">Edit the timing, then render an MP4</p></div></div>'
     raise ValueError(kind)
 
 

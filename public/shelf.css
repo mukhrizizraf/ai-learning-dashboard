@@ -375,3 +375,25 @@ html{scrollbar-gutter:stable}
 }
 @media(max-width:760px){.rows{--gx:14px;gap:26px var(--gx)}}
 @media(prefers-reduced-motion:reduce){.rows>li.fx-in>.book{animation:none}.rows>li.lean>.book{transform:none}}
+
+/* Drops: skills grouped by the day they were added, then by topic. */
+.lib-switch{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 0 16px;padding:4px;border-radius:16px;background:#e4e4e9}
+.lib-switch button{min-height:44px;min-width:108px;padding:0 20px;border:0;border-radius:12px;background:transparent;color:var(--ink-2);font:700 .9375rem/1 var(--ui);cursor:pointer}
+.lib-switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+#shelf[data-lib="drops"] .sort-bar,#shelf[data-lib="drops"] .row-date{display:none}
+.drop-dates{display:flex;gap:10px;overflow-x:auto;margin:0 -4px 14px;padding:2px 6px 8px;scroll-snap-type:x proximity}
+.drop-date{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:88px;min-height:58px;padding:4px 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:inherit;cursor:pointer}
+.drop-date b{font-size:1.0625rem;font-weight:800;line-height:1.15}
+.drop-date span{font-size:.75rem;font-weight:600;color:var(--ink-2)}
+.drop-date[aria-pressed="true"]{background:var(--ink);color:#fff}
+.drop-date[aria-pressed="true"] span{color:#e4e2e9}
+.drop-head{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
+.drop-head h2{font-size:1.5rem;font-weight:800;letter-spacing:-.025em}
+.drop-head span{font-size:.8125rem;font-weight:700;color:var(--ink-2)}
+.drop-video{margin:2px 0 0;font-size:.875rem;color:var(--ink-2)}
+.drop-video b{color:var(--ink)}
+.drop-video a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.drop-topics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.drop-chip{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 .875rem/1 var(--ui);cursor:pointer}
+.drop-chip[aria-pressed="true"]{background:#ffd60a}
+@media(max-width:760px){.lib-switch{width:100%}.lib-switch button{flex:1}}

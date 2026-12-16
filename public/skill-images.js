@@ -125,7 +125,13 @@
   "weknora",
   "gemini-frontend-design",
   "motionmaxxing",
-  "contentskills"
+  "contentskills",
+  "antialgorithm",
+  "ai-studio",
+  "visualize",
+  "claude-shorts",
+  "sprite-stacking",
+  "openmotion"
 ]);
   const known = new Set(ids);
   const src = (id, format = 'webp') => known.has(id) && ['webp', 'png'].includes(format) ? './assets/skills/' + id + '.' + format : '';
