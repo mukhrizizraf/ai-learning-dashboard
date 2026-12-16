@@ -23,6 +23,7 @@
     // The browser sometimes skips the page transition and rejects a promise this page can't reach; don't report it as an error.
     addEventListener('unhandledrejection', e => { if (e.reason?.name === 'InvalidStateError' && /Transition was aborted/.test(e.reason.message)) e.preventDefault(); });
   </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI Skill Shelf","url":"https://mukhrizizraf.github.io/ai-learning-dashboard/public/index.html","description":"All my AI tricks in one place, with the words to say and how to install them."}</script>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

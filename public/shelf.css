@@ -388,8 +388,11 @@ html{scrollbar-gutter:stable}
 .drop-date[aria-pressed="true"]{background:var(--ink);color:#fff}
 .drop-date[aria-pressed="true"] span{color:#e4e2e9}
 .drop-head{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
-.drop-head h2{font-size:1.5rem;font-weight:800;letter-spacing:-.025em}
-.drop-head span{font-size:.8125rem;font-weight:700;color:var(--ink-2)}
+.drop-head h2{display:flex;align-items:flex-start;gap:.08em;margin:0;font-size:clamp(72px,17vw,112px);line-height:.8}
+.dh-num{font-weight:800;letter-spacing:-.04em;color:var(--dh,#ff3b30);-webkit-text-stroke:.055em #1d1d1f;paint-order:stroke fill;text-shadow:.035em .045em 0 #1d1d1f;font-variant-numeric:tabular-nums;transition:color .35s cubic-bezier(.23,1,.32,1)}
+.dh-mon{font-size:.22em;font-weight:800;line-height:1;padding-top:.06em;text-transform:none}
+.drop-head{align-items:flex-end;padding:8px 0 6px}
+.drop-head>span{font-size:.8125rem;font-weight:700;color:var(--ink-2)}
 .drop-video{margin:2px 0 0;font-size:.875rem;color:var(--ink-2)}
 .drop-video b{color:var(--ink)}
 .drop-video a{color:inherit;text-decoration:underline;text-underline-offset:2px}

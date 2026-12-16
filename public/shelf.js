@@ -253,7 +253,7 @@
     groupC = [];
     return `<section class="drops" aria-label="Skills by the day they were added">
       <div class="drop-dates" role="group" aria-label="Day added">${dates.map(d => `<button class="drop-date" type="button" data-drop-date="${d}" aria-pressed="${d === state.date}"><b>${esc(dateLabel(d))}</b><span>${count(found.filter(s => s.added === d).length)}</span></button>`).join('')}</div>
-      <div class="drop-head"><h2>${esc(dateLabel(state.date))}</h2><span>${count(day.length)}</span></div>${videos}
+      <div class="drop-head" style="--dh:${['#ff3b30', '#2f6bff', '#ffd60a', '#a259ff', '#ff8a00', '#ff5fa2'][dates.indexOf(state.date) % 6]}"><h2 aria-label="${esc(dateLabel(state.date))}"><span class="dh-num" aria-hidden="true">${+state.date.slice(8, 10)}</span><span class="dh-mon" aria-hidden="true">${new Date(state.date + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' })}${new Date(state.date + 'T00:00:00').getFullYear() !== new Date().getFullYear() ? ' ' + state.date.slice(0, 4) : ''}</span></h2><span>${count(day.length)}</span></div>${videos}
       <div class="drop-topics" role="group" aria-label="Topic">${chip(day.length, 'All', state.topic === 'all', 'drop-topic', 'all')}${topics.map(c => chip(day.filter(s => s.cat === c.id).length, c.label, state.topic === c.id, 'drop-topic', c.id)).join('')}</div>
       <ul class="drop-list">${list.map(dropCard).join('')}</ul></section>`;
   }
