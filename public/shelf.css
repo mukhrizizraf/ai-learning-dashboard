@@ -411,3 +411,5 @@ html{scrollbar-gutter:stable}
 .drop-say{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff7e0}
 .drop-say strong{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
 .drop-say p{margin:0;font-size:.9375rem;line-height:1.5}
+
+.drop-example{align-self:stretch;margin:0}.drop-example img{display:block;width:100%;aspect-ratio:8/5;object-fit:contain;background:#edf0f7;border:1px solid #d9deeb;border-radius:10px}.drop-example figcaption{margin-top:6px;font-size:.72rem;line-height:1.4;color:#4f5667}.drop-pairing{align-self:stretch}.drop-pairing summary{cursor:pointer;font-size:.86rem;font-weight:700}.drop-pairing .skill-pairing{margin:10px 0 0}

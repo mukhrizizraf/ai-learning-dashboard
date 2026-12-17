@@ -108,18 +108,6 @@
     "sha256": "7529a42a0a534ee5e3b4c1dfacfb310b50b9cca0d3ee3536dd15a5dca3c69dfd"
   },
   {
-    "id": "seo-discovery",
-    "title": "Search Discovery",
-    "category": "design",
-    "status": "available for a future skill",
-    "png": "seo-discovery.png",
-    "webp": "seo-discovery.webp",
-    "uploadSize": 512,
-    "appSize": 256,
-    "transparent": true,
-    "sha256": "00c437ba5cd459197c78920a538d35dcf96ec048f7f991e8e40de8cacd8d47ff"
-  },
-  {
     "id": "sustainability",
     "title": "Sustainable Technology",
     "category": "workflow",

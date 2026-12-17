@@ -22,13 +22,61 @@
     coding: 'Run or inspect the result and test the behaviour you asked for.',
     workflow: 'Review the result and check its assumptions before acting on it.'
   };
+  // Curated workflows for the newest additions. Each pairing serves a specific task.
+  const recentGuides = {
+    'gemini-frontend-design': { steps: ['Share the current page or a short brief, audience, content and any visual references.', 'Ask for a visual direction and a working page; identify the screens and devices to cover.', 'Review the rendered page on desktop and phone, then request focused changes.'], partner: 'playwright-mcp', why: 'Check the finished page and its interactions in a browser.', prompt: 'Use Gemini Frontend Design to build [page] for [audience], then use Playwright to check the main interactions on desktop and phone. Show me the visual direction first.' },
+    'motionmaxxing': { steps: ['Provide the product, audience, duration, format and available brand assets.', 'Ask for a concept and timed storyboard before producing the film.', 'Review a rendered draft for timing, legibility and sound; request revisions.'], partner: 'video-shotcraft', why: 'Review the shot sequence, pacing and sound of the draft.', prompt: 'Use Motionmaxxing to storyboard and make a [duration] launch film for [product]. Then use Video Shotcraft to review pacing and sound. Show the storyboard first.' },
+    'contentskills': { steps: [], partner: 'video-shotcraft', why: 'Improve the hook, pacing and sound after reviewing the storyboard.', prompt: 'Use ContentSkills to storyboard a [duration] vertical video about [topic]. Use Video Shotcraft to review the hook and pacing. Show me the storyboard before rendering.' },
+    'antialgorithm': { steps: ['Describe the product, audience, desired personality and ideas to avoid.', 'Ask for several distinct directions and reasons for each.', 'Shortlist the strongest options and check names and claims independently.'], partner: 'rubric', why: 'Compare the ideas against criteria you choose.', prompt: 'Use Antialgorithm to propose five distinct names for [product] for [audience]. Then use Rubric to compare them for clarity, memorability and fit; explain the tradeoffs.' },
+    'ai-studio': { steps: ['Describe the story, page sections, audience and existing content or assets.', 'Ask for a sequence of scroll scenes before building the page.', 'Check the actual page at several scroll positions on phone and desktop, including reduced motion.'], partner: 'playwright-mcp', why: 'Check the scroll experience and page controls at different screen sizes.', prompt: 'Use AI Studio to build a scrolling page about [topic]. Plan the scenes first, then use Playwright to check scroll positions, controls and reduced motion on phone and desktop.' },
+    'visualize': { steps: ['State the concept, learner level and the part that is difficult to understand.', 'Ask for a step-through visual, an explanation and a prediction or practice question.', 'Check the model and explanation against reliable subject sources before sharing.'], partner: 'factcheck', why: 'Check factual claims and identify assertions that need a source.', prompt: 'Use Visualize to create a step-through lesson on [concept] for [audience], with a prediction question. Use Factcheck to verify the explanation against reliable sources.' },
+    'claude-shorts': { steps: ['Provide a short story, target length, aspect ratio and any character or audio assets.', 'Review the script and scene plan before rendering.', 'Watch the output and check captions, audio timing and vertical framing.'], partner: 'video-shotcraft', why: 'Refine story pacing and shot choices for the short.', prompt: 'Use Claude Shorts to plan a [duration] vertical cartoon about [story]. Use Video Shotcraft to review the shots and pacing before rendering, then check the captions.' },
+    'sprite-stacking': { steps: ['Describe the object, pixel size, palette and intended game view.', 'Supply or request matching top, front, side and back pixel views.', 'Inspect the rotation for alignment, silhouette and consistent colours.'], partner: 'animation-styles', why: 'Choose and communicate a consistent pixel-art direction before creating the views.', prompt: 'Use Animation Styles to define a pixel-art direction for [object], then use Sprite Stacking to create matching views and a rotating preview. Check alignment and colours.' },
+    'openmotion': { steps: ['Provide a reference or template, your own brand assets, format and desired duration.', 'Ask for a shot list and editable timeline; review the planned adaptation.', 'Preview and render the draft, then check transitions, timing and asset permissions.'], partner: 'video-shotcraft', why: 'Review the adapted shot sequence and pacing.', prompt: 'Use OpenMotion to adapt [reference] for [brand] with our own assets. Use Video Shotcraft to review the shot list and pacing before rendering; show me the plan first.' },
+    'cinecode': { steps: ['Give the central idea, audience, length, aspect ratio and any approved assets.', 'Review the script and first scenes before building the full film.', 'Watch the render and check visual continuity, narration, sound and timing.'], partner: 'video-shotcraft', why: 'Improve the sequence and pacing of the film before the final render.', prompt: 'Use Cinecode to plan a [duration] film about [idea]. Use Video Shotcraft to critique the script and shot sequence, and show me the first scenes before the full render.' }
+  };
+  // The follow-up is chosen by task, so every catalog skill has a practical pairing.
+  const pairingGroups = [
+    { partner: 'playwright-mcp', action: 'check the resulting website on desktop and phone, including its main interactions', ids: 'break-ui ask-sonner web-animation-effects modern-web-guidance awwwards frontend-design emil-design-eng apple-design mobile-native web-artifacts-builder figma animate find-animation-opportunities review-animations improve-animations animation-performance gsap threejs webapp-testing animate-expo pick-ui-library prototype motionsites-web-builder agent-browser vercel-plugin website-from-inspiration matter-js anime-js mo-js flubber lottie-web rive-runtime animxyz ai-studio design-taste-frontend' },
+    { partner: 'ui-ux-pro-max', action: 'choose a suitable visual direction and interface guidelines before building', ids: 'unslop jury design-dna design-inspiration theme-factory genjutsu impeccable taste gemini-frontend-design iphone-widget' },
+    { partner: 'frontend-design', action: 'turn the chosen direction into a working interface', ids: 'algorithmic-art motion-design animation-vocabulary ui-ux-pro-max' },
+    { partner: 'animation-styles', action: 'choose a visual style for the animation before producing it', ids: 'hairline line-art-animation lemo-opuscar slack-gif-creator hyperframes remotion-best-practices motion-canvas manim blender sprite-stacking' },
+    { partner: 'video-shotcraft', action: 'review the shot sequence, pacing and sound of the video', ids: 'openchatcut motionmaxxing contentskills claude-shorts openmotion cinecode' },
+    { partner: 'hyperframes', action: 'use the resulting plan or material to make an editable short video', ids: 'video-shotcraft watch slideshow animation-styles' },
+    { partner: 'factcheck', action: 'check factual claims against reliable sources and flag uncertainty', ids: 'weknora epistemic-deconstructor auto-empirical-research-skills econ-agent-skills deep-research llm-council econ-write tiktok-reader doc-coauthoring internal-comms last30days notebooklm marketing-psychology bluf mece visualize' },
+    { partner: 'rubric', action: 'assess the result against clear criteria and identify the weakest part', ids: 'founder-pack discernment-nudge humanizer canvas-design pptx docx xlsx marketing-skills marketingskills caveman i-have-adhd teach antialgorithm premortem factcheck' },
+    { partner: 'graphify', action: 'map relevant code and dependencies before changing the project', ids: 'ponytail rtk claudex-loop claudex-route codex-build codex-review reverse-engineer-anything gstack ralph-loop' },
+    { partner: 'ponytail', action: 'make and verify a focused implementation after reviewing the evidence', ids: 'claude-hud graphify superpowers mcp-builder engineering harness2 context7 spec-kit claude-code-setup' },
+    { partner: 'pdf', action: 'inspect the source document and verify the extracted material', ids: 'markitdown' },
+    { partner: 'markitdown', action: 'turn the supplied source document into usable text before the main task', ids: 'pdf' },
+    { partner: 'docx', action: 'put the checked result into a structured editable document', ids: 'skill-creator claude-mem find-skills chief-of-staff awesome-llm-apps claude-loops' },
+    { partner: 'visualize', action: 'turn the concept into a step-by-step visual explanation', ids: 'anatomy diagram-design' },
+    { partner: 'brand-guidelines', action: 'apply a consistent brand style to the final design', ids: 'brand-guidelines-placeholder' },
+    { partner: 'canvas-design', action: 'apply the brand rules to a concrete visual design', ids: 'brand-guidelines' },
+    { partner: 'codex-review', action: 'review the implementation and report actionable defects', ids: 'write-swift playwright-mcp' },
+    { partner: 'deep-research', action: 'investigate the evidence before evaluating the claims', ids: 'rubric' }
+  ];
+  function catalogPairing(skill) {
+    const group = pairingGroups.find(item => item.ids.split(' ').includes(skill.id) && item.partner !== skill.id);
+    if (!group) return null;
+    const partner = (window.SKILL_DATA?.skills || []).find(item => item.id === group.partner);
+    if (!partner) return null;
+    return { partner: partner.id, why: 'A useful follow-up is to ' + group.action + '.', prompt: skill.say + '\n\nThen use ' + partner.title + ' to ' + group.action + '. Show the result and explain any remaining issues.' };
+  }
+  function pairing(skill) {
+    const curated = recentGuides[skill?.id] || catalogPairing(skill || {});
+    const partner = curated && (window.SKILL_DATA?.skills || []).find(item => item.id === curated.partner);
+    return partner ? `<div class="skill-pairing"><h3>Use it with ${esc(partner.title)}</h3><p>${esc(curated.why)} <a href="./shelf.html#skill=${encodeURIComponent(partner.id)}">View ${esc(partner.title)}</a></p><p><strong>Try both:</strong> ${esc(curated.prompt)}</p><button type="button" class="btn small" data-copy="${esc(curated.prompt)}">Copy combination prompt</button></div>` : '';
+  }
   function guide(skill) {
     if (!skill || !skill.id || !skill.what || !Array.isArray(skill.useFor)) return '';
     const firstUse = skill.useFor[0] || skill.what;
+    const curated = recentGuides[skill.id];
     return `<section class="skill-guide" aria-label="How to use ${esc(skill.title)}">
       <h3>How it works</h3>
       <div class="guide-map"><div><span>01 · YOUR GOAL</span><strong>${esc(firstUse)}</strong></div><div><span>02 · THE SKILL</span><strong>${esc(skill.what)}</strong></div><div><span>03 · YOUR CHECK</span><strong>${esc(review[skill.cat] || review.workflow)}</strong></div></div>
-      ${skill.steps ? '' : `<h3>How to use, step by step</h3><ol class="guide-steps"><li><strong>Prepare.</strong> ${esc(preparation[skill.cat] || preparation.workflow)} Check the installation instructions below if needed.</li><li><strong>Ask.</strong> Copy the example prompt below into your assistant. Replace the example details with your own goal.</li><li><strong>Improve.</strong> ${esc(review[skill.cat] || review.workflow)} Ask for a revision if needed.</li></ol>`}
+      ${skill.steps ? '' : curated ? `<h3>How to use, step by step</h3><ol class="guide-steps">${curated.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : `<h3>How to use, step by step</h3><ol class="guide-steps"><li><strong>Prepare for ${esc(firstUse.toLowerCase())}.</strong> ${esc(preparation[skill.cat] || preparation.workflow)} Check the installation instructions below if needed.</li><li><strong>Ask ${esc(skill.title)}.</strong> Copy its example prompt below and replace the details with your own task. The skill is intended to help with: ${esc(skill.what)}</li><li><strong>Check the result.</strong> ${esc(review[skill.cat] || review.workflow)} Ask for a revision if needed.</li></ol>`}
+      ${pairing(skill)}
     </section>`;
   }
   function markup(id) {
@@ -87,5 +135,5 @@
       });
     });
   }
-  window.SkillPreviews = Object.freeze({ markup, mount, guide, ids: Object.freeze(Object.keys(data)) });
+  window.SkillPreviews = Object.freeze({ markup, mount, guide, pairing, ids: Object.freeze(Object.keys(data)) });
 })();

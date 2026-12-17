@@ -1439,5 +1439,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "14b572352a6fadf94a356552fc25c2fc834e81dfb58ea8aeae05f1c20a558fe0"
+  },
+  {
+    "id": "design-taste-frontend",
+    "title": "Design Taste Frontend",
+    "category": "motion",
+    "png": "design-taste-frontend.png",
+    "webp": "design-taste-frontend.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "00c437ba5cd459197c78920a538d35dcf96ec048f7f991e8e40de8cacd8d47ff"
   }
 ]

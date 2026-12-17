@@ -11,6 +11,7 @@ window.SKILL_DATA = {
     'soltane-openmotion': { by: 'scalingwithsoltane', title: 'Launch videos with OpenMotion', url: 'https://www.tiktok.com/@scalingwithsoltane/video/7719174727641730324' },
     'coachspitz-motionmaxxing': { by: 'coachspitz.ai', title: 'Motionmaxxing' },
     'saraevdaily-cinecode': { by: 'saraevdaily', title: '8 free GitHub repos: Cinecode', url: 'https://vt.tiktok.com/ZSGDRxWBV/' },
+    'tiktok-taste-gsap': { by: 'TikTok roundup', title: 'Taste Skill, GSAP skills and threeui' },
     'sabrina-contentskills': { by: 'Sabrina Ramonov', title: 'ContentSkills by Blotato' }
   },
   categories: [
@@ -290,6 +291,10 @@ window.SKILL_DATA = {
       usageNote: 'Free and open source (Apache 2.0). You bring your own agent and your own keys for images, voice and music. Installing the skill only copies instructions: your agent must then connect OpenMotion Cloud MCP, a hosted service you sign in to. A desktop app for Windows and Mac is on its GitHub Releases page. Found in a TikTok by scalingwithsoltane.',
       setup: [['terminal', 'Install the skill', 'Needs Node.js. Choose your coding agent when asked, then start a new session.', 'npx skills add nexu-io/openmotion --skill openmotion'],
               ['connect', 'Connect it', 'Paste this into your agent after installing. It connects OpenMotion Cloud MCP and asks you to sign in.', 'Use OpenMotion to connect Cloud MCP, then help me make a video.', 'Copied! Now paste it into your agent.']] },
+    tasteskill: { name: 'Leonxlnx', url: 'https://github.com/Leonxlnx/taste-skill', repo: 'Leonxlnx/taste-skill', branch: 'main', dir: 'skills',
+      usageNote: 'Free (MIT). Needs Node.js 22 and Chrome, Edge or Chromium: it checks the finished page in a real browser when Claude stops. It installs as design-taste-frontend (a different skill from Taste, which copies the look of a site). Found in a TikTok roundup.',
+      setup: [['terminal', 'Install the skill', 'Needs Node.js. Choose your coding agent when asked, then start a new session.', 'npx skills add Leonxlnx/taste-skill'],
+              ['ask', 'Or ask Claude Code', 'Paste this into Claude Code, then open a new chat.', 'Install the design-taste-frontend skill from https://github.com/Leonxlnx/taste-skill', 'Copied! Now paste it into Claude Code.']] },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -1117,6 +1122,12 @@ window.SKILL_DATA = {
     { id: 'cinecode', title: 'Cinecode', cat: 'motion', icon: '🎬', level: 'medium', src: 'cinecode', added: '2026-12-16', drop: 'saraevdaily-cinecode',
       what: 'Makes a short film with code and no AI video model. You give one idea, it asks a few questions, writes a script, builds every frame, adds sound and hands you an MP4.',
       useFor: ['A 30 to 60 second film from one sentence', 'A product ad or vertical explainer', 'A music video for your own song'],
-      say: 'Use cinecode to make a 36-second documentary-style film about the first mechanical watch. Show me the first two scenes before you build the rest.' }
+      say: 'Use cinecode to make a 36-second documentary-style film about the first mechanical watch. Show me the first two scenes before you build the rest.' },
+
+    // ---------- Added 2026-12-17 (npm run add-skills: check the wording) ----------
+    { id: 'design-taste-frontend', title: 'Taste Skill', cat: 'design', icon: '✨', level: 'medium', src: 'tasteskill', added: '2026-12-17', drop: 'tiktok-taste-gsap',
+      what: 'Builds company websites that look designed, not templated: plain wording, real photos, one idea per screen, then checks the result in a real browser.',
+      useFor: ['A landing page that does not look AI-made', 'Redesigning a page that feels generic', 'A cafe, studio, shop or SaaS site'],
+      say: 'Use design-taste-frontend to build a one-page site for my bakery. Show me the plan for each screen before you write the code.' }
   ]
 };

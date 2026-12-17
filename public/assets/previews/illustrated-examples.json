@@ -634,5 +634,113 @@
         "height": 600
       }
     ]
+  },
+  "sprite-stacking": {
+    "caption": "AI-generated illustration of a possible result; not an actual skill run. Pixel-art car shown from four sides and at three angles.",
+    "images": [
+      {
+        "src": "assets/previews/sprite-stacking-illustration-20261217.webp",
+        "label": "Illustration",
+        "alt": "Pixel-art car shown from four sides and at three angles.",
+        "width": 1536,
+        "height": 1024
+      }
+    ]
+  },
+  "visualize": {
+    "caption": "AI-generated illustration of a possible result; not an actual skill run. An illustrated jet engine lesson with airflow and a quiz interface.",
+    "images": [
+      {
+        "src": "assets/previews/visualize-illustration-20261217.webp",
+        "label": "Illustration",
+        "alt": "An illustrated jet engine lesson with airflow and a quiz interface.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "claude-shorts": {
+    "caption": "AI-generated illustration of a possible result; not an actual skill run. Three storyboard frames of a robot baking bread.",
+    "images": [
+      {
+        "src": "assets/previews/claude-shorts-illustration-20261217.webp",
+        "label": "Illustration",
+        "alt": "Three storyboard frames of a robot baking bread.",
+        "width": 1672,
+        "height": 941
+      }
+    ]
+  },
+  "openmotion": {
+    "caption": "AI-generated illustration of a possible result; not an actual skill run. Two matching filmstrips show an unbranded reference and an imagined branded adaptation.",
+    "images": [
+      {
+        "src": "assets/previews/openmotion-illustration-20261217.webp",
+        "label": "Illustration",
+        "alt": "Two matching filmstrips show an unbranded reference and an imagined branded adaptation.",
+        "width": 1774,
+        "height": 887
+      }
+    ]
+  },
+  "cinecode": {
+    "caption": "AI-generated illustration of a possible result; not an actual skill run. A cinematic storyboard showing watch gears, a watchmaker and a completed watch.",
+    "images": [
+      {
+        "src": "assets/previews/cinecode-illustration-20261217.webp",
+        "label": "Illustration",
+        "alt": "A cinematic storyboard showing watch gears, a watchmaker and a completed watch.",
+        "width": 2172,
+        "height": 724
+      }
+    ]
+  },
+  "ai-studio": {
+    "caption": "AI-generated illustration of a possible result; not an actual skill run. Three imagined scrolling webpage scenes on the Moon.",
+    "images": [
+      {
+        "src": "assets/previews/ai-studio-illustration-20261217.webp",
+        "label": "Illustration",
+        "alt": "Three imagined scrolling webpage scenes on the Moon.",
+        "width": 1774,
+        "height": 887
+      }
+    ]
+  },
+  "awwwards": {
+    "caption": "AI-generated illustration of a possible result; not an actual skill run. An imagined architecture portfolio with an editorial layout.",
+    "images": [
+      {
+        "src": "assets/previews/awwwards-illustration-20261217.webp",
+        "label": "Illustration",
+        "alt": "An imagined architecture portfolio with an editorial layout.",
+        "width": 1536,
+        "height": 1024
+      }
+    ]
+  },
+  "frontend-design": {
+    "caption": "AI-generated illustration of a possible result; not an actual skill run. An imagined bakery website on desktop and phone.",
+    "images": [
+      {
+        "src": "assets/previews/frontend-design-illustration-20261217.webp",
+        "label": "Illustration",
+        "alt": "An imagined bakery website on desktop and phone.",
+        "width": 1568,
+        "height": 1003
+      }
+    ]
+  },
+  "web-artifacts-builder": {
+    "caption": "AI-generated illustration of a possible result; not an actual skill run. An imagined budget calculator with inputs and a bar chart.",
+    "images": [
+      {
+        "src": "assets/previews/web-artifacts-builder-illustration-20261217.webp",
+        "label": "Illustration",
+        "alt": "An imagined budget calculator with inputs and a bar chart.",
+        "width": 1536,
+        "height": 1024
+      }
+    ]
   }
 }

@@ -132,7 +132,8 @@
   "claude-shorts",
   "sprite-stacking",
   "openmotion",
-  "cinecode"
+  "cinecode",
+  "design-taste-frontend"
 ]);
   const known = new Set(ids);
   const src = (id, format = 'webp') => known.has(id) && ['webp', 'png'].includes(format) ? './assets/skills/' + id + '.' + format : '';

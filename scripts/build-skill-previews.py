@@ -100,6 +100,7 @@ GROUPS = {
     'sprites': 'sprite-stacking',
     'openmotion': 'openmotion',
     'cinefilm': 'cinecode',
+    'tastesite': 'design-taste-frontend',
 }
 CAPTIONS = {
     'hyperframes': 'A short video plan with scene timings, a source-frame comparison and the intended export.',
@@ -190,6 +191,7 @@ CAPTIONS = {
     'sprites': 'Four pixel-art views stacked into a sprite that turns through a full rotation.',
     'openmotion': 'A reference video rebuilt shot by shot with your own brand and words.',
     'cinefilm': 'A short film planned as idea, script and two approved scenes before the full render.',
+    'tastesite': 'A bakery page planned one screen at a time, with a browser check on each screen size before it is done.',
 }
 SPECIAL = {
     'animation-vocabulary': ('Motion vocabulary', 'Anticipation', 'Ease out', 'Follow through'),
@@ -434,6 +436,8 @@ def make_body(skill, kind):
         return '<h1>Remake a reference video with your brand</h1><div class="timeline"><span>Reference &middot; 13 s</span><span>Shots rebuilt</span><span>Your brand and words</span></div><div class="row gap"><div class="panel"><h3>Shot list</h3><p class="small gap">Opening, product, call to action</p></div><div class="panel"><h3>Timeline</h3><p class="small gap">Edit the timing, then render an MP4</p></div></div>'
     if kind == 'cinefilm':
         return '<h1>A 36-second film, built from code</h1><div class="steps gap"><div class="step"><h3>Idea</h3><p class="small gap">One sentence</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Script</h3><p class="small gap">Timed scenes</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Two scenes</h3><p class="small gap">You approve them</p></div><div class="arrow">&#8594;</div><div class="step"><h3>Render</h3><p class="small gap">An MP4 with sound</p></div></div>'
+    if kind == 'tastesite':
+        return '<h1>A bakery site, one idea per screen</h1><div class="steps gap"><div class="step"><h3>1 &nbsp; Hero</h3><p class="small gap">Fresh bread, real photo</p></div><div class="arrow">&#8594;</div><div class="step"><h3>2 &nbsp; Menu</h3><p class="small gap">Five items, real prices</p></div><div class="arrow">&#8594;</div><div class="step"><h3>3 &nbsp; Visit</h3><p class="small gap">Hours and map</p></div></div><div class="timeline"><span>Checked at 1440 px</span><span>Checked at 390 px</span><span>Equal edges</span></div>'
     raise ValueError(kind)
 
 

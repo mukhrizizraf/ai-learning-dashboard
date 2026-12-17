@@ -29,3 +29,5 @@
 .example-image-link:focus-visible,.example-open:focus-visible,.example-options button:focus-visible{outline:3px solid #315fe8;outline-offset:4px}
 @media(max-width:440px){.skill-example figcaption{flex-wrap:wrap;gap:2px}.example-open{padding-left:0}.example-options button{min-height:44px}.skill-example{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.skill-example,.skill-example *{animation:none!important;transition:none!important}}
+
+.skill-pairing{margin:20px 0;padding:16px;border:1px solid #cfd8ed;border-radius:12px;background:#f3f6fd;font-size:.875rem;line-height:1.5}.skill-pairing h3{margin:0 0 8px}.skill-pairing p{margin:8px 0}.skill-pairing a{color:#2547a5;text-underline-offset:3px}.skill-pairing button{cursor:pointer}

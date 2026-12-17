@@ -231,8 +231,14 @@
   // One skill in the Drops list: what it is, the prompt to copy, and a button for the install steps.
   function dropCard(s, i) {
     coverOf.set(s.id, COVERS[i % COVERS.length]);
+    const preview = window.SKILL_PREVIEW_DATA?.[s.id];
+    const image = preview?.images?.[0];
+    const imageSafe = image && /^assets\/previews\/[a-z0-9][a-z0-9-]*\.webp$/.test(image.src);
+    const pairing = window.SkillPreviews?.pairing(s) || '';
     return `<li class="drop-card"><button class="drop-top" type="button" data-skill="${esc(s.id)}" aria-label="Open ${esc(s.title)}">${miniBook(s)}<span><b>${esc(s.title)}</b><small>${esc(levelLabel(s))} · ${esc(cats[s.cat].label)}</small></span></button>
       <p class="drop-what">${esc(s.what)}</p>
+      ${imageSafe ? `<figure class="drop-example"><img src="./${esc(image.src)}" alt="${esc(image.alt)}" loading="lazy" decoding="async"><figcaption>${esc(preview.label)} ? ${esc(preview.caption)}${preview.credit && /^https:\/\//.test(preview.credit.url || '') ? ` ? <a href="${esc(preview.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(preview.credit.name)}</a>` : ''}</figcaption></figure>` : ''}
+      ${pairing ? `<details class="drop-pairing"><summary>Suggested skill combination</summary>${pairing}</details>` : ''}
       ${s.say ? `<div class="drop-say"><strong>Prompt</strong><p>“${esc(s.say)}”</p><button class="btn small primary" type="button" data-copy="${esc(s.say)}" data-done="Prompt copied! Change the details, then paste it into Claude.">Copy prompt</button></div>` : ''}
       <button class="btn small" type="button" data-skill="${esc(s.id)}">${s.lessons ? 'See the ideas' : 'How to install'}</button></li>`;
   }
@@ -422,8 +428,8 @@
     $('#detail-body').innerHTML = `<div class="sheet">
       <div class="sheet-top">${miniBook(s)}<div><h2 id="d-title">${esc(s.title)}</h2><p class="sheet-sub">${esc(cats[s.cat].label)}, ${esc(D.levels[s.level].label.toLowerCase())}, from ${esc(src.name)}${isNew(s) ? ', new this month' : ''}${s.added ? `, added ${esc(dateText(s))}` : ''}</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
       <p class="lead">${esc(s.what)}</p>
-      ${window.SkillPreviews?.guide(s) || ''}
       ${window.SkillPreviews?.markup(s.id) || ''}
+      ${window.SkillPreviews?.guide(s) || ''}
       <h3>Best for</h3><ul class="uses">${s.useFor.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
       ${s.steps ? `<h3>How to use, step by step</h3><p class="note" style="margin-top:0">From ${esc(s.stepsFrom)}.</p><ol class="uses">${s.steps.map(([t, d, line]) => `<li><strong>${esc(t)}.</strong> ${esc(d)}${line ? `<pre class="code">${esc(line)}</pre><div class="code-row"><button class="btn small" type="button" data-copy="${esc(line)}" data-done="Copied! Now paste it into your agent.">Copy</button></div>` : ''}</li>`).join('')}</ol>` : ''}
       <h3>Example prompt to try</h3><p class="note">Copy this example and change the details to match your own project.</p><div class="say"><p>“${esc(s.say)}”</p><button class="btn primary" type="button" data-copy="${esc(s.say)}">Copy</button></div>

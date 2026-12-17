@@ -37,12 +37,12 @@
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     } }
   </script>
-  <script defer src="./skills.js?v=20261216-cinecode"></script>
+  <script defer src="./skills.js?v=v20261217-taste"></script>
   <script defer src="./toys.js?v=20261113-jury"></script>
-  <script defer src="./skill-images.js?v=20261216-cinecode"></script>
-  <link rel="stylesheet" href="./skill-previews.css?v=20261213-guide">
-  <script defer src="./preview-data.js?v=20261216-cinecode"></script>
-  <script defer src="./skill-previews.js?v=20261213-guide"></script>
+  <script defer src="./skill-images.js?v=v20261217-taste"></script>
+  <link rel="stylesheet" href="./skill-previews.css?v=20261217-curated">
+  <script defer src="./preview-data.js?v=20261217-all-examples"></script>
+  <script defer src="./skill-previews.js?v=20261217-all-guides"></script>
   <script defer src="./skill-images-home.js?v=20261210-gemini-design"></script>
 </head>
 <body data-page="home">
@@ -50,11 +50,11 @@
   <canvas id="stage" aria-hidden="true"></canvas>
   <div class="veil" aria-hidden="true"></div>
   <!-- Poster-size day of the front book. Decorative: the pill in the top bar is the real link. Keep it equal to the first book's day (a test checks). -->
-  <a class="drop-date" id="drop-date" href="./shelf.html#drops=2026-12-16" tabindex="-1" aria-hidden="true"><span class="dd-num" id="dd-num">16</span><span class="dd-side"><span class="dd-mon" id="dd-mon">DEC</span><span class="dd-n" id="dd-n">7 new</span></span></a>
+  <a class="drop-date" id="drop-date" href="./shelf.html#drops=2026-12-17" tabindex="-1" aria-hidden="true"><span class="dd-num" id="dd-num">17</span><span class="dd-side"><span class="dd-mon" id="dd-mon">DEC</span><span class="dd-n" id="dd-n">1 new</span></span></a>
 
   <header class="nav">
     <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>AI Skill Shelf</a>
-    <a class="pill" id="drop-pill" href="./shelf.html#drops=2026-12-16" aria-label="Skills added 16 Dec: 7">16 Dec · 7 new</a>
+    <a class="pill" id="drop-pill" href="./shelf.html#drops=2026-12-17" aria-label="Skills added 17 Dec: 1">17 Dec · 1 new</a>
   </header>
 
   <main>
@@ -64,7 +64,7 @@
   <a class="cta launch" href="./shelf.html">Browse skills</a>
   <a class="front-link" id="front-link" href="./shelf.html">Open the front book</a>
   <!-- The first front book's text is in the HTML so phones paint it at once (it was the slow LCP element when JS wrote it). Keep it equal to ids[0] in skills.js; a test checks. -->
-  <div class="front-info" id="front-info"><button class="front-name" id="front-name" type="button" aria-label="Cinecode, open">Cinecode</button><p class="front-what" id="front-what">Makes a short film with code and no AI video model. You give one idea, it asks a few questions, writes a script, builds every frame, adds sound and hands you an MP4.</p></div>
+  <div class="front-info" id="front-info"><button class="front-name" id="front-name" type="button" aria-label="Taste Skill, open">Taste Skill</button><p class="front-what" id="front-what">Builds company websites that look designed, not templated: plain wording, real photos, one idea per screen, then checks the result in a real browser.</p></div>
 
 
   <!-- A skill card picked from the 3D deck pops up here and speaks. -->
@@ -171,8 +171,8 @@
       document.getElementById('pop-body').innerHTML = `<div class="pop-in">
         <div class="pop-top"><span class="pop-skill-art" aria-hidden="true">${window.SkillImages?.markup(s.id, false) || cube(s.cat)}</span><div><p class="pop-cat">${esc(label[s.cat])}</p><h2 id="pop-title">${esc(s.title)}</h2></div><button class="close" type="button" data-close aria-label="Close">Ã—</button></div>
         <p class="pop-what">${esc(s.what)}</p>
-        ${window.SkillPreviews?.guide(s) || ''}
         ${window.SkillPreviews?.markup(s.id) || ''}
+        ${window.SkillPreviews?.guide(s) || ''}
         <h3>Example prompt to try</h3><p>Copy and change the details for your own project.</p>
         <div class="pop-say"><p>“${esc(s.say)}”</p><button class="copy-btn" type="button" data-copy="${esc(s.say)}">Copy</button></div>
         <div class="pop-actions"><a class="pill" href="./shelf.html#skill=${encodeURIComponent(s.id)}">Full guide and installation</a></div></div>`;
