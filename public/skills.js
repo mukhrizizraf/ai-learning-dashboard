@@ -11,7 +11,7 @@ window.SKILL_DATA = {
     'soltane-openmotion': { by: 'scalingwithsoltane', title: 'Launch videos with OpenMotion', url: 'https://www.tiktok.com/@scalingwithsoltane/video/7719174727641730324' },
     'coachspitz-motionmaxxing': { by: 'coachspitz.ai', title: 'Motionmaxxing' },
     'saraevdaily-cinecode': { by: 'saraevdaily', title: '8 free GitHub repos: Cinecode', url: 'https://vt.tiktok.com/ZSGDRxWBV/' },
-    'tiktok-taste-gsap': { by: 'TikTok roundup', title: 'Taste Skill, GSAP skills and threeui' },
+    'tiktok-taste-gsap': { by: 'TikTok roundup', title: 'Taste Skill, GSAP skills and threeui', url: 'https://vt.tiktok.com/ZSGHrApHX/' },
     'sabrina-contentskills': { by: 'Sabrina Ramonov', title: 'ContentSkills by Blotato' }
   },
   categories: [

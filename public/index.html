@@ -37,7 +37,7 @@
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     } }
   </script>
-  <script defer src="./skills.js?v=v20261217-taste"></script>
+  <script defer src="./skills.js?v=20261217-tiktok"></script>
   <script defer src="./toys.js?v=20261113-jury"></script>
   <script defer src="./skill-images.js?v=v20261217-taste"></script>
   <link rel="stylesheet" href="./skill-previews.css?v=20261217-curated">
@@ -171,6 +171,7 @@
       document.getElementById('pop-body').innerHTML = `<div class="pop-in">
         <div class="pop-top"><span class="pop-skill-art" aria-hidden="true">${window.SkillImages?.markup(s.id, false) || cube(s.cat)}</span><div><p class="pop-cat">${esc(label[s.cat])}</p><h2 id="pop-title">${esc(s.title)}</h2></div><button class="close" type="button" data-close aria-label="Close">Ã—</button></div>
         <p class="pop-what">${esc(s.what)}</p>
+        ${s.drop && D.drops?.[s.drop]?.url?.startsWith('https://') ? `<p>Source video: <a href="${esc(D.drops[s.drop].url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ?</a></p>` : ''}
         ${window.SkillPreviews?.markup(s.id) || ''}
         ${window.SkillPreviews?.guide(s) || ''}
         <h3>Example prompt to try</h3><p>Copy and change the details for your own project.</p>

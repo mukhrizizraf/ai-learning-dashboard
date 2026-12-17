@@ -252,8 +252,8 @@
     const list = day.filter(s => state.topic === 'all' || s.cat === state.topic).sort(compareSkills);
     const count = n => `${n} ${n === 1 ? 'skill' : 'skills'}`;
     const videos = [...new Set(day.map(s => s.drop))].map(id => (D.drops || {})[id]).filter(Boolean).map(v => {
-      const by = v.url && /^https:\/\//.test(v.url) ? `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.by)}</a>` : esc(v.by);
-      return `<p class="drop-video">TikTok · ${by} · <b>${esc(v.title)}</b></p>`;
+      const video = v.url && v.url.startsWith('https://') ? `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ?</a>` : 'Original TikTok link unavailable';
+      return `<p class="drop-video">TikTok ? ${esc(v.by)} ? <b>${esc(v.title)}</b> ? ${video}</p>`;
     }).join('');
     const chip = (n, label, on, attr, val) => `<button class="drop-chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${on}">${esc(label)} · ${n}</button>`;
     groupC = [];
@@ -428,6 +428,7 @@
     $('#detail-body').innerHTML = `<div class="sheet">
       <div class="sheet-top">${miniBook(s)}<div><h2 id="d-title">${esc(s.title)}</h2><p class="sheet-sub">${esc(cats[s.cat].label)}, ${esc(D.levels[s.level].label.toLowerCase())}, from ${esc(src.name)}${isNew(s) ? ', new this month' : ''}${s.added ? `, added ${esc(dateText(s))}` : ''}</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
       <p class="lead">${esc(s.what)}</p>
+      ${s.drop && D.drops?.[s.drop]?.url?.startsWith('https://') ? `<p class="note">Source video: <a href="${esc(D.drops[s.drop].url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ?</a></p>` : ''}
       ${window.SkillPreviews?.markup(s.id) || ''}
       ${window.SkillPreviews?.guide(s) || ''}
       <h3>Best for</h3><ul class="uses">${s.useFor.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
