@@ -48,6 +48,7 @@
     xlsx: 'clean a spreadsheet, make a budget tracker',
     pdf: 'combine PDF files, join PDFs, extract PDF pages',
     notebooklm: 'turn notes into audio, create a podcast',
+    contentskills: 'blotato sabrina ramonov video editor',
     watch: 'summarize a video, summarise a video, video transcript',
     hyperframes: 'make an explainer video, create a short video',
     unslop: 'polish a website, improve a web page',

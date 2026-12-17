@@ -1081,7 +1081,7 @@ window.SKILL_DATA = {
       say: '/motionmaxxing make a 20s launch film for [your website]. I want to see the idea and the storyboard before you build.' },
 
     // ---------- Added 2026-12-12 ----------
-    { id: 'contentskills', title: 'ContentSkills', cat: 'motion', icon: '🎙', level: 'medium', src: 'contentskills', added: '2026-12-12', drop: 'sabrina-contentskills',
+    { id: 'contentskills', title: 'Blotato ContentSkills', cat: 'motion', icon: '🎙', level: 'medium', src: 'contentskills', added: '2026-12-12', drop: 'sabrina-contentskills',
       what: 'Ask for a short vertical video, check the storyboard in your browser, leave notes and approve. It can also edit your own clips or copy the style of a video you like.',
       useFor: ['Reels, TikToks and Shorts', 'Editing a talking-head clip with captions', 'Videos from a topic or script, without filming'],
       say: 'Make a 30-second video about [your topic]. Show me the storyboard before you make it.',
