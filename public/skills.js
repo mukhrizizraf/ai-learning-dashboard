@@ -12,7 +12,7 @@ window.SKILL_DATA = {
     'coachspitz-motionmaxxing': { by: 'coachspitz.ai', title: 'Motionmaxxing' },
     'saraevdaily-cinecode': { by: 'saraevdaily', title: '8 free GitHub repos: Cinecode', url: 'https://vt.tiktok.com/ZSGDRxWBV/' },
     'tiktok-taste-gsap': { by: 'TikTok roundup', title: 'Taste Skill, GSAP skills and threeui', url: 'https://vt.tiktok.com/ZSGHrApHX/' },
-    'sabrina-contentskills': { by: 'Sabrina Ramonov', title: 'ContentSkills by Blotato' }
+    'sabrina-contentskills': { by: 'Sabrina Ramonov', title: 'ContentSkills by Blotato', url: 'https://www.tiktok.com/@sabrina_ramonov/video/7717017719966633246' }
   },
   categories: [
     { id: 'design', label: 'Web & design', short: 'Design', icon: '🎨' },
