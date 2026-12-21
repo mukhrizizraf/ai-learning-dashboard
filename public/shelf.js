@@ -41,8 +41,23 @@
   const dateLabel = iso => { const d = new Date(iso + 'T00:00:00'); const o = { day: 'numeric', month: 'short' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-GB', o); };
   const dateText = s => s.added ? dateLabel(s.added) : '';
   const skills = [...D.skills];
-  const items = [...collections, ...skills];
   const dropLog = window.SKILL_DROP_LOG || [];
+  const sourceBooks = new Map();
+  for (const drop of dropLog) {
+    for (const entry of drop.items) {
+      const id = 'drop-' + entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      entry.bookId = id;
+      if (!sourceBooks.has(id)) {
+        sourceBooks.set(id, {
+          id, title: entry.name, cat: drop.cat, icon: '📚', level: 'medium',
+          what: entry.guidance, say: entry.prompt, useFor: [entry.guidance],
+          added: drop.date, sourceEntry: entry, sourceDrop: drop,
+          sourceExisting: Boolean(entry.skill && skills.some(skill => skill.id === entry.skill))
+        });
+      }
+    }
+  }
+  const items = [...collections, ...skills, ...sourceBooks.values()];
   const searchAliases = {
     pptx: 'make slides, create a presentation, slide decks',
     docx: 'write a Word report, make a handout',
@@ -148,7 +163,8 @@
   function renderTabs() {
     const list = [{ id: 'all', label: 'All categories', short: 'All' }, ...D.categories];
     if (!tabsBuilt) {
-      $('#tabs').innerHTML = list.map(c => `<button class="tab" type="button" data-cat="${c.id}" aria-label="${esc(c.label)}" aria-current="false">${window.ShelfToys ? ShelfToys.toy(c.id, 'dock-toy') : appIc(c.id)}<span class="tab-label">${esc(c.short || c.label)}</span><span class="tab-count">${c.id === 'all' ? items.length : items.filter(s => s.cat === c.id).length}</span></button>`).join('');
+      const shelfItems = items.filter(item => !item.sourceExisting);
+      $('#tabs').innerHTML = list.map(c => `<button class="tab" type="button" data-cat="${c.id}" aria-label="${esc(c.label)}" aria-current="false">${window.ShelfToys ? ShelfToys.toy(c.id, 'dock-toy') : appIc(c.id)}<span class="tab-label">${esc(c.short || c.label)}</span><span class="tab-count">${c.id === 'all' ? shelfItems.length : shelfItems.filter(s => s.cat === c.id).length}</span></button>`).join('');
       tabsBuilt = true;
     }
     const drops = state.lib === 'drops';
@@ -163,7 +179,7 @@
       else b.removeAttribute('aria-current');
     });
     document.querySelectorAll('[data-saved-count]').forEach(el => { el.textContent = saved.size; });
-    $('#library-count').textContent = items.length;
+    $('#library-count').textContent = items.filter(item => !item.sourceExisting).length;
     $('#library-title').textContent = drops ? 'Drops' : state.savedOnly ? 'Saved skills' : state.cat === 'all' ? 'All skills' : cats[state.cat].label;
     $('#shelf').dataset.category = drops ? 'all' : state.cat;
     $('#location-label').textContent = state.savedOnly ? 'Saved' : 'Library';
@@ -181,6 +197,11 @@
   const coverOf = new Map();
   let coverN = 0, prevC = '', prevC2 = '', groupC = [], cols = 4;
   const fixedC = s => (s && window.ShelfToys && ShelfToys.HOME_COVERS && ShelfToys.HOME_COVERS[s.id]) || '';
+  function sourceImage(entry) {
+    const example = entry?.example;
+    const slug = example && (example.src || 'source-drop-' + example.image);
+    return slug && /^[a-z0-9-]+$/.test(slug) ? `<img src="./assets/previews/${esc(slug)}.webp" alt="" loading="lazy" decoding="async">` : '';
+  }
   // Columns the grid will have (same rule as .rows in shelf.css), so colours can also differ from the books above and below.
   function gridCols() {
     const ul = $('#groups .rows');
@@ -198,7 +219,7 @@
     if (!c) { let tries = 0; do { c = COVERS[coverN++ % COVERS.length]; } while (avoid.includes(c) && ++tries < 20); }
     prevC2 = prevC; prevC = c; groupC[i] = c; coverOf.set(s.id, c);
     return `<li style="--i:${i};--c:${c}"><button class="row book${DARK.has(c) ? ' dark' : ''}${c === '#1d1d1f' ? ' black' : ''}" type="button" data-skill="${esc(s.id)}" aria-label="${esc(s.title)} ${isNew(s) ? 'New · ' : ''}${esc(levelLabel(s))}. ${esc(s.what)}">
-      <span class="badge skill-badge" aria-hidden="true">${window.SkillImages?.markup(s.id) || svg(glyphFor(s), 24)}</span>
+      <span class="badge skill-badge" aria-hidden="true">${sourceImage(s.sourceEntry) || window.SkillImages?.markup(s.id) || svg(glyphFor(s), 24)}</span>
       <span class="lbl"><span class="row-name">${esc(s.title)}</span> <span class="row-meta">${isNew(s) ? '<b class="new">New</b> · ' : ''}${esc(levelLabel(s))}</span>${s.added ? `<span class="row-date">Added ${esc(dateText(s))}</span>` : ''}</span></button></li>`;
   }
   const miniBook = s => `<span class="mini-book" style="--c:${coverOf.get(s.id) || COVERS[0]}" aria-hidden="true"><span>${window.SkillImages?.markup(s.id, false) || svg(glyphFor(s), 19)}</span></span>`;
@@ -206,7 +227,7 @@
     clearTimeout(searchTimer);
     coverN = 0; prevC = ''; prevC2 = ''; cols = gridCols();
     const drops = state.lib === 'drops';
-    const found = items.filter(s => matches(s) && (!drops || s.added));
+    const found = items.filter(s => matches(s) && (!s.sourceExisting || (state.savedOnly && saved.has(s.id))) && (!drops || (s.added && !s.sourceEntry)));
     $('#surprise').disabled = !found.some(s => !s.lessons);
     $('#surprise').title = $('#surprise').disabled ? 'No matching skills. Change your filters to try again.' : 'Choose a skill from your current results';
     const sourceDrops = drops && !state.easy ? matchingSourceDrops() : [];
@@ -264,8 +285,8 @@
     const slug = example.src || `source-drop-${example.image}`;
     if (!/^[a-z0-9-]+$/.test(slug)) return '';
     const src = `./assets/previews/${slug}.webp`;
-    return `<details class="drop-practice">
-      <summary>Example and combination prompt</summary>
+    return `<section class="drop-practice">
+      <h3>See an example</h3>
       <figure>
         <a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="Open example image larger"><img src="${src}" alt="${esc(example.alt)}" loading="lazy" decoding="async"></a>
         <figcaption>${esc(example.label)}${example.credit ? ` · ${dropLink(example.credit, 'Source')}` : ''}</figcaption>
@@ -273,14 +294,13 @@
       <p><strong>Use with</strong> ${esc(example.withSkill)}</p>
       <p>${esc(example.prompt)}</p>
       <button class="btn small" type="button" data-copy="${esc(example.prompt)}" data-done="Combination prompt copied.">Copy combination prompt</button>
-    </details>`;
+    </section>`;
   }
-  function sourceDropHtml(drop) {
-    const label = drop.source === 'TikTok' ? 'Watch original TikTok' : 'Open GitHub repository';
-    const content = `<ul class="drop-log-items">${drop.items.map(entry => `<li>
-      <strong>${dropLink(entry.url, entry.name)}</strong>
-      <span class="drop-log-mode">${esc(entry.mode)}</span>
+  function sourceEntryContent(entry) {
+    return `<div class="source-entry">
+      <h3>What it does</h3>
       <p>${esc(entry.guidance)}</p>
+      ${dropPractice(entry.example)}
       <details class="drop-install">
         <summary>How to install and use</summary>
         ${entry.access ? `<p>${esc(entry.access)}</p>` : ''}
@@ -296,9 +316,21 @@
         <p>${esc(entry.prompt)}</p>
         <button class="btn small" type="button" data-copy="${esc(entry.prompt)}" data-done="Prompt copied. Replace the bracketed details.">Copy prompt</button>
       </details>
-      ${dropPractice(entry.example)}
-      ${entry.skill && items.some(s => s.id === entry.skill) ? `<button class="btn small" type="button" data-skill="${esc(entry.skill)}">Open skill card</button>` : ''}
-    </li>`).join('')}</ul>`;
+      <p>${dropLink(entry.url, 'Open original source')}</p>
+      ${entry.skill && items.some(s => s.id === entry.skill) ? `<button class="btn small" type="button" data-skill="${esc(entry.skill)}">Open existing shelf guide</button>` : ''}
+    </div>`;
+  }
+  function sourceDropHtml(drop) {
+    const label = drop.source === 'TikTok' ? 'Watch original TikTok' : 'Open GitHub repository';
+    const content = `<ul class="source-books">${drop.items.map(entry => {
+      const image = sourceImage(entry) || (entry.skill ? window.SkillImages?.markup(entry.skill, false) : '');
+      return `<li><button class="source-book" type="button" data-skill="${esc(entry.bookId)}" aria-label="Open ${esc(entry.name)}">
+        <span class="source-book-art">${image || '<span aria-hidden="true">✦</span>'}</span>
+        <span class="source-book-title">${esc(entry.name)}</span>
+        <span class="source-book-type">${esc(entry.mode)}</span>
+        <span class="source-book-action">Explore <span aria-hidden="true">↗</span></span>
+      </button></li>`;
+    }).join('')}</ul>`;
     return `<article class="drop-log">
       <p class="drop-log-source">${esc([drop.source, drop.by].filter(Boolean).join(' · '))}</p>
       <h3>${esc(drop.title)}</h3>
@@ -324,18 +356,25 @@
       return shelfCount + loggedCount;
     };
     const countLabel = date => dropCount(countOn(date), sourceDrops.some(drop => drop.date === date) ? 'recommendation' : 'skill');
-    const videos = [...new Set(day.map(s => s.drop))].map(id => (D.drops || {})[id]).filter(Boolean).map(v => {
-      const video = v.url && v.url.startsWith('https://') ? `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ?</a>` : 'Original TikTok link unavailable';
-      return `<p class="drop-video">TikTok ? ${esc(v.by)} ? <b>${esc(v.title)}</b> ? ${video}</p>`;
+    const groupedSkills = [...new Set(list.map(skill => skill.drop || ''))].map(id => {
+      const group = list.filter(skill => (skill.drop || '') === id);
+      const video = (D.drops || {})[id];
+      const link = video?.url?.startsWith('https://') ? dropLink(video.url, 'Watch original TikTok') : '';
+      return `<article class="drop-log">
+        <p class="drop-log-source">${esc(video ? 'TikTok · ' + video.by : 'From the shelf')}</p>
+        <h3>${esc(video?.title || 'More skills added on this date')}</h3>
+        ${link ? `<p class="drop-video">${link}</p>` : ''}
+        <ul class="drop-list">${group.map(dropCard).join('')}</ul>
+      </article>`;
     }).join('');
     const chip = (n, label, on, attr, val) => `<button class="drop-chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${on}">${esc(label)} · ${n}</button>`;
     groupC = [];
     return `<section class="drops" aria-label="Skills by the day they were added">
       <div class="drop-dates" role="group" aria-label="Day added">${dates.map(d => `<button class="drop-date" type="button" data-drop-date="${d}" aria-pressed="${d === state.date}"><b>${esc(dateLabel(d))}</b><span>${countLabel(d)}</span></button>`).join('')}</div>
-      <div class="drop-head" style="--dh:${['#ff3b30', '#2f6bff', '#ffd60a', '#a259ff', '#ff8a00', '#ff5fa2'][dates.indexOf(state.date) % 6]}"><h2 aria-label="${esc(dateLabel(state.date))}"><span class="dh-num" aria-hidden="true">${+state.date.slice(8, 10)}</span><span class="dh-mon" aria-hidden="true">${new Date(state.date + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' })}${new Date(state.date + 'T00:00:00').getFullYear() !== new Date().getFullYear() ? ' ' + state.date.slice(0, 4) : ''}</span></h2><span>${countLabel(state.date)}</span></div>${videos}
+      <div class="drop-head" style="--dh:${['#ff3b30', '#2f6bff', '#ffd60a', '#a259ff', '#ff8a00', '#ff5fa2'][dates.indexOf(state.date) % 6]}"><h2 aria-label="${esc(dateLabel(state.date))}"><span class="dh-num" aria-hidden="true">${+state.date.slice(8, 10)}</span><span class="dh-mon" aria-hidden="true">${new Date(state.date + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' })}${new Date(state.date + 'T00:00:00').getFullYear() !== new Date().getFullYear() ? ' ' + state.date.slice(0, 4) : ''}</span></h2><span>${countLabel(state.date)}</span></div>
       <div class="drop-topics" role="group" aria-label="Topic">${chip(countOn(state.date), 'All', state.topic === 'all', 'drop-topic', 'all')}${topics.map(c => chip(countOn(state.date, c.id), c.label, state.topic === c.id, 'drop-topic', c.id)).join('')}</div>
       ${logged.filter(drop => state.topic === 'all' || drop.cat === state.topic).map(sourceDropHtml).join('')}
-      ${list.length ? `<ul class="drop-list">${list.map(dropCard).join('')}</ul>` : ''}</section>`;
+      ${groupedSkills}</section>`;
   }
   // Shelf boards: mark the first and last book of every visual row so the board gets its end caps.
   // If the column count changed (window resized), colours are dealt again so no two books above each other match.
@@ -495,6 +534,20 @@
   function openSkill(id, push = true) {
     const s = items.find(x => x.id === id);
     if (!s) return;
+    if (s.sourceEntry) {
+      $('#detail').dataset.cat = s.cat;
+      const c = ShelfToys.color(s.id);
+      $('#detail').style.setProperty('--a', c.a);
+      $('#detail').style.setProperty('--b', c.b);
+      $('#detail-body').innerHTML = `<div class="sheet">
+        <div class="sheet-top">${miniBook(s)}<div><h2 id="d-title">${esc(s.title)}</h2><p class="sheet-sub">${esc(s.sourceEntry.mode)}</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
+        ${s.sourceDrop.url ? `<p class="note">${dropLink(s.sourceDrop.url, s.sourceDrop.source === 'TikTok' ? 'Watch original TikTok' : 'Open source collection')}</p>` : ''}
+        ${sourceEntryContent(s.sourceEntry)}
+        <div class="sheet-foot"><button class="btn" type="button" data-save="${esc(s.id)}" aria-pressed="${saved.has(s.id)}">${saved.has(s.id) ? 'Saved' : 'Save skill'}</button><button class="btn" type="button" data-share="${esc(s.id)}">Share skill</button></div>
+      </div>`;
+      openSheet(s.id, push);
+      return;
+    }
     if (s.lessons) { openCollection(s, push); return; }
     const src = D.sources[s.src] || { name: 'Unknown' };
     $('#detail').dataset.cat = s.cat;

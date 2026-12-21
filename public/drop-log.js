@@ -15,6 +15,24 @@
   const examples = {
     ...Object.fromEntries(Object.entries(practices).map(([name, [image, alt, withSkill, prompt]]) =>
       [name, { image, alt, withSkill, prompt, credit: uiCredit, label: 'Original TikTok demo frame' }])),
+    'Read': {
+      image: 'read-skill', alt: 'Video illustration showing a book and extracted concepts',
+      label: 'Original TikTok illustration', credit: 'https://vt.tiktok.com/ZSGbSTros/',
+      withSkill: 'Skill Creator for reviewing the drafted instructions',
+      prompt: 'Use Read on [my document] to draft a skill for [goal]. Then use Skill Creator to review whether its instructions are clear and testable. Show the draft before saving.'
+    },
+    'Taste Skill': {
+      image: 'design-stack', alt: 'Video illustration of interface design review',
+      label: 'Original TikTok illustration', credit: 'https://vt.tiktok.com/ZSGbkecj3/',
+      withSkill: 'Playwright to check the working page',
+      prompt: 'Use Taste Skill to build [page] for [audience]. Then use Playwright to check the primary task, mobile layout and keyboard navigation.'
+    },
+    'Five design checks': {
+      image: 'design-patterns', alt: 'Video illustration of a repeated card layout',
+      label: 'Original TikTok illustration', credit: 'https://vt.tiktok.com/ZSGgLSRRB/',
+      withSkill: 'Impeccable for a concrete redesign',
+      prompt: 'Review [page] against the five design checks, then use Impeccable to improve the areas where the current choices weaken hierarchy or usability.'
+    },
     'HyperFrames': {
       src: 'hyperframes-creator', alt: 'HyperFrames creator example of an animated composition',
       label: 'Creator example', credit: 'https://github.com/heygen-com/hyperframes',
@@ -79,6 +97,7 @@
     'HyperFrames': ['npx skills add heygen-com/hyperframes --skill hyperframes -g', 'Use HyperFrames to storyboard a 20-second vertical explainer about [topic]. Show the scene plan and captions before rendering.'],
     'Motionmaxxing': ['npx skills add Tejashmakwana/motionmaxxing --skill motionmaxxing -g', 'Use Motionmaxxing to review the timing, transitions and focal point of [video or storyboard]. Give specific changes for each scene.'],
     'Animation Principles': ['npx skills add dylantarre/animation-principles --skill universal-tool -g', 'Use universal-tool to apply anticipation, timing and follow-through to [animation]. Show the planned movement before implementing it.'],
+    'Read': ['npx skills add psabbagh/read-skill --skill read -g', 'Use Read to study [my EPUB, PDF or article]. Extract the methods with references and draft a reusable skill for [goal]. Show me the draft before saving.'],
     'MotionSites': ['npx skills add Motionsites-AI/claude-skill -g', 'Use MotionSites Web Builder to plan a landing page for [product] with one meaningful animated focal point and a reduced-motion version.']
   };
   const access = {
@@ -87,6 +106,9 @@
     'Kobra': 'Open the site, choose a component and follow the install instructions on that component page. Some components require Pro.',
     'EvilCharts': 'Open a chart on the site and follow that chart’s React installation instructions. The chart example specifies its dependencies.',
     'Antidraw': 'Open the official GitHub releases, download the macOS build matching your Mac, install it and sign in to the supported coding agent. The official app currently supports macOS.',
+    'Figma MCP': 'Open the official Figma MCP documentation and follow the connection steps for your coding agent and Figma account.',
+    'Playwright': 'Open the Playwright Browser skill card for the MCP connection commands for your agent.',
+    'Five design checks': 'Watch the linked video and use the review prompt on a page you want to improve.',
     'UIArc (Arc UI)': 'In a React project with shadcn configured, run the command below to install the Arc skill for Claude Code in that project. For other agents, follow the Arc AI documentation.'
   };
   const item = (name, mode, guidance, url, skill, command, prompt) => ({
@@ -160,6 +182,30 @@
   };
 
   window.SKILL_DROP_LOG = [
+    {
+      date: '2026-12-21', cat: 'writing', by: '@p.sabbagh', title: 'Turn a book into a reusable skill',
+      source: 'TikTok', url: 'https://vt.tiktok.com/ZSGbSTros/',
+      note: 'Read works with text-based PDFs, DRM-free EPUBs, documents and articles. The creator offers separate Listen and Watch skills for audio and video.',
+      items: [item('Read', 'Book and document skill', 'Reads a book or article, records notes and drafts a reusable skill for your goal. Python 3.9 or newer is required.', 'https://github.com/psabbagh/read-skill')]
+    },
+    {
+      date: '2026-12-21', cat: 'design', by: '@vendeo7', title: 'A design workflow for better websites',
+      source: 'TikTok', url: 'https://vt.tiktok.com/ZSGbkecj3/',
+      note: 'Start with the design brief and references, build the page, then check the real result in a browser. Figma is optional when you have a design file.',
+      items: [
+        item('Taste Skill', 'Design direction', 'Turns a brief and references into a design direction and working page.', 'https://github.com/Leonxlnx/taste-skill', 'design-taste-frontend', 'npx skills add Leonxlnx/taste-skill --skill design-taste-frontend -g', 'Use Taste Skill to design [page] for [audience]. Show a visual direction, implement it and check the result in a browser.'),
+        item('Emil Kowalski design skills', 'Design and motion skill pack', 'Choose design and animation skills for the task, then refine interaction details.', 'https://github.com/emilkowalski/skills', 'emil-design-eng', 'npx skills add emilkowalski/skills --skill emil-design-eng -g', 'Use emil-design-eng to review [interface] for interaction feedback, timing and layout polish. Implement the most useful fixes.'),
+        item('Impeccable', 'Design review skill', 'Helps improve visual hierarchy, interaction and interface craft.', 'https://github.com/pbakaus/impeccable', 'impeccable', 'npx skills add pbakaus/impeccable -g', 'Use Impeccable to review [page] and improve hierarchy, spacing and responsiveness.'),
+        item('Figma MCP', 'Design connection', 'Connects an agent to a Figma file when you have a design to reference.', 'https://developers.figma.com/docs/figma-mcp-server/', 'figma', '', 'Use Figma to inspect [my Figma file] and explain the relevant layout and components before implementing them.'),
+        item('Playwright', 'Browser testing', 'Opens the built page and checks interactions, layout and responsive behavior.', 'https://github.com/microsoft/playwright-mcp', 'playwright-mcp', '', 'Use Playwright to open [URL], test the main task on desktop and mobile, and report any failures.')
+      ]
+    },
+    {
+      date: '2026-12-21', cat: 'design', by: '@willfrancis24', title: 'Five recurring AI website patterns',
+      source: 'TikTok', url: 'https://vt.tiktok.com/ZSGgLSRRB/',
+      note: 'The creator discusses repeated palettes, labels, layouts, accent borders and typography. Use the examples as a review of choices in context.',
+      items: [item('Five design checks', 'Design lesson', 'Review color, labels, layout, borders and type against the audience and purpose of your page.', 'https://vt.tiktok.com/ZSGgLSRRB/', '', '', 'Review [page] for repetitive color, labels, layout, borders and typography. Suggest a more purposeful direction while preserving accessible contrast.')]
+    },
     {
       date: '2026-12-21', cat: 'motion', by: '@techradar7', title: 'Three free Claude skills for motion graphics',
       source: 'TikTok', url: 'https://vt.tiktok.com/ZSGGEwPqd/',
