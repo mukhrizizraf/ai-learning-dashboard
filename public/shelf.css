@@ -406,6 +406,12 @@ html{scrollbar-gutter:stable}
 .drop-log-items li:last-child{padding-bottom:0}
 .drop-log-items a{color:inherit;text-underline-offset:2px}
 .drop-log-mode{display:block;font-size:.8rem;font-weight:700;color:var(--ink-2);margin-top:.2rem}
+.drop-practice{margin:.65rem 0;padding:.5rem .75rem;border-radius:10px;background:#f2f5fc;max-width:700px}
+.drop-practice summary,.drop-log .drop-practice summary{margin:0;color:var(--ink);line-height:1.4}
+.drop-practice figure{margin:.7rem 0}
+.drop-practice figure a{display:block;width:fit-content;max-width:100%}
+.drop-practice img{display:block;width:auto;max-width:100%;height:auto;max-height:340px;border-radius:8px}
+.drop-practice figcaption{font-size:.8rem;color:var(--ink-2);margin-top:.3rem}
 .drop-topics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
 .drop-chip{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 .875rem/1 var(--ui);cursor:pointer}
 .drop-chip[aria-pressed="true"]{background:#ffd60a}

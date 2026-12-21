@@ -259,12 +259,29 @@
       return { ...drop, items: drop.items.filter(matches) };
     }).filter(drop => drop.items.length);
   }
+  function dropPractice(example) {
+    if (!example) return '';
+    const slug = example.src || `source-drop-${example.image}`;
+    if (!/^[a-z0-9-]+$/.test(slug)) return '';
+    const src = `./assets/previews/${slug}.webp`;
+    return `<details class="drop-practice">
+      <summary>Example and combination prompt</summary>
+      <figure>
+        <a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="Open example image larger"><img src="${src}" alt="${esc(example.alt)}" loading="lazy" decoding="async"></a>
+        <figcaption>${esc(example.label)}${example.credit ? ` · ${dropLink(example.credit, 'Source')}` : ''}</figcaption>
+      </figure>
+      <p><strong>Use with</strong> ${esc(example.withSkill)}</p>
+      <p>${esc(example.prompt)}</p>
+      <button class="btn small" type="button" data-copy="${esc(example.prompt)}" data-done="Combination prompt copied.">Copy combination prompt</button>
+    </details>`;
+  }
   function sourceDropHtml(drop) {
     const label = drop.source === 'TikTok' ? 'Watch original TikTok' : 'Open GitHub repository';
     const content = `<ul class="drop-log-items">${drop.items.map(entry => `<li>
       <strong>${dropLink(entry.url, entry.name)}</strong>
       <span class="drop-log-mode">${esc(entry.mode)}</span>
       <p>${esc(entry.guidance)}</p>
+      ${dropPractice(entry.example)}
       ${entry.skill && items.some(s => s.id === entry.skill) ? `<button class="btn small" type="button" data-skill="${esc(entry.skill)}">Open skill card</button>` : ''}
     </li>`).join('')}</ul>`;
     return `<article class="drop-log">

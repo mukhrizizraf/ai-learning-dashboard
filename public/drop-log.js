@@ -1,5 +1,76 @@
 (() => {
-  const item = (name, mode, guidance, url, skill) => ({ name, mode, guidance, url, skill });
+  const uiCredit = 'https://vt.tiktok.com/ZSGgcWqxQ/';
+  const practices = {
+    'affectUI': ['affectui', 'Agent workflow showing how run controls and approvals follow task state', 'BoardUI for the dashboard shell', 'Use BoardUI for the dashboard shell and affectUI for a React 19 agent run panel. Wire queued, running, failed and approval-required states to mock data, then show where the real events connect.'],
+    'HorizonX': ['horizonx', 'Shader background on a dark canvas', 'Transitions.dev for small state changes', 'Use one HorizonX background behind the hero of [site]. Use Transitions.dev for menu open and close. Keep copy readable, show a static reduced-motion state, and keep the background out of the rest of the page.'],
+    'Libraries.dev': ['libraries-dev', 'Three-dimensional characters for an interface', 'affectUI for agent state', 'Build an agent status card with affectUI. Use one Libraries.dev effect only while work is running, provide a static alternative, and remove the effect when the state becomes completed or failed.'],
+    'Bencho': ['bencho', 'Interactive stack of overlapping product cards', 'Playwright for interaction checks', 'Use one available Bencho card stack for [collection]. Preserve keyboard controls and a single-card phone layout. Use Playwright to test selection, focus and the reduced-motion state.'],
+    'BoardUI': ['boardui', 'Analytics dashboard showing multiple chart and metric cards', 'EvilCharts for one specialised chart', 'Use BoardUI for the sidebar, filters and KPI cards. Add one EvilCharts time-series chart for [metric], driven by the same date range. Show loading, empty and error states with example data.'],
+    'beUI': ['beui', 'Animated web bookshelf component', 'Transitions.dev for coordinated states', 'Use one beUI component for [interaction]. Apply a matching Transitions.dev entrance and exit on the web version, preserve keyboard focus, and verify reduced motion.'],
+    'Transitions.dev': ['transitions-dev', 'Before and after view of a transition added to a web app', 'Arc UI for component structure', 'Use Arc UI for the dialog and Transitions.dev for its opening and dismissal. Keep focus restoration, Escape and reduced motion working. Show the states and run a keyboard check.'],
+    'UIArc (Arc UI)': ['uiarc', 'Arc UI card with an animated colour surface', 'Playwright for responsive verification', 'Use the Arc skill to choose two components for a [feature] screen. Wire them to realistic data and use Playwright to check keyboard navigation and narrow layouts.'],
+    'Kobra': ['kobra', 'Motion carousel showing destination cards', 'beUI for supporting controls', 'Use Kobra for one keyboard-accessible carousel in [page]. Use beUI for the surrounding buttons only if the visual tokens match. Keep the carousel usable with touch and reduced motion.'],
+    'EvilCharts': ['evilcharts', 'Dashboard with ring, bar and flow charts', 'BoardUI for the dashboard shell', 'Build a BoardUI dashboard and use one EvilCharts chart to answer [question]. Include units and a text summary. Check the tooltip and the empty-state path with realistic sample data.']
+  };
+  const examples = {
+    ...Object.fromEntries(Object.entries(practices).map(([name, [image, alt, withSkill, prompt]]) =>
+      [name, { image, alt, withSkill, prompt, credit: uiCredit, label: 'Original TikTok demo frame' }])),
+    'HyperFrames': {
+      src: 'hyperframes-creator', alt: 'HyperFrames creator example of an animated composition',
+      label: 'Creator example', credit: 'https://github.com/heygen-com/hyperframes',
+      withSkill: 'Motionmaxxing + Animation Principles',
+      prompt: 'Use Animation Principles to plan anticipation and follow-through for a 20-second vertical explainer. Use Motionmaxxing to time the beats and HyperFrames to render a draft with readable captions. Show the storyboard first.'
+    },
+    'Motionmaxxing': {
+      src: 'motionmaxxing-after', alt: 'Motionmaxxing example of a polished motion-graphics composition',
+      label: 'Creator example', credit: 'https://github.com/Tejashmakwana/motionmaxxing',
+      withSkill: 'HyperFrames for the render',
+      prompt: 'Review this HyperFrames storyboard with Motionmaxxing. Pick one focal action per beat and improve the holds, easing and transitions. Show before and after at three timestamps and keep the caption text unchanged.'
+    },
+    'Animation Principles': {
+      image: 'animation-principles', alt: 'Three storyboard frames showing a ball stretch, squash and rebound',
+      label: 'Illustrative motion study',
+      withSkill: 'Motionmaxxing for timing + HyperFrames for the render',
+      prompt: 'Use universal-tool to storyboard a ball bouncing onto a button. Show the stretch before contact, squash on impact and rebound. Use Motionmaxxing to choose timing and HyperFrames to render a short review clip.'
+    },
+    'Antidraw': {
+      image: 'antidraw', alt: 'Antidraw canvas with code-based design previews',
+      label: 'Official product demo', credit: 'https://antidraw.com/',
+      withSkill: 'Arc UI components + Playwright',
+      prompt: 'In Antidraw on macOS, prototype a [feature] using Arc UI components. Add a working empty state and form submission, export the React code, then use Playwright to check the main interaction on mobile and desktop.'
+    },
+    'MotionSites': {
+      src: 'motionsites-creator', alt: 'Creator examples of MotionSites animated landing pages',
+      label: 'Creator example', credit: 'https://github.com/Motionsites-AI/claude-skill',
+      withSkill: 'Playwright for the motion and mobile check',
+      prompt: 'Use MotionSites Web Builder to plan a landing page for [product], with a single animated focal point and a static reduced-motion version. Then use Playwright to check scrolling, navigation and mobile performance.'
+    },
+    'grill-with-docs': {
+      image: 'engineering-spec', alt: 'Example spec showing a decision, glossary term, and measurable acceptance criteria',
+      label: 'Illustrative engineering sample',
+      withSkill: 'domain-modeling + to-spec',
+      prompt: 'Use grill-with-docs to resolve the user and state rules for [feature]. Apply domain-modeling to settle the terms, then use to-spec to write a draft with measurable acceptance criteria. Show it before publishing.'
+    },
+    'to-tickets': {
+      image: 'engineering-tickets', alt: 'Example plan showing vertical tickets and their dependencies',
+      label: 'Illustrative engineering sample',
+      withSkill: 'to-spec + implement',
+      prompt: 'Take the approved spec for [feature]. Use to-tickets to break it into small vertical slices, identify which are blocked, and show the first slice that implement can ship. Keep the draft local.'
+    },
+    'tdd': {
+      image: 'engineering-tdd', alt: 'Red, green and refactor outcomes for a single tested feature',
+      label: 'Illustrative engineering sample',
+      withSkill: 'diagnosing-bugs + code-review',
+      prompt: 'Use diagnosing-bugs to reproduce [bug] and identify a minimal case. Use TDD to pin it down with one failing test, make it pass, and refactor only if needed. Use code-review to check failure states and test evidence.'
+    },
+    'prototype': {
+      src: 'prototype-visual-20261211', alt: 'Three alternative mobile layouts for the same travel booking task',
+      label: 'Illustrative layout study',
+      withSkill: 'grill-with-docs for the question + Playwright for the check',
+      prompt: 'Use grill-with-docs to identify the most uncertain interaction in [feature]. Use matt-pocock-prototype to build a disposable HTML demo with two approaches. Use Playwright to compare which one completes the task with fewer steps.'
+    }
+  };
+  const item = (name, mode, guidance, url, skill) => ({ name, mode, guidance, url, skill, example: examples[name] });
   const ui = [
     item('affectUI', 'Standalone skill + React 19', 'Use the free affectUI skill for guidance. Add only the components you need through shadcn. Pro components require a key.', 'https://www.affectui.com/docs/agent-skill'),
     item('HorizonX', 'Design assets and optional MCP', 'Pick the UI kit, shader or component you need. Check which assets the subscription covers.', 'https://horizonx.so/'),
