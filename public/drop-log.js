@@ -70,7 +70,32 @@
       prompt: 'Use grill-with-docs to identify the most uncertain interaction in [feature]. Use matt-pocock-prototype to build a disposable HTML demo with two approaches. Use Playwright to compare which one completes the task with fewer steps.'
     }
   };
-  const item = (name, mode, guidance, url, skill) => ({ name, mode, guidance, url, skill, example: examples[name] });
+  const setup = {
+    'affectUI': ['npx skills add flohoeller/affectui --skill affectui -g', 'Use affectUI to review [project] and suggest one free component for [task]. Show the component and its setup before changing the project.'],
+    'Libraries.dev': ['npx skills add Jakubantalik/Libraries.dev --skill libraries-dev -g', 'Use libraries-dev to review [project] and suggest one effect for [interaction]. Explain the package and placement before applying it.'],
+    'BoardUI': ['npx skills add BoardUI/boardui --skill boardui -g', 'Use BoardUI to design a dashboard for [audience] showing [metrics]. Plan the layout and states before adding components.'],
+    'beUI': ['npx skills add starc007/ui-components --skill beui -g', 'Use beUI to find a free component for [interaction]. Show how it works on mobile and with reduced motion.'],
+    'Transitions.dev': ['npx skills add Jakubantalik/transitions.dev --skill transitions-dev -g', 'Use transitions-dev to add a subtle entrance and exit to [component]. Explain the timing and include reduced motion.'],
+    'HyperFrames': ['npx skills add heygen-com/hyperframes --skill hyperframes -g', 'Use HyperFrames to storyboard a 20-second vertical explainer about [topic]. Show the scene plan and captions before rendering.'],
+    'Motionmaxxing': ['npx skills add Tejashmakwana/motionmaxxing --skill motionmaxxing -g', 'Use Motionmaxxing to review the timing, transitions and focal point of [video or storyboard]. Give specific changes for each scene.'],
+    'Animation Principles': ['npx skills add dylantarre/animation-principles --skill universal-tool -g', 'Use universal-tool to apply anticipation, timing and follow-through to [animation]. Show the planned movement before implementing it.'],
+    'MotionSites': ['npx skills add Motionsites-AI/claude-skill -g', 'Use MotionSites Web Builder to plan a landing page for [product] with one meaningful animated focal point and a reduced-motion version.']
+  };
+  const access = {
+    'HorizonX': 'Open the site and choose an asset or connect its MCP according to the provider instructions. Premium assets need a subscription.',
+    'Bencho': 'Open a component on the site and follow its access instructions. The Bencho Skill comes with Pro through its MCP connection.',
+    'Kobra': 'Open the site, choose a component and follow the install instructions on that component page. Some components require Pro.',
+    'EvilCharts': 'Open a chart on the site and follow that chart’s React installation instructions. The chart example specifies its dependencies.',
+    'Antidraw': 'Open the official GitHub releases, download the macOS build matching your Mac, install it and sign in to the supported coding agent. The official app currently supports macOS.',
+    'UIArc (Arc UI)': 'In a React project with shadcn configured, run the command below to install the Arc skill for Claude Code in that project. For other agents, follow the Arc AI documentation.'
+  };
+  const item = (name, mode, guidance, url, skill, command, prompt) => ({
+    name, mode, guidance, url, skill, example: examples[name],
+    command: command || setup[name]?.[0] || (name === 'UIArc (Arc UI)' ? 'npx shadcn@latest add https://uiarc.dev/r/arc-skill.json' : ''),
+    prompt: prompt || setup[name]?.[1] || examples[name]?.prompt || `Use ${name} for [your task]. ${guidance} Show the result and explain the next step.`,
+    access: access[name] || '',
+    projectInstall: name === 'UIArc (Arc UI)'
+  });
   const ui = [
     item('affectUI', 'Standalone skill + React 19', 'Use the free affectUI skill for guidance. Add only the components you need through shadcn. Pro components require a key.', 'https://www.affectui.com/docs/agent-skill'),
     item('HorizonX', 'Design assets and optional MCP', 'Pick the UI kit, shader or component you need. Check which assets the subscription covers.', 'https://horizonx.so/'),
@@ -96,7 +121,7 @@
       ['implement', 'Workflow bundle', 'Start with a spec or ticket and keep TDD and code review available.'],
       ['improve-codebase-architecture', 'Engineering workflow', 'Audit a codebase with its glossary and decisions as context.'],
       ['pr', 'Standalone', 'Prepare a pull request once changes and verification evidence are available.'],
-      ['prototype', 'Standalone', 'Build a disposable HTML prototype. The local install uses matt-pocock-prototype to preserve the existing prototype skill.'],
+      ['prototype', 'Standalone', 'Build a disposable HTML prototype to test a design question. Check for an existing skill with the same name before installing.'],
       ['research', 'Standalone with delegation', 'Investigate a focused question and produce a sourced note. The upstream workflow uses a background agent.'],
       ['retro', 'Standalone', 'Review a session and choose follow-up changes.'],
       ['setup-matt-pocock-skills', 'Project setup', 'Run first per repository for the engineering workflow.'],
@@ -138,7 +163,7 @@
     {
       date: '2026-12-21', cat: 'motion', by: '@techradar7', title: 'Three free Claude skills for motion graphics',
       source: 'TikTok', url: 'https://vt.tiktok.com/ZSGGEwPqd/',
-      note: 'The video recommends starting with HyperFrames. Use Animation Principles for direction, Motionmaxxing for timing and polish, and HyperFrames to build and render. The three can be used separately. HyperFrames and Motionmaxxing were already on the PC. The universal-tool skill was added.',
+      note: 'The video recommends starting with HyperFrames. Use Animation Principles for direction, Motionmaxxing for timing and polish, and HyperFrames to build and render. The three can be used separately.',
       items: [
         item('HyperFrames', 'Standalone skill + render tools', 'Build scenes and subtitles with the HyperFrames runtime and CLI. Check Node.js, a browser and FFmpeg before rendering.', 'https://github.com/heygen-com/hyperframes', 'hyperframes'),
         item('Motionmaxxing', 'Standalone skill or HyperFrames companion', 'Use it to plan or critique motion on its own. For production, choose its HTML route or use it with HyperFrames and check the toolchain for that route.', 'https://github.com/Tejashmakwana/motionmaxxing', 'motionmaxxing'),
@@ -155,7 +180,7 @@
     {
       date: '2026-12-21', cat: 'design', by: '@artofthepossible.ai', title: 'Ten UI libraries for Claude Code',
       source: 'TikTok', url: 'https://vt.tiktok.com/ZSGgcWqxQ/',
-      note: 'Pick by the job and your project stack. Each library can be used independently. The free skills for affectUI, Libraries.dev, BoardUI, beUI, Transitions.dev and Arc UI were installed on the PC.',
+      note: 'Pick by the job and your project stack. Each library can be used independently.',
       items: ui
     },
     {
@@ -170,10 +195,12 @@
     {
       date: '2026-12-21', cat: 'coding', by: 'Matt Pocock', title: 'Skills for Real Engineers',
       source: 'GitHub', url: 'https://github.com/mattpocock/skills/tree/main',
-      note: 'All 39 skill folders were installed locally. Choose the plugin or individual folders per agent. For the full engineering workflow, run setup-matt-pocock-skills per repository. A typical path is grill-with-docs, then to-spec or to-tickets, followed by implement with TDD and code review.',
+      note: 'Choose the plugin or individual folders for your agent. For the full engineering workflow, run setup-matt-pocock-skills per repository. A typical path is grill-with-docs, then to-spec or to-tickets, followed by implement with TDD and code review.',
       compact: true,
       items: Object.entries(mattSkills).flatMap(([group, rows]) => rows.map(([name, mode, guidance]) =>
-        item(name, guidance ? mode : 'Experimental', guidance || mode, mattRef + '/' + group + '/' + name + '/SKILL.md')
+        item(name, guidance ? mode : 'Experimental', guidance || mode, mattRef + '/' + group + '/' + name + '/SKILL.md', '',
+          'npx skills add https://github.com/mattpocock/skills/tree/main/skills/' + group + '/' + name + ' -g',
+          'Use ' + name + ' for [describe your task and project]. ' + (guidance || mode) + ' Show the outcome and the next step.')
       ))
     }
   ];

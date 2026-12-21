@@ -281,6 +281,21 @@
       <strong>${dropLink(entry.url, entry.name)}</strong>
       <span class="drop-log-mode">${esc(entry.mode)}</span>
       <p>${esc(entry.guidance)}</p>
+      <details class="drop-install">
+        <summary>How to install and use</summary>
+        ${entry.access ? `<p>${esc(entry.access)}</p>` : ''}
+        ${entry.command ? `<ol>
+          <li>Install <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js</a> if needed. Open PowerShell on Windows or Terminal on a Mac.</li>
+          <li>${entry.projectInstall ? 'Open your project folder in the terminal and run this command.' : 'Run this command, then choose your coding agent when asked. The -g option installs for your user account.'}
+            <pre><code>${esc(entry.command)}</code></pre>
+            <button class="btn small" type="button" data-copy="${esc(entry.command)}" data-done="Install command copied. Paste it into your terminal.">Copy install command</button>
+          </li>
+          <li>Start a new agent session, open your project and use the prompt below. Follow any project setup requirements in the source.</li>
+        </ol>` : `<p>Follow the linked provider instructions to access this product.</p>`}
+        <p><strong>Try this prompt</strong></p>
+        <p>${esc(entry.prompt)}</p>
+        <button class="btn small" type="button" data-copy="${esc(entry.prompt)}" data-done="Prompt copied. Replace the bracketed details.">Copy prompt</button>
+      </details>
       ${dropPractice(entry.example)}
       ${entry.skill && items.some(s => s.id === entry.skill) ? `<button class="btn small" type="button" data-skill="${esc(entry.skill)}">Open skill card</button>` : ''}
     </li>`).join('')}</ul>`;

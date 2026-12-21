@@ -406,6 +406,11 @@ html{scrollbar-gutter:stable}
 .drop-log-items li:last-child{padding-bottom:0}
 .drop-log-items a{color:inherit;text-underline-offset:2px}
 .drop-log-mode{display:block;font-size:.8rem;font-weight:700;color:var(--ink-2);margin-top:.2rem}
+.drop-install{margin:.65rem 0;padding:.7rem .85rem;border:1px solid #bfcce1;border-radius:10px;background:#f8faff}
+.drop-log .drop-install summary{margin:0;color:var(--ink);line-height:1.4}
+.drop-install ol{padding-left:1.4rem;margin:.7rem 0}
+.drop-install ol li{border:0;padding:.3rem 0}
+.drop-install pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.7rem;border-radius:8px;background:#e9eef8;font-size:.82rem}
 .drop-practice{margin:.65rem 0;padding:.5rem .75rem;border-radius:10px;background:#f2f5fc;max-width:700px}
 .drop-practice summary,.drop-log .drop-practice summary{margin:0;color:var(--ink);line-height:1.4}
 .drop-practice figure{margin:.7rem 0}
