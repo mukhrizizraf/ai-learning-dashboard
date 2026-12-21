@@ -396,6 +396,16 @@ html{scrollbar-gutter:stable}
 .drop-video{margin:2px 0 0;font-size:.875rem;color:var(--ink-2)}
 .drop-video b{color:var(--ink)}
 .drop-video a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.drop-log{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:clamp(14px,3vw,24px);margin:0 0 16px}
+.drop-log h3{margin:0;font-size:1.2rem;line-height:1.25}
+.drop-log p{line-height:1.45;margin:0.45rem 0}
+.drop-log .drop-log-source{font-size:.8rem;font-weight:700;color:var(--ink-2);margin:0 0 .3rem}
+.drop-log summary{font-weight:700;margin-top:.75rem;cursor:pointer}
+.drop-log-items{margin:.65rem 0 0;padding:0;list-style:none}
+.drop-log-items li{border-top:1px solid #dedce5;padding:.65rem 0;overflow-wrap:anywhere}
+.drop-log-items li:last-child{padding-bottom:0}
+.drop-log-items a{color:inherit;text-underline-offset:2px}
+.drop-log-mode{display:block;font-size:.8rem;font-weight:700;color:var(--ink-2);margin-top:.2rem}
 .drop-topics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
 .drop-chip{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 .875rem/1 var(--ui);cursor:pointer}
 .drop-chip[aria-pressed="true"]{background:#ffd60a}

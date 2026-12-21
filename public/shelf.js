@@ -42,6 +42,7 @@
   const dateText = s => s.added ? dateLabel(s.added) : '';
   const skills = [...D.skills];
   const items = [...collections, ...skills];
+  const dropLog = window.SKILL_DROP_LOG || [];
   const searchAliases = {
     pptx: 'make slides, create a presentation, slide decks',
     docx: 'write a Word report, make a handout',
@@ -208,11 +209,14 @@
     const found = items.filter(s => matches(s) && (!drops || s.added));
     $('#surprise').disabled = !found.some(s => !s.lessons);
     $('#surprise').title = $('#surprise').disabled ? 'No matching skills. Change your filters to try again.' : 'Choose a skill from your current results';
-    const result = `${found.length} ${found.length === 1 ? 'skill' : 'skills'}${state.q ? ' found' : ''}`;
+    const sourceDrops = drops && !state.easy ? matchingSourceDrops() : [];
+    const logCount = sourceDrops.reduce((total, drop) => total + drop.items.length, 0);
+    const result = logCount ? dropCount(found.length + logCount, 'recommendation')
+      : `${dropCount(found.length, 'skill')}${state.q ? ' found' : ''}`;
     if ($('#result').textContent !== result) $('#result').textContent = result;
     const hasFilters = state.easy || (!drops && state.cat !== 'all');
     $('#reset-filters').hidden = found.length ? !state.q && !hasFilters : !state.q || !hasFilters;
-    if (!found.length) {
+    if (!found.length && !logCount) {
       const noSaved = state.savedOnly && !saved.size;
       const hint = noSaved ? 'Tap the bookmark on any skill to save it.' : state.q
         ? 'Try fewer words, a skill name, or a task like “make slides”.' : 'Try another category or clear your filters.';
@@ -221,7 +225,7 @@
       $('#groups').innerHTML = `<div class="empty">${svg(noSaved ? 'M6 3h12v18l-6-4-6 4Z' : G.search)}<strong>${noSaved ? 'Keep your favourites here' : 'No matching skills'}</strong>${hint}<br><button class="btn" type="button" id="${buttonId}">${action}</button></div>`;
       return;
     }
-    if (drops) { $('#groups').innerHTML = dropsHtml(found); watchRows(); return; }
+    if (drops) { $('#groups').innerHTML = dropsHtml(found, sourceDrops); watchRows(); return; }
     $('#groups').innerHTML = D.categories.map(c => {
       const list = found.filter(s => s.cat === c.id).sort(compareSkills);
       if (!list.length) return '';
@@ -244,14 +248,50 @@
       <button class="btn small" type="button" data-skill="${esc(s.id)}">${s.lessons ? 'See the ideas' : 'How to install'}</button></li>`;
   }
   // Drops: one day at a time (newest first). Under the date: the video(s) its skills came from, topic chips, then the books.
-  function dropsHtml(found) {
-    const dates = [...new Set(found.map(s => s.added))].sort().reverse();
+  const dropCount = (n, label) => `${n} ${label}${n === 1 ? '' : 's'}`;
+  const dropLink = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+  function matchingSourceDrops() {
+    return dropLog.map(drop => {
+      const matches = entry => {
+        const tokens = words([drop.title, drop.by, entry.name, entry.mode, entry.guidance].join(' '));
+        return searchTerms.every(term => tokens.some(token => token.startsWith(term)));
+      };
+      return { ...drop, items: drop.items.filter(matches) };
+    }).filter(drop => drop.items.length);
+  }
+  function sourceDropHtml(drop) {
+    const label = drop.source === 'TikTok' ? 'Watch original TikTok' : 'Open GitHub repository';
+    const content = `<ul class="drop-log-items">${drop.items.map(entry => `<li>
+      <strong>${dropLink(entry.url, entry.name)}</strong>
+      <span class="drop-log-mode">${esc(entry.mode)}</span>
+      <p>${esc(entry.guidance)}</p>
+      ${entry.skill && items.some(s => s.id === entry.skill) ? `<button class="btn small" type="button" data-skill="${esc(entry.skill)}">Open skill card</button>` : ''}
+    </li>`).join('')}</ul>`;
+    return `<article class="drop-log">
+      <p class="drop-log-source">${esc([drop.source, drop.by].filter(Boolean).join(' · '))}</p>
+      <h3>${esc(drop.title)}</h3>
+      ${drop.url ? `<p class="drop-video">${dropLink(drop.url, label)}</p>` : ''}
+      ${drop.note ? `<p>${esc(drop.note)}</p>` : ''}
+      ${drop.compact ? `<details${state.q ? ' open' : ''}><summary>${dropCount(drop.items.length, 'recommendation')}</summary>${content}</details>` : content}
+    </article>`;
+  }
+
+  function dropsHtml(found, sourceDrops) {
+    const dates = [...new Set([...found.map(s => s.added), ...sourceDrops.map(drop => drop.date)])].sort().reverse();
     if (!dates.includes(state.date)) state.date = dates[0];
     const day = found.filter(s => s.added === state.date);
-    const topics = D.categories.filter(c => day.some(s => s.cat === c.id));
+    const logged = sourceDrops.filter(drop => drop.date === state.date);
+    const topics = D.categories.filter(c => day.some(s => s.cat === c.id) || logged.some(drop => drop.cat === c.id));
     if (state.topic !== 'all' && !topics.some(c => c.id === state.topic)) state.topic = 'all';
     const list = day.filter(s => state.topic === 'all' || s.cat === state.topic).sort(compareSkills);
-    const count = n => `${n} ${n === 1 ? 'skill' : 'skills'}`;
+    const countOn = (date, cat = 'all') => {
+      const inTopic = entry => cat === 'all' || entry.cat === cat;
+      const shelfCount = found.filter(s => s.added === date && inTopic(s)).length;
+      const loggedCount = sourceDrops.filter(drop => drop.date === date && inTopic(drop))
+        .reduce((total, drop) => total + drop.items.length, 0);
+      return shelfCount + loggedCount;
+    };
+    const countLabel = date => dropCount(countOn(date), sourceDrops.some(drop => drop.date === date) ? 'recommendation' : 'skill');
     const videos = [...new Set(day.map(s => s.drop))].map(id => (D.drops || {})[id]).filter(Boolean).map(v => {
       const video = v.url && v.url.startsWith('https://') ? `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ?</a>` : 'Original TikTok link unavailable';
       return `<p class="drop-video">TikTok ? ${esc(v.by)} ? <b>${esc(v.title)}</b> ? ${video}</p>`;
@@ -259,10 +299,11 @@
     const chip = (n, label, on, attr, val) => `<button class="drop-chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${on}">${esc(label)} · ${n}</button>`;
     groupC = [];
     return `<section class="drops" aria-label="Skills by the day they were added">
-      <div class="drop-dates" role="group" aria-label="Day added">${dates.map(d => `<button class="drop-date" type="button" data-drop-date="${d}" aria-pressed="${d === state.date}"><b>${esc(dateLabel(d))}</b><span>${count(found.filter(s => s.added === d).length)}</span></button>`).join('')}</div>
-      <div class="drop-head" style="--dh:${['#ff3b30', '#2f6bff', '#ffd60a', '#a259ff', '#ff8a00', '#ff5fa2'][dates.indexOf(state.date) % 6]}"><h2 aria-label="${esc(dateLabel(state.date))}"><span class="dh-num" aria-hidden="true">${+state.date.slice(8, 10)}</span><span class="dh-mon" aria-hidden="true">${new Date(state.date + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' })}${new Date(state.date + 'T00:00:00').getFullYear() !== new Date().getFullYear() ? ' ' + state.date.slice(0, 4) : ''}</span></h2><span>${count(day.length)}</span></div>${videos}
-      <div class="drop-topics" role="group" aria-label="Topic">${chip(day.length, 'All', state.topic === 'all', 'drop-topic', 'all')}${topics.map(c => chip(day.filter(s => s.cat === c.id).length, c.label, state.topic === c.id, 'drop-topic', c.id)).join('')}</div>
-      <ul class="drop-list">${list.map(dropCard).join('')}</ul></section>`;
+      <div class="drop-dates" role="group" aria-label="Day added">${dates.map(d => `<button class="drop-date" type="button" data-drop-date="${d}" aria-pressed="${d === state.date}"><b>${esc(dateLabel(d))}</b><span>${countLabel(d)}</span></button>`).join('')}</div>
+      <div class="drop-head" style="--dh:${['#ff3b30', '#2f6bff', '#ffd60a', '#a259ff', '#ff8a00', '#ff5fa2'][dates.indexOf(state.date) % 6]}"><h2 aria-label="${esc(dateLabel(state.date))}"><span class="dh-num" aria-hidden="true">${+state.date.slice(8, 10)}</span><span class="dh-mon" aria-hidden="true">${new Date(state.date + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' })}${new Date(state.date + 'T00:00:00').getFullYear() !== new Date().getFullYear() ? ' ' + state.date.slice(0, 4) : ''}</span></h2><span>${countLabel(state.date)}</span></div>${videos}
+      <div class="drop-topics" role="group" aria-label="Topic">${chip(countOn(state.date), 'All', state.topic === 'all', 'drop-topic', 'all')}${topics.map(c => chip(countOn(state.date, c.id), c.label, state.topic === c.id, 'drop-topic', c.id)).join('')}</div>
+      ${logged.filter(drop => state.topic === 'all' || drop.cat === state.topic).map(sourceDropHtml).join('')}
+      ${list.length ? `<ul class="drop-list">${list.map(dropCard).join('')}</ul>` : ''}</section>`;
   }
   // Shelf boards: mark the first and last book of every visual row so the board gets its end caps.
   // If the column count changed (window resized), colours are dealt again so no two books above each other match.
