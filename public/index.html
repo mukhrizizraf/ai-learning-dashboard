@@ -38,6 +38,8 @@
     } }
   </script>
   <script defer src="./skills.js?v=20261217-blotato"></script>
+  <script defer src="./drop-log.js?v=20261221-visual-drops"></script>
+  <script defer src="./home-drop-date.js?v=20261221-latest"></script>
   <script defer src="./toys.js?v=20261113-jury"></script>
   <script defer src="./skill-images.js?v=v20261217-taste"></script>
   <link rel="stylesheet" href="./skill-previews.css?v=20261217-curated">
@@ -49,12 +51,12 @@
   <a class="skip" href="#ch-share">Skip to the shelf link</a>
   <canvas id="stage" aria-hidden="true"></canvas>
   <div class="veil" aria-hidden="true"></div>
-  <!-- Poster-size day of the front book. Decorative: the pill in the top bar is the real link. Keep it equal to the first book's day (a test checks). -->
-  <a class="drop-date" id="drop-date" href="./shelf.html#drops=2026-12-17" tabindex="-1" aria-hidden="true"><span class="dd-num" id="dd-num">17</span><span class="dd-side"><span class="dd-mon" id="dd-mon">DEC</span><span class="dd-n" id="dd-n">1 new</span></span></a>
+  <!-- The latest drop date. The top-bar pill is the accessible link. -->
+  <a class="drop-date" id="drop-date" href="./shelf.html#drops=2026-12-21" tabindex="-1" aria-hidden="true"><span class="dd-num" id="dd-num">21</span><span class="dd-side"><span class="dd-mon" id="dd-mon">DEC</span><span class="dd-n" id="dd-n">70 picks</span></span></a>
 
   <header class="nav">
     <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>AI Skill Shelf</a>
-    <a class="pill" id="drop-pill" href="./shelf.html#drops=2026-12-17" aria-label="Skills added 17 Dec: 1">17 Dec · 1 new</a>
+    <a class="pill" id="drop-pill" href="./shelf.html#drops=2026-12-21" aria-label="Recommendations for 21 Dec: 70">21 Dec · 70 picks</a>
   </header>
 
   <main>
@@ -232,10 +234,13 @@
 
       // Card faces drawn with the page fonts.
       await Promise.all(['800 64px "Bricolage Grotesque"', '400 40px "Instrument Serif"', 'italic 400 40px "Instrument Serif"', '500 20px "JetBrains Mono"'].map(f => document.fonts.load(f).catch(() => {})));
-      // The fan holds the newest skills, newest first (today's drop, then older days); the big date follows the front book.
-      // tests/skills.test.mjs recomputes this order to check the front-book text in the HTML below.
-      const ids = D.skills.map((s, i) => ({ s, i })).filter(x => x.s.added)
-        .sort((a, b) => b.s.added.localeCompare(a.s.added) || b.i - a.i).slice(0, innerWidth < 820 ? 9 : 12).map(x => x.s.id);   // phones: 9 books, less graphics memory
+      // Show existing shelf books featured in the newest source drop, followed by recently added books.
+      const newestSourceDay = (window.SKILL_DROP_LOG || []).map(drop => drop.date).sort().at(-1);
+      const sourceIds = (window.SKILL_DROP_LOG || []).filter(drop => drop.date === newestSourceDay)
+        .flatMap(drop => drop.items.map(item => item.skill)).filter(id => id && D.skills.some(skill => skill.id === id));
+      const recentIds = D.skills.map((s, i) => ({ s, i })).filter(x => x.s.added)
+        .sort((a, b) => b.s.added.localeCompare(a.s.added) || b.i - a.i).map(x => x.s.id);
+      const ids = [...new Set([...sourceIds, ...recentIds])].slice(0, innerWidth < 820 ? 9 : 12);
       const picks = ids.map(id => D.skills.find(s => s.id === id)).filter(Boolean);
       // Load only the nine visible books; artwork is painted once into each cover texture.
       const coverArt = new Map();
@@ -450,21 +455,10 @@
       nameBtn.addEventListener('click', () => { if (frontIndex >= 0) openPop(cards[frontIndex].userData.s); });
       document.getElementById('front-info').hidden = false;
 
-      // The big day number (poster type) and the top-bar pill follow the front book's "added" day.
+      // The date belongs to the latest drop. Only its colour follows the front book.
       const dd = { el: document.getElementById('drop-date'), num: document.getElementById('dd-num'), mon: document.getElementById('dd-mon'), n: document.getElementById('dd-n'), pill: document.getElementById('drop-pill') };
-      const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const dayCount = iso => [...D.skills, ...(D.collections || [])].filter(s => s.added === iso).length;
-      let ddDay = D.skills.find(s => s.id === ids[0])?.added || '';   // the HTML already shows the first day
       function showDate(s, i) {
         dd.el.style.setProperty('--dd', CARTOON[i % CARTOON.length]);
-        if (!s.added || s.added === ddDay) return;
-        ddDay = s.added;
-        const [, m, d] = s.added.split('-').map(Number), cnt = dayCount(s.added);
-        dd.num.textContent = d; dd.mon.textContent = MON[m - 1].toUpperCase(); dd.n.textContent = cnt + ' new';
-        dd.pill.textContent = d + ' ' + MON[m - 1] + ' · ' + cnt + ' new'; dd.pill.setAttribute('aria-label', 'Skills added ' + d + ' ' + MON[m - 1] + ': ' + cnt);
-        dd.el.href = dd.pill.href = './shelf.html#drops=' + s.added;
-        // One authored moment: the new number drops in with a small overshoot (a flick has momentum), then settles.
-        if (!reduced) dd.num.animate([{ transform: 'translateY(-34%)', opacity: 0, filter: 'blur(8px)' }, { transform: 'translateY(4%)', opacity: 1, filter: 'blur(0)', offset: .62 }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
       }
 
       // Layout for the screen size.
