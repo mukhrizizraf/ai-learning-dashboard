@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="./home.css?v=20261222-landing">
+  <link rel="stylesheet" href="./home.css?v=20261222-task-paths">
   <link rel="stylesheet" href="./pop.css?v=20261112-cards">
   <link rel="stylesheet" href="./skill-images.css?v=20261113-art">
   <script type="importmap">
@@ -65,18 +65,18 @@
     <h1 class="sr-only">AI Skill Shelf: pick a skill</h1>
     <div id="doors" style="display:none"></div>
     <div class="landing-hero-space" aria-hidden="true"></div>
-    <section class="landing-section landing-discover" aria-labelledby="discover-title">
-      <div class="landing-copy"><p class="landing-label">Explore the collection</p><h2 id="discover-title">Find a skill.<br><em>Make something.</em></h2><p>Discover practical skills for Claude Code and Codex, with examples, prompts and installation steps in one place.</p><a class="landing-button" href="./shelf.html">Explore the shelf <span aria-hidden="true">↗</span></a></div>
-      <div class="landing-stack">
-        <a class="landing-skill landing-skill-read" href="./shelf.html#skill=drop-read"><span>Read & learn</span><strong>Turn a book into a reusable skill.</strong><img src="./assets/previews/source-drop-read-skill.webp" alt="Illustration of a book and its extracted ideas"><span class="landing-skill-link">Explore Read ↗</span></a>
-        <a class="landing-skill landing-skill-design" href="./shelf.html#skill=design-taste-frontend"><span>Design & build</span><strong>Turn a brief into a distinctive website.</strong><img src="./assets/previews/design-taste-frontend-sample.webp" alt="Illustrative website design example"><span class="landing-skill-link">Explore Taste Skill ↗</span></a>
+    <section class="landing-explore" id="explore" aria-labelledby="explore-title">
+      <div class="explore-heading"><div><span class="explore-kicker">FIND YOUR NEXT SKILL</span><h2 id="explore-title">What would you like to make?</h2></div><p>Start with a task. Explore the skills, examples and prompts that can help you do it.</p></div>
+      <div class="explore-grid">
+        <a class="explore-card" href="./shelf.html?cat=design" style="--card:#ffd63e"><span class="explore-art"><img src="./assets/skills/frontend-design.webp" alt="" loading="lazy"></span><span class="explore-body"><span class="explore-label">CREATE</span><strong>Design a website</strong><span>Interfaces, branding and visual ideas</span><span class="explore-action">Explore design <span aria-hidden="true">&#8599;</span></span></span></a>
+        <a class="explore-card" href="./shelf.html?cat=motion" style="--card:#c5b8ff"><span class="explore-art"><img src="./assets/skills/animate.webp" alt="" loading="lazy"></span><span class="explore-body"><span class="explore-label">BRING IT TO LIFE</span><strong>Add motion</strong><span>Animation, video and interactive effects</span><span class="explore-action">Explore motion <span aria-hidden="true">&#8599;</span></span></span></a>
+        <a class="explore-card" href="./shelf.html?cat=writing" style="--card:#ffb5cc"><span class="explore-art"><img src="./assets/skills/doc-coauthoring.webp" alt="" loading="lazy"></span><span class="explore-body"><span class="explore-label">COMMUNICATE</span><strong>Write and research</strong><span>Develop ideas, research and clear writing</span><span class="explore-action">Explore writing <span aria-hidden="true">&#8599;</span></span></span></a>
+        <a class="explore-card" href="./shelf.html?cat=docs" style="--card:#a9e8ff"><span class="explore-art"><img src="./assets/skills/pptx.webp" alt="" loading="lazy"></span><span class="explore-body"><span class="explore-label">MAKE SOMETHING USEFUL</span><strong>Create documents</strong><span>Presentations, spreadsheets and reports</span><span class="explore-action">Explore documents <span aria-hidden="true">&#8599;</span></span></span></a>
+        <a class="explore-card" href="./shelf.html?cat=coding" style="--card:#baf1b8"><span class="explore-art"><img src="./assets/skills/codex-build.webp" alt="" loading="lazy"></span><span class="explore-body"><span class="explore-label">BUILD</span><strong>Code with AI</strong><span>Build, test and improve your projects</span><span class="explore-action">Explore coding <span aria-hidden="true">&#8599;</span></span></span></a>
+        <a class="explore-card" href="./shelf.html?cat=workflow" style="--card:#ffc2a8"><span class="explore-art"><img src="./assets/skills/notebooklm.webp" alt="" loading="lazy"></span><span class="explore-body"><span class="explore-label">WORK SMARTER</span><strong>Organise your work</strong><span>Research tools, workflows and assistants</span><span class="explore-action">Explore AI tools <span aria-hidden="true">&#8599;</span></span></span></a>
       </div>
+      <div class="explore-footer"><a href="./shelf.html">Browse all skills <span aria-hidden="true">&#8599;</span></a><a href="./shelf.html#drops">See the latest drops <span aria-hidden="true">&#8599;</span></a></div>
     </section>
-    <section class="landing-section landing-motion-section" aria-labelledby="motion-title">
-      <div class="landing-motion-art"><img src="./assets/previews/hyperframes-creator.webp" alt="Example of a HyperFrames video composition"><span>Storyboard → Animate → Render</span></div>
-      <div class="landing-copy"><p class="landing-label">Motion & video</p><h2 id="motion-title">Give your ideas<br><em>room to move.</em></h2><p>Plan a story, experiment with motion and build a video you can edit.</p><a class="landing-button" href="./shelf.html#skill=hyperframes">Explore HyperFrames <span aria-hidden="true">↗</span></a></div>
-    </section>
-    <section class="landing-section landing-finish" aria-labelledby="finish-title"><h2 id="finish-title">What will you make next?</h2><p>Choose a skill, copy a prompt and make it your own.</p><a class="landing-button" href="./shelf.html">Browse all skills <span aria-hidden="true">↗</span></a><a class="landing-text-link" href="./shelf.html#drops">See the latest Drops</a></section>
   </main>
   <a class="cta launch" href="./shelf.html">Browse skills</a>
   <a class="front-link" id="front-link" href="./shelf.html">Open the front book</a>
