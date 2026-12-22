@@ -20,7 +20,7 @@ test('agent guide links to three usable Claude Code starter files', async () => 
   for (const name of ['software-tester', 'research-paper-assistant', 'textbook-assistant']) {
     assert.ok(html.includes(`agent-templates/${name}.md`));
     const file = await readFile(`public/agent-templates/${name}.md`, 'utf8');
-    assert.match(file, new RegExp(`^---\\s*\\nname: ${name}\\n`, 'm'));
+    assert.match(file.replace(/\r\n/g, '\n'), new RegExp(`^---\\s*\\nname: ${name}\\n`, 'm'));
     assert.match(file, /description:/);
   }
   assert.match(html, /Codex does not automatically load Claude Code subagent files/);
