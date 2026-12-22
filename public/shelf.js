@@ -637,6 +637,20 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('button, a'); if (!t) return;
     if (t.id === 'open-combinations') $('#combinations').showModal();
+    else if (t.id === 'open-motion-lab') $('#motion-lab').showModal();
+    else if (t.dataset.motionSkill) {
+      $('#motion-lab').close();
+      lastClick = $('#open-motion-lab');
+      openSkill(t.dataset.motionSkill);
+    }
+    else if (t.hasAttribute('data-motion-replay')) {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        t.animate(
+          [{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)', offset: 0.55 }, { transform: 'translateY(0)' }],
+          { duration: 350, easing: 'cubic-bezier(.22,1,.36,1)' }
+        );
+      }
+    }
     else if (t.dataset.comboSkill) { $('#combinations').close(); lastClick = t; openSkill(t.dataset.comboSkill); }
     else if (t.dataset.lib) { state.lib = t.dataset.lib; state.savedOnly = false; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
     else if (t.dataset.dropDate || t.dataset.dropTopic) {

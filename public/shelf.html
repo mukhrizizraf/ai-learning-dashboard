@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="./pop.css?v=20261112-cards">
-  <link rel="stylesheet" href="./shelf.css?v=20261221-date-motion">
+  <link rel="stylesheet" href="./shelf.css?v=20261222-motion-lab">
   <link rel="stylesheet" href="./skill-images.css?v=20261113-art">
   <script>
     // The browser sometimes skips the page transition and rejects a promise this page can't reach; don't report it as an error.
@@ -39,7 +39,7 @@
   <script defer src="./preview-data.js?v=20261217-all-examples"></script>
   <script defer src="./skill-previews.js?v=20261221-drop-guides"></script>
   <script defer src="./drop-log.js?v=20261221-visual-drops"></script>
-  <script defer src="./shelf.js?v=20261221-visual-drops"></script>
+  <script defer src="./shelf.js?v=20261222-motion-lab"></script>
   <script defer src="./app.js?v=20261112-books"></script>
   <script defer src="./motion.js?v=20261113-jury"></script>
 </head>
@@ -66,7 +66,10 @@
     </header>
     <main class="shelf" id="shelf" tabindex="-1" data-view="cards">
       <button class="recipe-launch" type="button" id="open-combinations"><span class="recipe-launch-icon" aria-hidden="true">✦</span><span><strong>Which skills should I use together?</strong><small>Choose a task and copy a ready-to-use prompt</small></span><span aria-hidden="true">→</span></button>
-      <div class="lib-switch" role="group" aria-label="Library view"><button type="button" data-lib="shelves" aria-pressed="true">Shelves</button><button type="button" data-lib="drops" aria-pressed="false">Drops</button></div>
+      <div class="library-actions">
+        <div class="lib-switch" role="group" aria-label="Library view"><button type="button" data-lib="shelves" aria-pressed="true">Shelves</button><button type="button" data-lib="drops" aria-pressed="false">Drops</button></div>
+        <button class="motion-lab-open" type="button" id="open-motion-lab"><span class="motion-lab-icon" aria-hidden="true">✦</span><span>How this moves</span><span class="motion-lab-arrow" aria-hidden="true">↗</span></button>
+      </div>
       <div class="sort-bar"><label for="sort-order">Sort within categories</label><select id="sort-order"><option value="name">Name A–Z</option><option value="date">Date added · newest first</option></select><span id="sort-note" hidden>Skills without a recorded date appear last.</span></div>
       <button class="link reset-filters" id="reset-filters" type="button" hidden>Clear filters</button>
       <div id="groups"></div>
@@ -81,6 +84,27 @@
     <button type="button" data-guide><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 5 2.2c-1.2.7-2 1.1-2 2.8 M12 17h.01 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"/></svg><span>Guide</span></button>
   </nav>
   <dialog id="detail" class="pop" aria-labelledby="d-title"><div id="detail-body"></div></dialog>
+  <dialog id="motion-lab" aria-labelledby="motion-lab-title">
+    <div class="sheet motion-sheet">
+      <div class="sheet-top"><div><h2 id="motion-lab-title">How this page moves</h2><p class="sheet-sub">Try the effects, then explore the skills behind them.</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
+      <p class="motion-intro">Hover or tap an example. These interactions were built for this dashboard using guidance from the skills below.</p>
+      <div class="motion-examples">
+        <section class="motion-example">
+          <div class="motion-stage motion-stage-date"><button class="drop-date motion-sample-date" type="button" data-motion-replay aria-label="Try date button motion"><b>21 Dec</b><span>70 picks</span></button></div>
+          <div class="motion-copy"><h3>Date buttons</h3><p>The date lifts under your cursor and presses when selected.</p><button type="button" class="motion-skill-link" data-motion-skill="animate">Explore Animate <span aria-hidden="true">↗</span></button></div>
+        </section>
+        <section class="motion-example">
+          <div class="motion-stage motion-stage-book"><button class="book motion-sample-book" type="button" data-motion-replay aria-label="Try shelf book motion" style="--c:#a259ff"><span class="badge" aria-hidden="true">✦</span><span class="lbl"><span class="row-name">A skill</span></span></button></div>
+          <div class="motion-copy"><h3>Shelf books</h3><p>A cover lifts and its illustration rocks as you explore.</p><button type="button" class="motion-skill-link" data-motion-skill="emil-design-eng">Explore Emil’s design skills <span aria-hidden="true">↗</span></button></div>
+        </section>
+        <section class="motion-example">
+          <div class="motion-stage motion-stage-card"><button class="source-book motion-sample-card" type="button" data-motion-replay aria-label="Try drop card motion"><span class="source-book-art"><span aria-hidden="true">✦</span></span><span class="source-book-title">Explore</span><span class="source-book-action">Open <span aria-hidden="true">↗</span></span></button></div>
+          <div class="motion-copy"><h3>Drop cards</h3><p>The card rises and the image responds as you move over it.</p><button type="button" class="motion-skill-link" data-motion-skill="drop-transitions-dev">Explore Transitions.dev <span aria-hidden="true">↗</span></button></div>
+        </section>
+      </div>
+      <p class="motion-note">Motion responds to your device’s reduced-motion setting.</p>
+    </div>
+  </dialog>
   <dialog id="combinations" aria-labelledby="combos-title" aria-describedby="combos-intro">
     <div class="sheet">
       <div class="sheet-top"><div><h2 id="combos-title">Choose skills for a task</h2><p class="sheet-sub">Practical combinations and prompts</p></div><button class="close" type="button" data-close aria-label="Close">Ã—</button></div>

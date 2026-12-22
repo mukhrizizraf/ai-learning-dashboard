@@ -436,7 +436,7 @@ html{scrollbar-gutter:stable}
 .source-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:14px;list-style:none;margin:22px 0 0;padding:0}
 .source-books>li{min-width:0}
 .source-book{display:flex;flex-direction:column;gap:7px;width:100%;height:100%;min-height:230px;padding:10px;text-align:left;font:inherit;color:#182544;background:#fff;border:1px solid #d2dbea;border-radius:17px;box-shadow:0 3px 10px rgba(26,45,82,.06);cursor:pointer;transition:transform 250ms cubic-bezier(.22,1,.36,1),box-shadow 250ms cubic-bezier(.22,1,.36,1),border-color 250ms}
-.source-book:hover,.source-book:focus-visible{transform:translateY(-4px);border-color:#859bd1;box-shadow:0 12px 24px rgba(26,45,82,.15)}
+.source-book:focus-visible{border-color:#859bd1;box-shadow:0 12px 24px rgba(26,45,82,.15)}
 .source-book:focus-visible{outline:3px solid #355ed8;outline-offset:3px}
 .source-book-art{display:grid;place-items:center;width:100%;height:120px;overflow:hidden;border-radius:11px;background:#e5ecfb;color:#526fbb;font-size:2.4rem}
 .source-book-art img{display:block;width:100%;height:100%;object-fit:cover}
@@ -449,6 +449,71 @@ html{scrollbar-gutter:stable}
 @media(min-width:801px){.drop-log{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,2fr);grid-template-rows:auto auto auto 1fr;column-gap:32px;align-items:start}.drop-log>.drop-log-source,.drop-log>h3,.drop-log>.drop-video,.drop-log>p:not(.drop-log-source):not(.drop-video){grid-column:1}.drop-log>.source-books,.drop-log>details,.drop-log>.drop-list{grid-column:2;grid-row:1 / span 5;margin-top:0}.source-books:has(>li:only-child){grid-template-columns:minmax(0,370px)}.source-books:has(>li:only-child) .source-book-art{height:160px}}
 @media(max-width:520px){.source-books{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.source-books:has(>li:only-child){grid-template-columns:minmax(0,1fr)}.source-book{min-height:205px}.source-book-art{height:100px}.source-books:has(>li:only-child) .source-book-art{height:145px}.drop-log{padding:18px;margin:15px 0;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.source-book{transition:none}.source-book:hover,.source-book:focus-visible{transform:none}}
+
+/* Motion is shown on the real controls and explained in the interactive guide. */
+.bar{background:rgba(248,248,251,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.recipe-launch{border-color:#d6d0f4;background:#f1efff;box-shadow:0 5px 18px rgba(49,37,103,.06)}
+.group-head h2{letter-spacing:-.025em}
+.book{border-color:rgba(29,29,31,.9);box-shadow:0 6px 15px rgba(29,29,31,.16)}
+.badge{border-width:1.5px;box-shadow:0 3px 8px rgba(29,29,31,.16)}
+.lbl{border-width:1.5px;box-shadow:0 2px 6px rgba(29,29,31,.1)}
+.rows>li::before{height:12px;border-block:1.5px solid #a8a6b2;box-shadow:0 5px 10px rgba(29,29,31,.1);background:#e8e7ed}
+.rows>li.edge-l::before{border-left:1.5px solid #a8a6b2}
+.rows>li.edge-r::before{border-right:1.5px solid #a8a6b2}
+.library-actions{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.motion-lab-open{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:5px 12px 5px 6px;border:1.5px solid #c9c1ec;border-radius:14px;background:#f2efff;color:#292344;font-size:.8125rem;font-weight:800}
+.motion-lab-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#dad2ff;color:#44318d;font-size:1.1rem;transition:transform 250ms var(--spring)}
+.motion-lab-arrow{font-size:1rem;transition:transform 250ms var(--out)}
+.recipe-launch{transition:background-color 180ms ease,border-color 180ms ease}
+.recipe-launch-icon,.recipe-launch>span:last-child{transition:transform 250ms var(--spring)}
+.lib-switch button,.drop-chip{transition:background-color 150ms ease,color 150ms ease,transform 150ms var(--out)}
+.lib-switch button:active,.drop-chip:active{transform:scale(.96)}
+.source-book-art img,.source-book-action span{transition:transform 250ms var(--out)}
+@media(hover:hover) and (pointer:fine){
+  .motion-lab-open:hover .motion-lab-icon{transform:rotate(-18deg) scale(1.08)}
+  .motion-lab-open:hover .motion-lab-arrow{transform:translate(3px,-3px)}
+  .recipe-launch:hover{background:#e8e4ff;border-color:#a69be0}
+  .recipe-launch:hover .recipe-launch-icon{transform:rotate(-12deg) scale(1.08)}
+  .recipe-launch:hover>span:last-child{transform:translateX(5px)}
+  .lib-switch button:not([aria-pressed="true"]):hover{background:#fff;color:var(--ink)}
+  .drop-chip:not([aria-pressed="true"]):hover{background:#fff1b3}
+  .source-book:hover{transform:translateY(-4px);border-color:#859bd1;box-shadow:0 12px 24px rgba(26,45,82,.15)}
+  .source-book:hover .source-book-art img{transform:scale(1.06)}
+  .source-book:hover .source-book-action span{transform:translate(3px,-3px)}
+  .book:hover,.rows>li.lean>.book{box-shadow:0 16px 25px rgba(29,29,31,.22)}
+}
+#motion-lab{width:min(760px,calc(100% - 28px))}
+.motion-sheet{padding-bottom:32px}
+.motion-intro{max-width:60ch;margin:20px 0;color:var(--ink-2);line-height:1.55}
+.motion-examples{display:grid;gap:12px}
+.motion-example{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:22px;padding:14px;border:1px solid #dedbea;border-radius:18px;background:#faf9ff}
+.motion-stage{display:grid;place-items:center;min-height:155px;padding:14px;border-radius:13px;background:#eae6fb;overflow:hidden}
+.motion-stage-book{background:#fff1c7}
+.motion-stage-card{background:#dfeafa}
+.motion-sample-book{width:86px;min-height:0;aspect-ratio:3/4;padding:5px}
+.motion-sample-book .badge{width:50px;margin:4px auto 0;font-size:1.3rem}
+.motion-sample-book .lbl{padding:5px}
+.motion-sample-card{width:115px;min-height:125px;height:auto;padding:7px}
+.motion-sample-card .source-book-art{height:65px;font-size:1.8rem}
+.motion-sample-card .source-book-action{font-size:.7rem}
+.motion-copy h3{margin:0 0 5px;font-size:1rem}
+.motion-copy p{max-width:42ch;color:var(--ink-2);font-size:.875rem;line-height:1.5}
+.motion-skill-link{margin-top:10px;padding:4px 0;border:0;background:none;color:#4c3599;text-align:left;font-size:.8125rem;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.motion-note{margin-top:16px;color:var(--ink-2);font-size:.8rem}
+@media(max-width:520px){
+  .library-actions{align-items:center}
+  .library-actions .lib-switch{flex:1 1 210px;margin-bottom:8px}
+  .motion-lab-open{margin-bottom:14px}
+  .motion-example{grid-template-columns:105px minmax(0,1fr);gap:12px;padding:10px}
+  .motion-stage{min-height:125px;padding:8px}
+  .motion-sample-card{width:88px;min-height:108px}
+  .motion-sample-card .source-book-art{height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .source-book-art img,.source-book-action span,.motion-lab-icon,.motion-lab-arrow,.recipe-launch-icon,.recipe-launch>span:last-child{transition:none}
+  .source-book:hover .source-book-art img,.source-book:hover .source-book-action span,.motion-lab-open:hover .motion-lab-icon,.motion-lab-open:hover .motion-lab-arrow,.recipe-launch:hover .recipe-launch-icon,.recipe-launch:hover>span:last-child,.lib-switch button:active,.drop-chip:active{transform:none}
+}
+@media(prefers-reduced-transparency:reduce){.bar{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}}
 .drop-topics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
 .drop-chip{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 .875rem/1 var(--ui);cursor:pointer}
 .drop-chip[aria-pressed="true"]{background:#ffd60a}
