@@ -181,7 +181,55 @@
     ]
   };
 
+  const newEntry = (name, mode, guidance, url, skill = '', command = '', installHint = '', prompt = '') => ({
+    ...item(name, mode, guidance, url, skill, command, prompt), installHint
+  });
+  const videoExample = (slug, credit, alt) => ({ src: 'tiktok-20261222-' + slug, alt, credit,
+    label: 'Frame from the source post; shown for context', withSkill: 'Playwright for a browser check',
+    prompt: 'Use this recommendation for [your project and task]. Explain the setup and check the result at desktop and mobile sizes.' });
+  const videoDrop = (url, slug, items) => items.map(entry => {
+    if (!entry.example) entry.example = videoExample(slug, url, 'A frame from the linked TikTok post');
+    return entry;
+  });
+  const currentDrops = [
+    { date: '2026-12-22', cat: 'design', by: '@scalingwithsoltane', title: 'Ten resources for website visuals', source: 'TikTok', url: 'https://vt.tiktok.com/ZSG7v8NNd/', note: 'These resources can be used individually. Check a component\'s license and plan before using it in client work.', items: videoDrop('https://vt.tiktok.com/ZSG7v8NNd/', 'ui-tools', [
+      newEntry('Paper Shaders','Project library','WebGL backgrounds for JavaScript or React. Add the package to the project that will use it.','https://shaders.paper.design/','','npm install @paper-design/shaders','Open the target project in a terminal, then run the command. For React use npm install @paper-design/shaders-react.'),
+      item('Transitions.dev','Skill and transition examples','Use the installed transitions-dev guidance or select a transition for a project.','https://transitions.dev/skill.html','transitions-dev'),
+      newEntry('Hover.dev','React component examples','Choose and copy a button or component into a React and Tailwind project. Check the specific component license and dependencies.','https://www.hover.dev/'),
+      item('Bencho','Individual React components','Select an available component. Access to the Pro MCP is separate.','https://bencho.dev/skill'),
+      item('affectUI','Skill and React components','Use the existing affectUI skill and add selected components in a compatible React project.','https://www.affectui.com/docs/agent-skill','affectui'),
+      newEntry('OrbUI','UI resource mentioned in video','The video presents an orb component collection. Its official website and setup could not be independently confirmed; use the source video to identify it.','https://vt.tiktok.com/ZSG7v8NNd/'),
+      item('BoardUI','Skill and project components','Use the BoardUI skill and add components in a compatible project.','https://www.boardui.com/blog/best-ui-design-skills-for-claude-code-and-codex','boardui'),
+      item('EvilCharts','Individual React charts','Choose a chart and install its required chart engine in the target project.','https://evilcharts.com/'),
+      newEntry('Awesmos','Component website','Browse components or prompts. The provider offers different access plans; MCP is on paid tiers.','https://awesmos.com/'),
+      newEntry('Originkit','Agent skill and component website','Install the Originkit guidance skill for your agent. Component access and MCP may require an account or API key.','https://www.originkit.dev/','originkit','npx skills add vellum-ai/originkit --skill originkit -g','Install the skill for your coding agent. Follow Originkit account and API instructions only if you choose to connect it.')
+    ]) },
+    { date: '2026-12-22', cat: 'motion', by: '@coachspitz.ai', title: 'Five resources for polished builds', source: 'TikTok', url: 'https://vt.tiktok.com/ZSG77LYPu/', note: 'Anime.js and Motion are project dependencies, Kokonut and Bklit provide project components, and Manus is an online service.', items: videoDrop('https://vt.tiktok.com/ZSG77LYPu/', 'build-tools', [
+      newEntry('Anime.js','JavaScript project library','Animate elements and timelines in a web project.','https://animejs.com/documentation/getting-started/','anime-js','npm install animejs','Open your JavaScript project folder, then run this command. This adds the library to that project only.'),
+      newEntry('Motion','JavaScript project library','Add animation and transitions to JavaScript or React projects.','https://motion.dev/','','npm install motion','Open your target project folder, then run this command. This adds the library to that project only.'),
+      newEntry('Kokonut UI','React components','Choose a component and install it through shadcn in a configured React or Next.js project with Tailwind CSS.','https://kokonutui.com/docs'),
+      newEntry('Bklit UI','Agent skill and React charts','Install the Bklit skills for your agent; add an individual chart in a compatible React and shadcn project.','https://bklit.com/','bklit-ui','npx skills add bklit/bklit-ui -g','Install the agent skills; follow the Bklit chart documentation to add a chart to a React project.'),
+      newEntry('Manus','Online AI service','Use through the provider website and check current account and plan limits.','https://manus.im/')
+    ]) },
+    { date: '2026-12-22', cat: 'coding', by: '@wavaai.feeds', title: 'Eight agent-building patterns', source: 'TikTok', url: 'https://vt.tiktok.com/ZSG7hAwyf/', note: 'This photo post is a learning guide, not an installable package. Its eight slides describe patterns and supporting practices; verify details against the original documentation.', items: [
+      newEntry('Single agent','Learning pattern','One agent uses tools and a bounded loop to complete a task. Start with a clear task and stopping rule.','https://www.anthropic.com/research/building-effective-agents','','','','Design a single-agent workflow for [task]. Define tools, stopping conditions and failure handling.'),
+      newEntry('Prompt chaining','Learning pattern','Split a task into fixed sequential stages and validate each intermediate result.','https://www.anthropic.com/research/building-effective-agents','','','','Design a prompt chain for [task] with a validation step between stages.'),
+      newEntry('Routing','Learning pattern','Classify an input and send it to the appropriate specialized workflow.','https://www.anthropic.com/research/building-effective-agents','','','','Design a router for [inputs], including a fallback for uncertain classifications.'),
+      newEntry('Parallelization','Learning pattern','Run independent subtasks concurrently and combine their results when appropriate.','https://www.anthropic.com/research/building-effective-agents','','','','Identify independent parts of [task] and describe how to combine and verify their results.'),
+      newEntry('Orchestrator-workers','Learning pattern','An orchestrator decomposes a task, delegates subtasks and combines results.','https://www.anthropic.com/research/building-effective-agents','','','','Design an orchestrator-worker workflow for [task], with limits and a verification step.'),
+      newEntry('Evaluator-optimizer','Learning pattern','Generate a result, assess it against criteria and revise in a bounded loop.','https://www.anthropic.com/research/building-effective-agents','','','','Design a bounded evaluator-optimizer workflow for [task] with clear criteria and a stopping rule.'),
+      newEntry('Agent harness','Learning practice','Give an agent a controlled environment, tools and context appropriate to the task.','https://www.anthropic.com/research/building-effective-agents','','','','Describe the tools, permissions and context needed for [agent task].'),
+      newEntry('Agent evaluations','Learning practice','Test an agent against representative tasks and measure results before making changes.','https://platform.claude.com/docs/en/test-and-evaluate/develop-tests','','','','Draft a small evaluation set for [agent task] with expected outcomes and failure cases.')
+    ].map((entry, i) => { if (i === 0) entry.example = videoExample('agent-patterns', 'https://vt.tiktok.com/ZSG7hAwyf/', 'First slide of the linked agent-pattern photo post'); return entry; }) },
+    { date: '2026-12-22', cat: 'coding', by: '@fhmishak', title: 'Four tools for coding-agent context and usage', source: 'TikTok', url: 'https://vt.tiktok.com/ZSG7hRUp7/', note: 'These tools have different purposes. Reported token savings vary by workload; the video does not establish a guaranteed saving.', items: videoDrop('https://vt.tiktok.com/ZSG7hRUp7/', 'token-tools', [
+      newEntry('Headroom','Local CLI and optional proxy','A context compression tool. The CLI can be installed locally; integration and proxy configuration are separate choices.','https://github.com/headroomlabs-ai/headroom','','uv tool install --python 3.13 headroom-ai','Install uv and Python 3.13, open a terminal, and run this command. Read the official configuration before connecting a proxy.'),
+      newEntry('Graphify','Local CLI and agent skill','Creates a navigable project graph. Install the CLI and configure the skill for your agent.','https://github.com/Graphify-Labs/graphify','graphify','uv tool install graphifyy','Install uv first, then run this command; follow the official platform setup for your agent.'),
+      newEntry('CodeBurn','Local usage dashboard','Inspects local coding-agent usage records to show token and cost estimates. The CLI can be installed locally.','https://github.com/getagentseal/codeburn','','npm install -g codeburn','Install Node.js, then run this command in a terminal. Run codeburn --help to see options before opening the dashboard.'),
+      newEntry('Ponytail','Agent skill and plugin','Helps reduce verbose tool output. Install the skill or plugin for your agent using its documentation.','https://github.com/DietrichGebert/ponytail','ponytail')
+    ]) }
+  ];
   window.SKILL_DROP_LOG = [
+    ...currentDrops,
     {
       date: '2026-12-21', cat: 'writing', by: '@p.sabbagh', title: 'Turn a book into a reusable skill',
       source: 'TikTok', url: 'https://vt.tiktok.com/ZSGbSTros/',

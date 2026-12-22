@@ -304,7 +304,7 @@
       <details class="drop-install">
         <summary>How to install and use</summary>
         ${entry.access ? `<p>${esc(entry.access)}</p>` : ''}
-        ${entry.command ? `<ol>
+        ${entry.command && entry.installHint ? `<p>${esc(entry.installHint)}</p><pre><code>${esc(entry.command)}</code></pre><button class="btn small" type="button" data-copy="${esc(entry.command)}" data-done="Install command copied.">Copy install command</button>` : entry.command ? `<ol>
           <li>Install <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js</a> if needed. Open PowerShell on Windows or Terminal on a Mac.</li>
           <li>${entry.projectInstall ? 'Open your project folder in the terminal and run this command.' : 'Run this command, then choose your coding agent when asked. The -g option installs for your user account.'}
             <pre><code>${esc(entry.command)}</code></pre>
