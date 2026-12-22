@@ -49,7 +49,7 @@
       entry.bookId = id;
       if (!sourceBooks.has(id)) {
         sourceBooks.set(id, {
-          id, title: entry.name, cat: drop.cat, icon: '📚', level: 'medium',
+          id, title: entry.name, cat: entry.cat || drop.cat, icon: '📚', level: 'medium',
           what: entry.guidance, say: entry.prompt, useFor: [entry.guidance],
           added: drop.date, sourceEntry: entry, sourceDrop: drop,
           sourceExisting: Boolean(entry.skill && skills.some(skill => skill.id === entry.skill))
@@ -336,6 +336,8 @@
       <h3>${esc(drop.title)}</h3>
       ${drop.url ? `<p class="drop-video">${dropLink(drop.url, label)}</p>` : ''}
       ${drop.note ? `<p>${esc(drop.note)}</p>` : ''}
+      ${drop.relationship ? `<div class="drop-relationship"><strong>${esc(drop.relationship.label)}</strong><p>${esc(drop.relationship.detail)}</p></div>` : ''}
+      ${drop.title === 'Eight agent-building patterns' ? '<p><a class="agent-inline-link" href="./agents.html">Build your first agent &rarr;</a></p>' : ''}
       ${drop.compact ? `<details${state.q ? ' open' : ''}><summary>${dropCount(drop.items.length, 'recommendation')}</summary>${content}</details>` : content}
     </article>`;
   }
@@ -345,14 +347,14 @@
     if (!dates.includes(state.date)) state.date = dates[0];
     const day = found.filter(s => s.added === state.date);
     const logged = sourceDrops.filter(drop => drop.date === state.date);
-    const topics = D.categories.filter(c => day.some(s => s.cat === c.id) || logged.some(drop => drop.cat === c.id));
+    const topics = D.categories.filter(c => day.some(s => s.cat === c.id) || logged.some(drop => drop.items.some(entry => (entry.cat || drop.cat) === c.id)));
     if (state.topic !== 'all' && !topics.some(c => c.id === state.topic)) state.topic = 'all';
     const list = day.filter(s => state.topic === 'all' || s.cat === state.topic).sort(compareSkills);
     const countOn = (date, cat = 'all') => {
       const inTopic = entry => cat === 'all' || entry.cat === cat;
       const shelfCount = found.filter(s => s.added === date && inTopic(s)).length;
-      const loggedCount = sourceDrops.filter(drop => drop.date === date && inTopic(drop))
-        .reduce((total, drop) => total + drop.items.length, 0);
+      const loggedCount = sourceDrops.filter(drop => drop.date === date)
+        .reduce((total, drop) => total + drop.items.filter(entry => cat === 'all' || (entry.cat || drop.cat) === cat).length, 0);
       return shelfCount + loggedCount;
     };
     const countLabel = date => dropCount(countOn(date), sourceDrops.some(drop => drop.date === date) ? 'recommendation' : 'skill');
@@ -373,7 +375,7 @@
       <div class="drop-dates" role="group" aria-label="Day added">${dates.map(d => `<button class="drop-date" type="button" data-drop-date="${d}" aria-pressed="${d === state.date}"><b>${esc(dateLabel(d))}</b><span>${countLabel(d)}</span></button>`).join('')}</div>
       <div class="drop-head" style="--dh:${['#ff3b30', '#2f6bff', '#ffd60a', '#a259ff', '#ff8a00', '#ff5fa2'][dates.indexOf(state.date) % 6]}"><h2 aria-label="${esc(dateLabel(state.date))}"><span class="dh-num" aria-hidden="true">${+state.date.slice(8, 10)}</span><span class="dh-mon" aria-hidden="true">${new Date(state.date + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' })}${new Date(state.date + 'T00:00:00').getFullYear() !== new Date().getFullYear() ? ' ' + state.date.slice(0, 4) : ''}</span></h2><span>${countLabel(state.date)}</span></div>
       <div class="drop-topics" role="group" aria-label="Topic">${chip(countOn(state.date), 'All', state.topic === 'all', 'drop-topic', 'all')}${topics.map(c => chip(countOn(state.date, c.id), c.label, state.topic === c.id, 'drop-topic', c.id)).join('')}</div>
-      ${logged.filter(drop => state.topic === 'all' || drop.cat === state.topic).map(sourceDropHtml).join('')}
+      ${logged.map(drop => ({ ...drop, items: drop.items.filter(entry => state.topic === 'all' || (entry.cat || drop.cat) === state.topic) })).filter(drop => drop.items.length).map(sourceDropHtml).join('')}
       ${groupedSkills}</section>`;
   }
   // Shelf boards: mark the first and last book of every visual row so the board gets its end caps.

@@ -561,3 +561,6 @@ html{scrollbar-gutter:stable}
  .source-book:hover{border-color:#7588bd;box-shadow:0 7px 18px #25345922}
 }
 @media(prefers-reduced-motion:reduce){.lib-switch button,.drop-topic{transition:none}}
+
+/* Explain the relationship between a creator's recommendations. */
+.drop-relationship{max-width:74ch;margin:16px 0 6px;padding:12px 15px;border-left:4px solid #315cf4;border-radius:0 12px 12px 0;background:#f0f4ff;line-height:1.45}.drop-relationship strong{font-size:.82rem;color:#253b78}.drop-log .drop-relationship p{margin:4px 0 0;font-size:.88rem;color:#35405b}.agent-inline-link{font-weight:800;text-underline-offset:4px}.agent-guide-launch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-10px 0 20px;padding:14px 17px;border:1.5px solid #c5d7e9;border-radius:15px;color:#193858;background:#edf7ff;text-decoration:none;transition:border-color .18s,box-shadow .18s}.agent-guide-launch span:first-child{display:grid;gap:3px}.agent-guide-launch small{font-size:.8rem;color:#49617d}.agent-guide-launch:focus-visible{outline:3px solid #315cf4;outline-offset:3px}@media(hover:hover) and (pointer:fine){.agent-guide-launch:hover{border-color:#4f83c1;box-shadow:0 4px 0 #d1e5f5}.agent-guide-launch:hover span:last-child{transform:translate(3px,-3px)}}@media(prefers-reduced-motion:reduce){.agent-guide-launch{transition:none}}

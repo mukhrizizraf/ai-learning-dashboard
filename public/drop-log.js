@@ -298,4 +298,27 @@
       ))
     }
   ];
+  // Relationship summaries describe the post, not an assumed dependency.
+  const relationships = {
+    'Ten resources for website visuals': ['Choose separately', 'Each resource addresses a different design task. Pick one; React components and project libraries may have their own dependencies.'],
+    'Five resources for polished builds': ['Choose separately; optional combination', 'Anime.js and Motion overlap as animation options. Kokonut UI and Bklit are component libraries; Manus is an online agent. The creator offers a combined example, but none of the five requires all the others.'],
+    'Eight agent-building patterns': ['Learning patterns', 'These are alternative patterns and supporting practices, not packages. Start with one agent; add routing, parallel work or evaluation only when the task needs it.'],
+    'Four tools for coding-agent context and usage': ['Choose separately', 'Headroom, Graphify, CodeBurn and Ponytail do different jobs. Each has its own installation and configuration; they do not need one another.'],
+    'Turn a book into a reusable skill': ['Single skill', 'Read can be used on its own for supported text sources. Its Python prerequisite is separate from optional companion skills.'],
+    'A design workflow for better websites': ['Suggested workflow', 'The design and review tools can be combined in stages. Figma is optional when there is a design file; the individual tools do not all need to be installed.'],
+    'Five recurring AI website patterns': ['Learning guide', 'Use the design checks as a review prompt. No package is needed for the lesson.'],
+    'Three free Claude skills for motion graphics': ['Choose separately; optional combination', 'Use the principles for direction, Motionmaxxing for timing and HyperFrames for rendering. They can be used separately; a render still needs its own toolchain.'],
+    'Antidraw code-based prototyping': ['Single application', 'Antidraw is a macOS application used with a coding agent; the underlying project has its own component dependencies.'],
+    'Ten UI libraries for Claude Code': ['Choose separately', 'Each library can be used independently. Add the agent skill or specific component you need and follow that component\'s project requirements.'],
+    'Ten UI libraries from the supplied screenshot': ['Choose separately', 'Choose a resource for the task; the screenshot does not establish that they form a single required package.'],
+    'Skills for Real Engineers': ['Skill collection; some workflows need companions', 'Install individual skills for individual tasks. Broader engineering workflows may refer to setup, a project context or companion skills; check the chosen skill before installing.']
+  };
+  const topicOverrides = {
+    'Five resources for polished builds': { 'Anime.js': 'motion', 'Motion': 'motion', 'Kokonut UI': 'design', 'Bklit UI': 'design', 'Manus': 'workflow' }
+  };
+  for (const drop of window.SKILL_DROP_LOG) {
+    const [label, detail] = relationships[drop.title] || ['Relationship not verified', 'Check the original source and each item\'s setup before combining or installing.'];
+    drop.relationship = { label, detail };
+    for (const entry of drop.items) entry.cat = topicOverrides[drop.title]?.[entry.name] || drop.cat;
+  }
 })();
