@@ -1,6 +1,6 @@
 # AI Skill Shelf: scroll through the books
 
-Adapted from the supplied Copperline Gym brief for the AI Skill Shelf. The original describes a camera film and overlay beats, all controlled by one reversible scroll position. Use the existing interactive 3D skill books as the scene; do not use gym footage or imply that the dashboard contains a recorded fly-through.
+Adapted from the supplied Copperline Gym brief for the AI Skill Shelf. The original describes a camera film and overlay beats, all controlled by one reversible scroll position. Build a gallery of shelves using the existing skill book covers and move the camera through it; do not use gym footage or imply that the dashboard contains a recorded fly-through.
 
 - Keep the newest drop date prominent at the upper left, calculated from real catalogue and drop data.
 - Start with the actual featured books, their category navigation, and direct access to the shelf. Do not put a text box over the books.

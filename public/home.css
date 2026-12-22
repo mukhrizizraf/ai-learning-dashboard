@@ -394,3 +394,10 @@ body{padding-bottom:0}main{padding:0;min-height:100svh}
 /* A short scroll journey leaves the task categories close at hand. */
 .landing-hero-space{height:180svh}
 @media(max-width:820px){.landing-hero-space{height:180svh}}
+
+/* Scroll through a gallery of real skill covers, then arrive at the shelf. */
+.landing-hero-space{height:250svh}.hero-orbit{display:none}.journey-cue{position:fixed;z-index:12;left:clamp(124px,10.5vw,190px);bottom:9%;display:flex;flex-direction:column;gap:4px;pointer-events:none;color:#1d1d1f}.journey-cue span{font-size:.68rem;letter-spacing:.12em;font-weight:900}.journey-cue b{font-size:1rem}.landing-scrolled .journey-cue{visibility:hidden}
+@media(max-width:820px){.landing-hero-space{height:250svh}.journey-cue{left:18px;bottom:calc(173px + env(safe-area-inset-bottom,0px));font-size:.7rem}.journey-cue b{font-size:.8rem}.front-info{display:none!important}}
+@media(prefers-reduced-motion:reduce){.landing-hero-space{height:100svh}.journey-cue{display:none}}
+
+@media(min-width:821px){.journey-cue{left:50%;top:110px;bottom:auto;transform:translateX(-50%);text-align:center;text-shadow:0 1px 4px white}}

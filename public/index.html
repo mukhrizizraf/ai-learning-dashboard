@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="./home.css?v=20261222-shelf-journey">
+  <link rel="stylesheet" href="./home.css?v=20261222-gallery-tour">
   <link rel="stylesheet" href="./pop.css?v=20261112-cards">
   <link rel="stylesheet" href="./skill-images.css?v=20261113-art">
   <script type="importmap">
@@ -40,7 +40,7 @@
   <script defer src="./skills.js?v=20261217-blotato"></script>
   <script defer src="./drop-log.js?v=20261221-visual-drops"></script>
   <script defer src="./home-drop-date.js?v=20261221-latest"></script>
-  <script defer src="./landing-motion.js?v=20261222-shelf-journey"></script>
+  <script defer src="./landing-motion.js?v=20261222-gallery-tour"></script>
   <script defer src="./toys.js?v=20261113-jury"></script>
   <script defer src="./skill-images.js?v=v20261217-taste"></script>
   <link rel="stylesheet" href="./skill-previews.css?v=20261217-curated">
@@ -55,6 +55,7 @@
   <div class="veil" aria-hidden="true"></div>
   <!-- The latest drop date. The top-bar pill is the accessible link. -->
   <a class="drop-date" id="drop-date" href="./shelf.html#drops=2026-12-21" tabindex="-1" aria-hidden="true"><span class="dd-num" id="dd-num">21</span><span class="dd-side"><span class="dd-mon" id="dd-mon">DEC</span><span class="dd-n" id="dd-n">70 picks</span></span></a>
+  <div class="journey-cue" aria-hidden="true"><span>SCROLL TO EXPLORE</span><b>Take a look through the shelves &#8595;</b></div>
   <div class="hero-controls" aria-label="Featured skills"><button type="button" id="hero-prev" aria-label="Previous featured skill">&#8592;</button><span>EXPLORE THE BOOKS</span><button type="button" id="hero-next" aria-label="Next featured skill">&#8594;</button></div>
 
   <header class="nav">
@@ -426,6 +427,34 @@
         card.userData = { s, slab, hover: 0 };
         deck.add(card); return card;
       });
+      // A walk through the collection: shelf uprights, shelves and real cover artwork.
+      const gallery = new THREE.Group();
+      const inkGallery = new THREE.MeshBasicMaterial({ color: '#1d1d1f', toneMapped: false });
+      const galleryColours = ['#ffd60a', '#2f6bff', '#ff5fa2', '#a259ff', '#4cc9ff', '#ff8a00'];
+      const box = (w, h, d, material, x, y, z) => {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+        mesh.position.set(x, y, z); gallery.add(mesh); return mesh;
+      };
+      for (let bay = 0; bay < 3; bay++) {
+        const z = 6 + bay * 3.4;
+        const accent = new THREE.MeshBasicMaterial({ color: galleryColours[bay], toneMapped: false });
+        for (const side of [-1, 1]) {
+          const x = side * 4.1;
+          box(.14, 5.8, .2, inkGallery, x, 0, z);
+          for (const y of [-1.2, 1.2]) {
+            box(1.15, .08, .32, inkGallery, side * 3.55, y - .73, z);
+            for (let j = 0; j < 1; j++) {
+              const card = cards[(bay * 4 + (side > 0 ? 2 : 0) + j) % cards.length];
+              const cover = card.children.find(part => part.geometry === faceGeo);
+              const bx = side * 3.55 + j * .72;
+              box(.62, 1.35, .18, accent, bx, y, z);
+              const picture = new THREE.Mesh(new THREE.PlaneGeometry(.58, 1.29), cover.material);
+              picture.position.set(bx, y, z + .101); gallery.add(picture);
+            }
+          }
+        }
+      }
+      scene.add(gallery);
       // Glass shelf boards, shown in the last chapter.
       const boards = [0, 1].map(() => { const b = new THREE.Mesh(new RoundedBoxGeometry(4.2, 0.06, 0.55, 4, 0.03), glass); deck.add(b); return b; });
 
@@ -573,11 +602,13 @@
         const a = Math.floor(t), b = Math.min(3, a + 1), f = ease(t - a), k = 1 - Math.exp(-dt * 5.5);
 
         // The scroll position drives a reversible camera move through the actual books.
-        const journey = reduced ? 0 : Math.min(1, Math.max(0, scrollY / (innerHeight * .8)));
+        const journey = reduced ? 1 : Math.min(1, Math.max(0, scrollY / (innerHeight * 1.5)));
         const glide = journey * journey * (3 - 2 * journey);
-        camera.position.x = glide * (narrow ? .14 : .42);
-        camera.position.y = glide * (narrow ? .08 : .22);
-        camera.position.z = baseCameraZ - Math.sin(glide * Math.PI * .8) * (narrow ? .45 : .9);
+        camera.position.x = Math.sin(glide * Math.PI) * (narrow ? .15 : .38);
+        camera.position.y = Math.sin(glide * Math.PI) * (narrow ? .08 : .18);
+        camera.position.z = baseCameraZ + (1 - glide) * (narrow ? 11 : 16);
+        gallery.scale.x = narrow ? .52 : 1;
+        gallery.visible = !reduced && journey < .96;
         camera.updateMatrixWorld();
         ray.setFromCamera(ptr, camera);
         const hit = ray.intersectObjects(cards.map(c => c.userData.slab))[0];
