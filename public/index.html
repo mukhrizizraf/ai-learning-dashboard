@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="./home.css?v=20261222-task-paths">
+  <link rel="stylesheet" href="./home.css?v=20261222-spiral-hero">
   <link rel="stylesheet" href="./pop.css?v=20261112-cards">
   <link rel="stylesheet" href="./skill-images.css?v=20261113-art">
   <script type="importmap">
@@ -40,7 +40,7 @@
   <script defer src="./skills.js?v=20261217-blotato"></script>
   <script defer src="./drop-log.js?v=20261221-visual-drops"></script>
   <script defer src="./home-drop-date.js?v=20261221-latest"></script>
-  <script defer src="./landing-motion.js?v=20261222"></script>
+  <script defer src="./landing-motion.js?v=20261222-spiral-hero"></script>
   <script defer src="./toys.js?v=20261113-jury"></script>
   <script defer src="./skill-images.js?v=v20261217-taste"></script>
   <link rel="stylesheet" href="./skill-previews.css?v=20261217-curated">
@@ -49,12 +49,14 @@
   <script defer src="./skill-images-home.js?v=20261210-gemini-design"></script>
 </head>
 <body data-page="home">
-  <a class="skip" href="#discover-title">Skip to skill examples</a>
+  <a class="skip" href="#explore-title">Skip to skill examples</a>
   <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="hero-orbit" aria-hidden="true"><svg viewBox="0 0 800 800" fill="none"><ellipse cx="400" cy="400" rx="313" ry="205"/><ellipse cx="400" cy="400" rx="280" ry="180"/><circle cx="679" cy="320" r="10"/></svg></div>
   <div class="veil" aria-hidden="true"></div>
   <!-- The latest drop date. The top-bar pill is the accessible link. -->
   <a class="drop-date" id="drop-date" href="./shelf.html#drops=2026-12-21" tabindex="-1" aria-hidden="true"><span class="dd-num" id="dd-num">21</span><span class="dd-side"><span class="dd-mon" id="dd-mon">DEC</span><span class="dd-n" id="dd-n">70 picks</span></span></a>
-  <div class="landing-hero-copy"><p>Discover skills for the ideas you want to make.</p><a href="#discover-title">Scroll to explore <span aria-hidden="true">↓</span></a></div>
+  <div class="landing-hero-copy"><span class="hero-eyebrow">YOUR AI SKILL COLLECTION</span><p>Ideas in.<br><em>Skills out.</em></p><span class="hero-description">Explore practical skills, prompts and guides for your next project.</span><a href="#explore">Explore by task <span aria-hidden="true">&#8595;</span></a></div>
+  <div class="hero-controls" aria-label="Featured skills"><button type="button" id="hero-prev" aria-label="Previous featured skill">&#8592;</button><span>EXPLORE THE BOOKS</span><button type="button" id="hero-next" aria-label="Next featured skill">&#8594;</button></div>
 
   <header class="nav">
     <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>AI Skill Shelf</a>
@@ -504,8 +506,10 @@
       // ---------- The book loop: wheel, trackpad, swipe or drag turns the books round endlessly ----------
       const wrapO = o => ((o % n) + n * 1.5) % n - n / 2;           // offset from the front, in (-n/2, n/2]
       let loopPos = 0, loopTarget = 0, loopVel = 0, lastInput = 0, lastWheel = -9, drag = null, dragMoved = 0;
+      document.getElementById('hero-prev').addEventListener('click', () => { loopTarget = Math.round(loopTarget) - 1; lastInput = clock; });
+      document.getElementById('hero-next').addEventListener('click', () => { loopTarget = Math.round(loopTarget) + 1; lastInput = clock; });
       addEventListener('wheel', e => {
-        if (popEl.open) return;
+        if (popEl.open || window.scrollY > innerHeight) return;
         loopTarget += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 0.33 : 0.006);
         lastInput = lastWheel = clock;
       }, { passive: true });
