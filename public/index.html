@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="./home.css?v=20261216-date4">
+  <link rel="stylesheet" href="./home.css?v=20261222-landing">
   <link rel="stylesheet" href="./pop.css?v=20261112-cards">
   <link rel="stylesheet" href="./skill-images.css?v=20261113-art">
   <script type="importmap">
@@ -40,6 +40,7 @@
   <script defer src="./skills.js?v=20261217-blotato"></script>
   <script defer src="./drop-log.js?v=20261221-visual-drops"></script>
   <script defer src="./home-drop-date.js?v=20261221-latest"></script>
+  <script defer src="./landing-motion.js?v=20261222"></script>
   <script defer src="./toys.js?v=20261113-jury"></script>
   <script defer src="./skill-images.js?v=v20261217-taste"></script>
   <link rel="stylesheet" href="./skill-previews.css?v=20261217-curated">
@@ -48,11 +49,12 @@
   <script defer src="./skill-images-home.js?v=20261210-gemini-design"></script>
 </head>
 <body data-page="home">
-  <a class="skip" href="#ch-share">Skip to the shelf link</a>
+  <a class="skip" href="#discover-title">Skip to skill examples</a>
   <canvas id="stage" aria-hidden="true"></canvas>
   <div class="veil" aria-hidden="true"></div>
   <!-- The latest drop date. The top-bar pill is the accessible link. -->
   <a class="drop-date" id="drop-date" href="./shelf.html#drops=2026-12-21" tabindex="-1" aria-hidden="true"><span class="dd-num" id="dd-num">21</span><span class="dd-side"><span class="dd-mon" id="dd-mon">DEC</span><span class="dd-n" id="dd-n">70 picks</span></span></a>
+  <div class="landing-hero-copy"><p>Discover skills for the ideas you want to make.</p><a href="#discover-title">Scroll to explore <span aria-hidden="true">↓</span></a></div>
 
   <header class="nav">
     <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>AI Skill Shelf</a>
@@ -62,6 +64,19 @@
   <main>
     <h1 class="sr-only">AI Skill Shelf: pick a skill</h1>
     <div id="doors" style="display:none"></div>
+    <div class="landing-hero-space" aria-hidden="true"></div>
+    <section class="landing-section landing-discover" aria-labelledby="discover-title">
+      <div class="landing-copy"><p class="landing-label">Explore the collection</p><h2 id="discover-title">Find a skill.<br><em>Make something.</em></h2><p>Discover practical skills for Claude Code and Codex, with examples, prompts and installation steps in one place.</p><a class="landing-button" href="./shelf.html">Explore the shelf <span aria-hidden="true">↗</span></a></div>
+      <div class="landing-stack">
+        <a class="landing-skill landing-skill-read" href="./shelf.html#skill=drop-read"><span>Read & learn</span><strong>Turn a book into a reusable skill.</strong><img src="./assets/previews/source-drop-read-skill.webp" alt="Illustration of a book and its extracted ideas"><span class="landing-skill-link">Explore Read ↗</span></a>
+        <a class="landing-skill landing-skill-design" href="./shelf.html#skill=design-taste-frontend"><span>Design & build</span><strong>Turn a brief into a distinctive website.</strong><img src="./assets/previews/design-taste-frontend-sample.webp" alt="Illustrative website design example"><span class="landing-skill-link">Explore Taste Skill ↗</span></a>
+      </div>
+    </section>
+    <section class="landing-section landing-motion-section" aria-labelledby="motion-title">
+      <div class="landing-motion-art"><img src="./assets/previews/hyperframes-creator.webp" alt="Example of a HyperFrames video composition"><span>Storyboard → Animate → Render</span></div>
+      <div class="landing-copy"><p class="landing-label">Motion & video</p><h2 id="motion-title">Give your ideas<br><em>room to move.</em></h2><p>Plan a story, experiment with motion and build a video you can edit.</p><a class="landing-button" href="./shelf.html#skill=hyperframes">Explore HyperFrames <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="landing-section landing-finish" aria-labelledby="finish-title"><h2 id="finish-title">What will you make next?</h2><p>Choose a skill, copy a prompt and make it your own.</p><a class="landing-button" href="./shelf.html">Browse all skills <span aria-hidden="true">↗</span></a><a class="landing-text-link" href="./shelf.html#drops">See the latest Drops</a></section>
   </main>
   <a class="cta launch" href="./shelf.html">Browse skills</a>
   <a class="front-link" id="front-link" href="./shelf.html">Open the front book</a>
@@ -638,7 +653,7 @@
           r.scale.setScalar(0.2 + outCubic(g) * (j ? 4.5 : 6));
           r.material.opacity = (1 - g) * 0.9;
         });
-        renderer.render(scene, camera);
+        if (!document.body.classList.contains('landing-scrolled')) renderer.render(scene, camera);
         requestAnimationFrame(frame);
       }
       root.classList.add('scene-ready');
