@@ -390,3 +390,9 @@ body{padding-bottom:0}main{padding:0;min-height:100svh}
 @media(prefers-reduced-motion:reduce){.hero-orbit{transform:none;will-change:auto}.hero-controls button{transition:none}}
 
 @media(min-width:821px){.landing-hero-copy{width:min(310px,25vw);padding:18px 20px;background:rgba(255,255,255,.96);border:2px solid #1d1d1f;border-radius:20px;box-shadow:5px 5px 0 #1d1d1f}.landing-hero-copy p{font-size:clamp(2rem,3vw,3rem)}}
+
+/* Give the existing discovery links a clearer interactive finish. */
+.explore-card:focus-visible{outline:4px solid #315cf4;outline-offset:5px}
+.explore-footer a{transition:background-color .18s,color .18s,box-shadow .18s}
+@media(hover:hover) and (pointer:fine){.explore-footer a:hover{box-shadow:4px 4px 0 #85858c}.explore-footer a+ a:hover{background:#fff}}
+@media(prefers-reduced-motion:reduce){.explore-footer a{transition:none}}

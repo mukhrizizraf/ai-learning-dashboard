@@ -31,3 +31,13 @@
 @media(prefers-reduced-motion:reduce){.skill-example,.skill-example *{animation:none!important;transition:none!important}}
 
 .skill-pairing{margin:20px 0;padding:16px;border:1px solid #cfd8ed;border-radius:12px;background:#f3f6fd;font-size:.875rem;line-height:1.5}.skill-pairing h3{margin:0 0 8px}.skill-pairing p{margin:8px 0}.skill-pairing a{color:#2547a5;text-underline-offset:3px}.skill-pairing button{cursor:pointer}
+
+/* Give examples and steps a consistent, readable surface. */
+.guide-map div{border-color:#d6dce9;border-radius:14px;box-shadow:0 2px 0 #dfe3ed}
+.skill-example .example-image-link{border:1.5px solid #d8dce6;border-radius:16px;background:#f7f8fb;box-shadow:0 5px 16px #1d1d1f0d}
+.example-options{padding:4px;border:1px solid #dedfe8;border-radius:12px}
+.example-options button{transition:background-color .18s,color .18s}
+.example-options button[aria-pressed=true]{box-shadow:0 2px 5px #1d1d1f30}
+.skill-pairing{border-radius:16px;border-color:#d4dbeb;background:#f6f8fd}
+@media(hover:hover) and (pointer:fine){.example-options button:not([aria-pressed=true]):hover{background:#fff}.example-image-link:hover{border-color:#7789bb}}
+@media(prefers-reduced-motion:reduce){.example-options button{transition:none}}
