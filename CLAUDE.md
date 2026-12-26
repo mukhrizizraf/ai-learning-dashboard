@@ -1,5 +1,10 @@
 # CLAUDE.md
 
+## 26 Dec 2026: Cartoon Shorts and book labels
+
+- Added WinkLore's Cartoon Shorts Kit with a creator example, a separate generated cover, setup guidance and a Video Shotcraft pairing. The two supplied TikToks are recorded in Drops; their captions identify five already-listed tools and a deployment workflow. The videos themselves were not reviewed.
+- Fixed source-image badges forcing the label below the book cover; books use a taller proportion below 351px. Checked all 206 visible books at widths 320, 360, 390, 768 and 1280 in browser emulation. `scripts/check-skill-images.py` checks catalog icons separately from source recommendations; all 133 loaded, and the 31 automated tests passed. Cartoon kit files were installed for Codex and Claude Code, but its Node dependencies, asset downloads and render were not run.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## GitHub address (new since 13 Nov 2026)

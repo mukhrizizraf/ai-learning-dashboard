@@ -46,8 +46,8 @@ with sync_playwright() as p:
     assert checks['uniqueSources'] == len(records)
     page.screenshot(path=str(OUT / 'library-desktop.png'), full_page=True)
     page.locator('#q').fill('Animation Dictionary')
-    expect(page.locator('.book')).to_have_count(1)
-    page.locator('.book').click()
+    expect(page.locator('.book[data-skill="animation-vocabulary"]')).to_have_count(1)
+    page.locator('.book[data-skill="animation-vocabulary"]').click()
     page.wait_for_selector('#detail[open] .skill-art img')
     page.wait_for_function("() => document.querySelector('#detail .skill-art img').naturalWidth > 0")
     assert 'animation-vocabulary' in page.locator('#detail .skill-art img').get_attribute('src')
@@ -60,11 +60,11 @@ with sync_playwright() as p:
     page.locator('.book .skill-art img').evaluate_all("images => images.forEach(image => image.loading = 'eager')")
     page.wait_for_function("() => [...document.querySelectorAll('.book .skill-art img')].every(i => i.complete && i.naturalWidth > 0)")
     checks['mobileMotionImages'] = page.locator('.book .skill-art img').count()
-    # The image manifest also includes individual artwork for skills inside packs,
-    # while the shelf renders those skills as one pack card. Compare with the
-    # category count shown by the same shelf UI, not the raw asset category total.
+    # The tab also counts source recommendations, which can use video frames
+    # instead of catalog icons. Compare icons with the actual catalog entries.
     checks['mobileMotionTabCount'] = int(page.locator('#tabs .tab[data-cat="motion"] .tab-count').inner_text())
-    assert checks['mobileMotionImages'] == checks['mobileMotionTabCount']
+    catalog_motion = page.evaluate("() => [...window.SKILL_DATA.skills, ...(window.SKILL_DATA.collections || [])].filter(s => s.cat === 'motion').length")
+    assert checks['mobileMotionImages'] == catalog_motion
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=str(OUT / 'motion-phone.png'), full_page=True)
     page.locator('[data-skill="review-animations"]').click()

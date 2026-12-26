@@ -1,14 +1,14 @@
 {
-  "distinctSilhouettes": 122,
-  "libraryImages": 122,
-  "uniqueSources": 122,
+  "distinctSilhouettes": 133,
+  "libraryImages": 133,
+  "uniqueSources": 133,
   "searchAndDetails": true,
-  "mobileMotionImages": 33,
-  "mobileMotionTabCount": 33,
+  "mobileMotionImages": 40,
+  "mobileMotionTabCount": 42,
   "mobileDetails": true,
-  "diskLibraryImages": 122,
+  "diskLibraryImages": 133,
   "homePopupImage": true,
-  "homeEmbeddedCovers": 10,
+  "homeEmbeddedCovers": 9,
   "diskHomepage": true,
   "pageErrors": []
 }

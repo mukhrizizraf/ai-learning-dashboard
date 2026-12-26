@@ -192,6 +192,16 @@
     return entry;
   });
   const currentDrops = [
+    { date: '2026-12-26', cat: 'workflow', by: '@insiderforce', title: 'Five Claude tools', source: 'TikTok', url: 'https://vt.tiktok.com/ZStdDqjkw/', note: 'These five are already on the Shelf. Claude-Mem is a plugin; the others are skills or skill packs. Claims in the video should be checked against their official sources.', items: [
+      item('Find Skills', 'Skill discovery', 'Find an agent skill for a task and review its source before installing.', 'https://github.com/vercel-labs/skills', 'find-skills'),
+      item('Superpowers', 'Skill pack', 'Plan, build and verify coding work with a collection of workflows.', 'https://github.com/obra/superpowers', 'superpowers'),
+      item('Claude-Mem', 'Claude Code plugin', 'Retain session context using a separately configured memory plugin.', 'https://github.com/thedotmack/claude-mem', 'claude-mem'),
+      item('Impeccable', 'Design skill', 'Review and refine a real interface.', 'https://github.com/pbakaus/impeccable', 'impeccable'),
+      item('Frontend Design', 'Design skill', 'Guide frontend design choices and implementation.', 'https://github.com/anthropics/skills', 'frontend-design')
+    ] },
+    { date: '2026-12-26', cat: 'coding', by: '@meoraqilofficial', title: 'From an app idea to deployment', source: 'TikTok', url: 'https://vt.tiktok.com/ZSt1wxKc6/', note: 'The post outlines planning, testing, GitHub and Vercel deployment. It describes a workflow rather than a new installable skill. Check Vercel?s current plan terms for your intended use.', items: [
+      item('App deployment workflow', 'Learning workflow', 'Plan and test the app, save it to GitHub, then choose and configure a hosting provider.', 'https://vercel.com/docs/deployments', '')
+    ] },
     { date: '2026-12-22', cat: 'design', by: '@scalingwithsoltane', title: 'Ten resources for website visuals', source: 'TikTok', url: 'https://vt.tiktok.com/ZSG7v8NNd/', note: 'These resources can be used individually. Check a component\'s license and plan before using it in client work.', items: videoDrop('https://vt.tiktok.com/ZSG7v8NNd/', 'ui-tools', [
       newEntry('Paper Shaders','Project library','WebGL backgrounds for JavaScript or React. Add the package to the project that will use it.','https://shaders.paper.design/','','npm install @paper-design/shaders','Open the target project in a terminal, then run the command. For React use npm install @paper-design/shaders-react.'),
       item('Transitions.dev','Skill and transition examples','Use the installed transitions-dev guidance or select a transition for a project.','https://transitions.dev/skill.html','transitions-dev'),

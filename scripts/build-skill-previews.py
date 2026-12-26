@@ -96,7 +96,7 @@ GROUPS = {
     'antialg': 'antialgorithm',
     'scrollsite': 'ai-studio',
     'visualize': 'visualize',
-    'shorts': 'claude-shorts',
+    'shorts': 'claude-shorts cartoon-shorts-kit',
     'sprites': 'sprite-stacking',
     'openmotion': 'openmotion',
     'cinefilm': 'cinecode',

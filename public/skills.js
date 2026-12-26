@@ -295,6 +295,9 @@ window.SKILL_DATA = {
       usageNote: 'Free (MIT). Needs Node.js 22 and Chrome, Edge or Chromium: it checks the finished page in a real browser when Claude stops. It installs as design-taste-frontend (a different skill from Taste, which copies the look of a site). Found in a TikTok roundup.',
       setup: [['terminal', 'Install the skill', 'Needs Node.js. Choose your coding agent when asked, then start a new session.', 'npx skills add Leonxlnx/taste-skill'],
               ['ask', 'Or ask Claude Code', 'Paste this into Claude Code, then open a new chat.', 'Install the design-taste-frontend skill from https://github.com/Leonxlnx/taste-skill', 'Copied! Now paste it into Claude Code.']] },
+    cartoonshortskit: { name: 'WinkLore', url: 'https://github.com/WinkLore/cartoon-shorts-kit', repo: 'WinkLore/cartoon-shorts-kit', branch: 'main', root: true,
+      usageNote: 'The kit is MIT licensed. The author documents Claude Code with a paid plan, Node.js and a local working copy. Rendering downloads additional assets and a browser. Voice, music and sound effects are not included.',
+      setup: [['ask', 'Ask your coding agent', 'Ask your agent to install the whole kit and help you set up a separate working copy.', 'Install the complete https://github.com/WinkLore/cartoon-shorts-kit repository as a skill without overwriting an existing copy. Keep its kit, examples, checkers and licences. Help me create a separate working copy and follow the README setup. Tell me which dependencies or downloads are needed.', 'Copied! Paste into your coding agent.']] },
     claudeapp: { name: 'Claude app', url: '' },
     plugin: { name: 'Claude plugin', url: '' },
     community: { name: 'Community', url: '' },
@@ -1128,6 +1131,14 @@ window.SKILL_DATA = {
     { id: 'design-taste-frontend', title: 'Taste Skill', cat: 'design', icon: '✨', level: 'medium', src: 'tasteskill', added: '2026-12-17', drop: 'tiktok-taste-gsap',
       what: 'Builds company websites that look designed, not templated: plain wording, real photos, one idea per screen, then checks the result in a real browser.',
       useFor: ['A landing page that does not look AI-made', 'Redesigning a page that feels generic', 'A cafe, studio, shop or SaaS site'],
-      say: 'Use design-taste-frontend to build a one-page site for my bakery. Show me the plan for each screen before you write the code.' }
+      say: 'Use design-taste-frontend to build a one-page site for my bakery. Show me the plan for each screen before you write the code.' },
+
+    // ---------- Added 26 Dec 2026 ----------
+    { id: 'cartoon-shorts-kit', title: 'Cartoon Shorts Kit', cat: 'motion', icon: '✨', level: 'technical', src: 'cartoonshortskit', added: '2026-12-26',
+      what: 'Builds vertical cartoon shorts with flat characters in a painted 3D world, rendered locally with Three.js and Remotion.',
+      useFor: ['Original animated story shorts', 'Planning scenes, characters and camera moves', 'Checking animation before rendering'],
+      stepsFrom: 'WinkLore’s README and skill guide',
+      steps: [['Set up', 'Install the complete kit and make a separate working copy. Install its Node.js dependencies and run the checks described in the README.'], ['Plan', 'Give the agent your story idea and review the script. Supply or record a voice if you want narration.'], ['Create', 'Review a still, then build the scenes, run the checkers and render the video locally.']],
+      say: 'Use cartoon-shorts-kit to plan an original 30-second animated story about [topic]. Show me the idea and script first.' }
   ]
 };

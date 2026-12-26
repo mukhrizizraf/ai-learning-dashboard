@@ -1450,5 +1450,16 @@
     "appSize": 256,
     "transparent": true,
     "sha256": "00c437ba5cd459197c78920a538d35dcf96ec048f7f991e8e40de8cacd8d47ff"
+  },
+  {
+    "id": "cartoon-shorts-kit",
+    "title": "Cartoon Shorts Kit",
+    "category": "motion",
+    "png": "cartoon-shorts-kit.png",
+    "webp": "cartoon-shorts-kit.webp",
+    "uploadSize": 512,
+    "appSize": 256,
+    "transparent": true,
+    "sha256": "a52da5f000a8990121e348acc82257b296148392e66e20dbe01c93fa29d3681b"
   }
 ]

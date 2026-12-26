@@ -223,5 +223,23 @@
       "url": "https://github.com/blotato/contentskills",
       "license": "MIT"
     }
+  },
+  "cartoon-shorts-kit": {
+    "label": "Creator's example",
+    "caption": "A frame from the kit?s example pirate-ship scene.",
+    "images": [
+      {
+        "src": "assets/previews/cartoon-shorts-kit-creator.webp",
+        "width": 540,
+        "height": 960,
+        "label": "Example scene",
+        "alt": "Creator example of cartoon sailors on a painted ship deck."
+      }
+    ],
+    "credit": {
+      "name": "WinkLore",
+      "url": "https://github.com/WinkLore/cartoon-shorts-kit",
+      "license": "MIT"
+    }
   }
 }

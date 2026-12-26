@@ -2031,7 +2031,7 @@ window.SKILL_PREVIEW_DATA = {
   },
   "contentskills": {
     "id": "contentskills",
-    "title": "ContentSkills",
+    "title": "Blotato ContentSkills",
     "label": "Creator's example",
     "caption": "The repository’s showcase: 100 looks made from one take. Not made on your computer.",
     "sampleSrc": "assets/previews/contentskills-sample.webp",
@@ -2177,6 +2177,27 @@ window.SKILL_PREVIEW_DATA = {
         "height": 600
       }
     ]
+  },
+  "cartoon-shorts-kit": {
+    "id": "cartoon-shorts-kit",
+    "title": "Cartoon Shorts Kit",
+    "label": "Creator's example",
+    "caption": "A frame from the kit?s example pirate-ship scene.",
+    "sampleSrc": "assets/previews/cartoon-shorts-kit-sample.webp",
+    "images": [
+      {
+        "src": "assets/previews/cartoon-shorts-kit-creator.webp",
+        "width": 540,
+        "height": 960,
+        "label": "Example scene",
+        "alt": "Creator example of cartoon sailors on a painted ship deck."
+      }
+    ],
+    "credit": {
+      "name": "WinkLore",
+      "url": "https://github.com/WinkLore/cartoon-shorts-kit",
+      "license": "MIT"
+    }
   },
   "prompt-motion-design-ideas": {
     "id": "prompt-motion-design-ideas",
