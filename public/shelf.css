@@ -581,3 +581,19 @@ html{scrollbar-gutter:stable}
 
 /* The toast is a popover so it shows above open dialogs. */
 #toast{top:auto;right:auto;margin:0;border:0}
+
+/* Source cards use the same illustrated icons as the shelf covers. */
+.source-book-art .skill-art{width:96px;height:96px;max-width:90%;max-height:90%}
+.source-book-art .skill-art img{object-fit:contain}
+
+/* Larger illustrated icons with gentle movement on both shelf and Drops cards. */
+.book{min-height:325px}
+.skill-badge{width:70%;max-width:155px}
+.source-book-art{height:150px}
+.source-book-art .skill-art{width:132px;height:132px;max-width:92%;max-height:92%}
+@media(max-width:520px){.source-book-art{height:125px}.source-books:has(>li:only-child) .source-book-art{height:150px}}
+@media(prefers-reduced-motion:no-preference){
+  .book .skill-badge .skill-art,.source-book-art .skill-art{animation:skill-icon-float 4.8s ease-in-out infinite}
+  .book .skill-badge .skill-art{animation-delay:calc(var(--i, 0) * -0.13s)}
+}
+@keyframes skill-icon-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}

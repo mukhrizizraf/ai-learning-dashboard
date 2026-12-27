@@ -221,7 +221,9 @@
     'drop-kobra': 'motion-design', 'drop-evilcharts': 'xlsx',
     'drop-read': 'docx', 'drop-five-design-checks': 'impeccable',
     'drop-animation-principles': 'animation-vocabulary', 'drop-antidraw': 'figma',
-    'drop-app-deployment-workflow': 'vercel-plugin'
+    'drop-app-deployment-workflow': 'vercel-plugin',
+    'drop-motion': 'motion-design', 'drop-kokonut-ui': 'prototype',
+    'drop-bklit-ui': 'xlsx', 'drop-manus': 'agent-browser'
   };
   const categoryCoverArt = {
     design: ['frontend-design', 'prototype', 'canvas-design', 'design-dna'],
@@ -371,7 +373,7 @@
   function sourceDropHtml(drop) {
     const label = drop.source === 'TikTok' ? 'Watch original TikTok' : 'Open GitHub repository';
     const content = `<ul class="source-books">${drop.items.map(entry => {
-      const image = sourceImage(entry) || (entry.skill ? window.SkillImages?.markup(entry.skill, false) : '');
+      const image = coverArt({ id: entry.bookId, cat: entry.cat || drop.cat, sourceEntry: entry });
       return `<li><button class="source-book" type="button" data-skill="${esc(entry.bookId)}" aria-label="Open ${esc(entry.name)}">
         <span class="source-book-art">${image || '<span aria-hidden="true">✦</span>'}</span>
         <span class="source-book-title">${esc(entry.name)}</span>
