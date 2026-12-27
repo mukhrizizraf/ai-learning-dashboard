@@ -240,6 +240,21 @@
     window.SkillImages?.markup(s.sourceEntry?.skill) ||
     window.SkillImages?.markup(sourceCoverArt[s.id]) ||
     window.SkillImages?.markup(categoryArtFor(s)) || svg(glyphFor(s), 24);
+  // Report only agent-specific setup instructions recorded in this catalog.
+  function agentSetup(s) {
+    const linked = s.sourceEntry?.skill && skills.find(item => item.id === s.sourceEntry.skill);
+    const src = D.sources[(linked || s).src] || {};
+    const tabs = src.setup || [];
+    const names = tabs.map(tab => `${tab[0]} ${tab[1]}`).join(' ').toLowerCase();
+    const claude = /claude/.test(names) || Boolean(src.mcp?.claude) || Boolean(src.plugin) || Boolean(s.builtIn);
+    const codex = /codex/.test(names) || Boolean(src.mcp?.codex);
+    if (claude && codex) return 'Claude Code & Codex setup';
+    if (claude) return 'Claude Code setup listed';
+    if (codex) return 'Codex setup listed';
+    return 'Agent setup not specified';
+  }
+  const agentLabelMarkup = s => esc(agentSetup(s)).replace('Claude Code', '<span class="agent-name agent-claude">Claude Code</span>').replace('Codex', '<span class="agent-name agent-codex">Codex</span>');
+  const agentSetupHtml = s => `<p class="agent-setup"><strong>${agentLabelMarkup(s)}</strong><span> Based on the setup instructions in this catalog; unlisted agents have not been confirmed.</span></p>`;
   const cardDescription = s => String(s.what || s.useFor?.[0] || '').trim().split(/(?<=[.!?])\s+/)[0];
   function row(s, i, next, list) {
     // Homepage books keep their colour; every other book takes the next colour that differs from its neighbours
@@ -249,10 +264,11 @@
     if (!c) { let tries = 0; do { c = COVERS[coverN++ % COVERS.length]; } while (avoid.includes(c) && ++tries < 20); }
     prevC2 = prevC; prevC = c; groupC[i] = c; coverOf.set(s.id, c);
     const description = cardDescription(s);
+    const agent = agentSetup(s);
     const added = s.added ? `Added ${dateText(s)}` : 'Date not recorded';
-    return `<li style="--i:${i};--c:${c}"><button class="row book${DARK.has(c) ? ' dark' : ''}${c === '#1d1d1f' ? ' black' : ''}" type="button" data-skill="${esc(s.id)}" aria-label="${esc(s.title)}. ${esc(description)}. ${esc(added)}">
+    return `<li style="--i:${i};--c:${c}"><button class="row book${DARK.has(c) ? ' dark' : ''}${c === '#1d1d1f' ? ' black' : ''}" type="button" data-skill="${esc(s.id)}" aria-label="${esc(s.title)}. ${esc(description)}. ${esc(agent)}. ${esc(added)}">
       <span class="badge skill-badge" aria-hidden="true">${coverArt(s)}</span>
-      <span class="lbl"><span class="row-name">${esc(s.title)}</span><span class="row-description">${esc(description)}</span><span class="row-date">${esc(added)}</span></span></button></li>`;
+      <span class="lbl"><span class="row-name">${esc(s.title)}</span><span class="row-description">${esc(description)}</span><span class="row-agent">${agentLabelMarkup(s)}</span><span class="row-date">${esc(added)}</span></span></button></li>`;
   }
   const miniBook = s => `<span class="mini-book" style="--c:${coverOf.get(s.id) || COVERS[0]}" aria-hidden="true"><span>${window.SkillImages?.markup(s.id, false) || svg(glyphFor(s), 19)}</span></span>`;
   function renderShelf() {
@@ -576,6 +592,7 @@
       $('#detail-body').innerHTML = `<div class="sheet">
         <div class="sheet-top">${miniBook(s)}<div><h2 id="d-title">${esc(s.title)}</h2><p class="sheet-sub">${esc(s.sourceEntry.mode)}</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
         ${s.sourceDrop.url ? `<p class="note">${dropLink(s.sourceDrop.url, s.sourceDrop.source === 'TikTok' ? 'Watch original TikTok' : 'Open source collection')}</p>` : ''}
+        ${agentSetupHtml(s)}
         ${sourceEntryContent(s.sourceEntry)}
         <div class="sheet-foot"><button class="btn" type="button" data-save="${esc(s.id)}" aria-pressed="${saved.has(s.id)}">${saved.has(s.id) ? 'Saved' : 'Save skill'}</button><button class="btn" type="button" data-share="${esc(s.id)}">Share skill</button></div>
       </div>`;
@@ -589,6 +606,7 @@
     $('#detail-body').innerHTML = `<div class="sheet">
       <div class="sheet-top">${miniBook(s)}<div><h2 id="d-title">${esc(s.title)}</h2><p class="sheet-sub">${esc(cats[s.cat].label)}, ${esc(D.levels[s.level].label.toLowerCase())}, from ${esc(src.name)}${isNew(s) ? ', new this month' : ''}${s.added ? `, added ${esc(dateText(s))}` : ''}</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
       <p class="lead">${esc(s.what)}</p>
+      ${agentSetupHtml(s)}
       ${s.drop && D.drops?.[s.drop]?.url?.startsWith('https://') ? `<p class="note">Source video: <a href="${esc(D.drops[s.drop].url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ?</a></p>` : ''}
       ${window.SkillPreviews?.markup(s.id) || ''}
       ${window.SkillPreviews?.guide(s) || ''}

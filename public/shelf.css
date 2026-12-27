@@ -107,7 +107,7 @@ svg{flex:none}
 .rows>li{position:relative;min-width:0}
 
 /* ---------- The book cover ---------- */
-.book{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;aspect-ratio:3/4;min-height:280px;padding:10px;border:2.5px solid var(--ink);border-radius:16px;background:var(--c,#ff3b30);
+.book{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;aspect-ratio:3/4;min-height:300px;padding:10px;border:2.5px solid var(--ink);border-radius:16px;background:var(--c,#ff3b30);
   box-shadow:4px 5px 0 var(--ink);text-align:left;overflow:hidden;transition:transform .45s var(--spring),box-shadow .3s var(--out)}
 .book::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.13) 1.1px,transparent 1.6px) 0 0/10px 10px;pointer-events:none}
 .book::after{content:"";position:absolute;left:-34%;top:-12%;width:42%;height:62%;background:rgba(255,255,255,.22);rotate:28deg;pointer-events:none;transition:translate .6s var(--out)}
@@ -119,10 +119,11 @@ svg{flex:none}
 @media(max-width:350px){.book{aspect-ratio:2/3}}
 .skill-badge .skill-art{width:94%;height:94%}
 .book.dark .badge{border-color:#fff;box-shadow:2px 3px 0 rgba(0,0,0,.45)}
-.lbl{position:relative;z-index:1;display:flex;flex:none;flex-direction:column;gap:4px;height:120px;min-width:0;padding:8px 9px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);overflow:hidden}
+.lbl{position:relative;z-index:1;display:flex;flex:none;flex-direction:column;gap:4px;height:140px;min-width:0;padding:8px 9px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);overflow:hidden}
 .row-name{font-size:.95rem;font-weight:800;line-height:1.15;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .row-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:.75rem;line-height:1.25;color:var(--ink-2)}
-.row-date{margin-top:auto;font-size:.75rem;line-height:1.2;font-weight:600;color:var(--ink-2)}
+.row-agent{margin-top:auto;font-size:.6875rem;line-height:1.15;font-weight:700;color:#3556a6}
+.row-date{font-size:.75rem;line-height:1.2;font-weight:600;color:var(--ink-2)}
 .new{font-weight:800;color:#d81b46}
 .book:active{transform:scale(.96);transition-duration:.12s}
 @media(hover:hover) and (pointer:fine){
@@ -568,3 +569,13 @@ html{scrollbar-gutter:stable}
 
 /* Explain the relationship between a creator's recommendations. */
 .drop-relationship{max-width:74ch;margin:16px 0 6px;padding:12px 15px;border-left:4px solid #315cf4;border-radius:0 12px 12px 0;background:#f0f4ff;line-height:1.45}.drop-relationship strong{font-size:.82rem;color:#253b78}.drop-log .drop-relationship p{margin:4px 0 0;font-size:.88rem;color:#35405b}.agent-inline-link{font-weight:800;text-underline-offset:4px}.agent-guide-launch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-10px 0 20px;padding:14px 17px;border:1.5px solid #c5d7e9;border-radius:15px;color:#193858;background:#edf7ff;text-decoration:none;transition:border-color .18s,box-shadow .18s}.agent-guide-launch span:first-child{display:grid;gap:3px}.agent-guide-launch small{font-size:.8rem;color:#49617d}.agent-guide-launch:focus-visible{outline:3px solid #315cf4;outline-offset:3px}@media(hover:hover) and (pointer:fine){.agent-guide-launch:hover{border-color:#4f83c1;box-shadow:0 4px 0 #d1e5f5}.agent-guide-launch:hover span:last-child{transform:translate(3px,-3px)}}@media(prefers-reduced-motion:reduce){.agent-guide-launch{transition:none}}
+
+.agent-setup{margin-top:14px;padding:10px 12px;border-radius:10px;background:#eef3ff;color:#253a70;font-size:.8125rem;line-height:1.4}
+.agent-setup > span{display:block;margin-top:3px;color:#4f5e7b}
+
+.agent-name{display:inline-block;font-weight:800;animation:agent-glow 2.8s ease-in-out infinite alternate}
+.agent-claude{color:#b94a16;text-shadow:0 0 0 transparent}
+.agent-codex{color:#1253ab;text-shadow:0 0 0 transparent;animation-delay:.45s}
+@keyframes agent-glow{from{transform:translateY(0);text-shadow:0 0 0 transparent}to{transform:translateY(-1px);text-shadow:0 0 8px currentColor}}
+@media(prefers-reduced-motion:reduce){.agent-name{animation:none}}
+
