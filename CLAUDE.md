@@ -1,5 +1,17 @@
 # CLAUDE.md
 
+## 27 Dec 2026: bug fixes and still icons
+
+Pushed and live (`318a794`, `957a79f`, `cc32cbb`); 31 tests passed.
+
+- Fixed: mis-encoded `×`, `·` and `↗` characters; the 3D loop doubling after each tab switch (`raf` is cancelled in `visibilitychange`); "Copied!" hidden behind dialogs; false "Copied!" on the home pop-up; × reopening the previous book (moves between books use `replaceState`); the tab title changing under an open book; the home pop-up not scrolling.
+- `#toast` is a `popover="manual"` on both pages so it sits in the top layer; keep that for any new message over a dialog.
+- `.btn` is styled only in `shelf.css`. A shared component shown in the home pop-up needs its own rule in `home.css` (e.g. `.skill-pairing .btn`).
+- **Library and Drops icons stay still** (owner, 27 Dec). Another session added a floating animation that day and it was removed; the larger icon size stayed.
+- The installed `/code-review` skill reviews changes against coding standards and a spec; it does not hunt for bugs in whole files.
+- More than one session edits this folder at once: compare the `push-site` dry-run list with GitHub before `--yes`.
+- Not checked: a real finger swipe on a phone.
+
 ## 26 Dec 2026: Cartoon Shorts and book labels
 
 - Added WinkLore's Cartoon Shorts Kit with a creator example, a separate generated cover, setup guidance and a Video Shotcraft pairing. The two supplied TikToks are recorded in Drops; their captions identify five already-listed tools and a deployment workflow. The videos themselves were not reviewed.
