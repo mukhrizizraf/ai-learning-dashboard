@@ -211,6 +211,36 @@
     const gw = $('#groups').clientWidth || w;
     return Math.max(1, Math.floor((gw + 20) / (158 + 20)));
   }
+  // Source screenshots belong in the detailed examples, not on book covers.
+  // Reuse relevant illustrated artwork for source-only entries until each has its own icon.
+  const sourceCoverArt = {
+    'drop-affectui': 'frontend-design', 'drop-horizonx': 'gsap',
+    'drop-libraries-dev': 'threejs', 'drop-bencho': 'animation-styles',
+    'drop-boardui': 'prototype', 'drop-beui': 'ui-ux-pro-max',
+    'drop-transitions-dev': 'animate', 'drop-uiarc-arc-ui': 'canvas-design',
+    'drop-kobra': 'motion-design', 'drop-evilcharts': 'xlsx',
+    'drop-read': 'docx', 'drop-five-design-checks': 'impeccable',
+    'drop-animation-principles': 'animation-vocabulary', 'drop-antidraw': 'figma',
+    'drop-app-deployment-workflow': 'vercel-plugin'
+  };
+  const categoryCoverArt = {
+    design: ['frontend-design', 'prototype', 'canvas-design', 'design-dna'],
+    motion: ['animate', 'animation-styles', 'motion-design', 'gsap'],
+    writing: ['docx', 'humanizer', 'doc-coauthoring', 'deep-research'],
+    docs: ['docx', 'pptx', 'xlsx', 'pdf'],
+    coding: ['engineering', 'webapp-testing', 'codex-review', 'playwright-mcp'],
+    workflow: ['superpowers', 'skill-creator', 'graphify', 'find-skills']
+  };
+  const categoryArtFor = s => {
+    const choices = categoryCoverArt[s.cat] || categoryCoverArt.workflow;
+    const index = [...s.id].reduce((sum, c) => sum + c.codePointAt(0), 0) % choices.length;
+    return choices[index];
+  };
+  const coverArt = s => window.SkillImages?.markup(s.id) ||
+    window.SkillImages?.markup(s.sourceEntry?.skill) ||
+    window.SkillImages?.markup(sourceCoverArt[s.id]) ||
+    window.SkillImages?.markup(categoryArtFor(s)) || svg(glyphFor(s), 24);
+  const cardDescription = s => String(s.what || s.useFor?.[0] || '').trim().split(/(?<=[.!?])\s+/)[0];
   function row(s, i, next, list) {
     // Homepage books keep their colour; every other book takes the next colour that differs from its neighbours
     // left, right, above and below.
@@ -218,9 +248,11 @@
     const avoid = [prevC, prevC2, fixedC(next), groupC[i - cols], fixedC(list && list[i + cols])];
     if (!c) { let tries = 0; do { c = COVERS[coverN++ % COVERS.length]; } while (avoid.includes(c) && ++tries < 20); }
     prevC2 = prevC; prevC = c; groupC[i] = c; coverOf.set(s.id, c);
-    return `<li style="--i:${i};--c:${c}"><button class="row book${DARK.has(c) ? ' dark' : ''}${c === '#1d1d1f' ? ' black' : ''}" type="button" data-skill="${esc(s.id)}" aria-label="${esc(s.title)} ${isNew(s) ? 'New · ' : ''}${esc(levelLabel(s))}. ${esc(s.what)}">
-      <span class="badge skill-badge" aria-hidden="true">${sourceImage(s.sourceEntry) || window.SkillImages?.markup(s.id) || svg(glyphFor(s), 24)}</span>
-      <span class="lbl"><span class="row-name">${esc(s.title)}</span> <span class="row-meta">${isNew(s) ? '<b class="new">New</b> · ' : ''}${esc(levelLabel(s))}</span>${s.added ? `<span class="row-date">Added ${esc(dateText(s))}</span>` : ''}</span></button></li>`;
+    const description = cardDescription(s);
+    const added = s.added ? `Added ${dateText(s)}` : 'Date not recorded';
+    return `<li style="--i:${i};--c:${c}"><button class="row book${DARK.has(c) ? ' dark' : ''}${c === '#1d1d1f' ? ' black' : ''}" type="button" data-skill="${esc(s.id)}" aria-label="${esc(s.title)}. ${esc(description)}. ${esc(added)}">
+      <span class="badge skill-badge" aria-hidden="true">${coverArt(s)}</span>
+      <span class="lbl"><span class="row-name">${esc(s.title)}</span><span class="row-description">${esc(description)}</span><span class="row-date">${esc(added)}</span></span></button></li>`;
   }
   const miniBook = s => `<span class="mini-book" style="--c:${coverOf.get(s.id) || COVERS[0]}" aria-hidden="true"><span>${window.SkillImages?.markup(s.id, false) || svg(glyphFor(s), 19)}</span></span>`;
   function renderShelf() {
