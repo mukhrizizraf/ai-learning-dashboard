@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="./pop.css?v=20261112-cards">
-  <link rel="stylesheet" href="./shelf.css?v=20261227-agent-setup">
+  <link rel="stylesheet" href="./shelf.css?v=20261227-fixes">
   <link rel="stylesheet" href="./skill-images.css?v=20261113-art">
   <script>
     // The browser sometimes skips the page transition and rejects a promise this page can't reach; don't report it as an error.
@@ -39,7 +39,7 @@
   <script defer src="./preview-data.js?v=20261226-cartoon"></script>
   <script defer src="./skill-previews.js?v=20261226-cartoon"></script>
   <script defer src="./drop-log.js?v=20261226-sources"></script>
-  <script defer src="./shelf.js?v=20261227-agent-setup"></script>
+  <script defer src="./shelf.js?v=20261227-fixes"></script>
   <script defer src="./app.js?v=20261112-books"></script>
   <script defer src="./motion.js?v=20261113-jury"></script>
 </head>
@@ -108,7 +108,7 @@
   </dialog>
   <dialog id="combinations" aria-labelledby="combos-title" aria-describedby="combos-intro">
     <div class="sheet">
-      <div class="sheet-top"><div><h2 id="combos-title">Choose skills for a task</h2><p class="sheet-sub">Practical combinations and prompts</p></div><button class="close" type="button" data-close aria-label="Close">Ã—</button></div>
+      <div class="sheet-top"><div><h2 id="combos-title">Choose skills for a task</h2><p class="sheet-sub">Practical combinations and prompts</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
       <p class="lead" id="combos-intro">Choose what you want to make. Each recipe shows the order, what each skill does and a prompt you can adapt.</p>
       <p class="combo-setup">First, install the skills in Claude Code or Codex. Tap a skill name for its installation steps. A prompt requests the skills but does not install them; your agent should tell you if a skill or tool is unavailable.</p>
       <div id="combination-list"></div>
@@ -116,7 +116,7 @@
   </dialog>
   <dialog id="guide" aria-labelledby="g-title">
     <div class="sheet">
-      <div class="sheet-top"><h2 id="g-title">So what's a skill?</h2><button class="close" type="button" data-close aria-label="Close">Ã—</button></div>
+      <div class="sheet-top"><h2 id="g-title">So what's a skill?</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
       <p class="lead">A skill is a small folder of instructions, usually just one file called <code>SKILL.md</code>. When you ask for something that matches, Claude reads it and follows along. Think of it as a recipe card for one job.</p>
       <div class="how">
         <div><h3>In Claude Code</h3><p>Skills stay in the folder <code>~/.claude/skills/</code>. Every skill here has an install sentence. Just paste it into Claude Code and it copies the folder for you.</p></div>
@@ -126,7 +126,7 @@
       <p class="note">On a phone, swipe left or right across the books to switch categories.</p>
     </div>
   </dialog>
-  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
   <noscript><p class="noscript">Turn on JavaScript to see the skills.</p></noscript>
 </body>
 </html>

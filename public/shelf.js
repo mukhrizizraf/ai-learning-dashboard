@@ -135,7 +135,7 @@
     }).join('')}</ol><p class="combo-why"><strong>Why these skills:</strong> ${esc(combo.why)}</p><div class="combo-prompt"><h4>Example prompt</h4><p>${esc(combo.prompt)}</p><div class="combo-actions"><button class="btn primary" type="button" aria-label="Copy prompt: ${esc(combo.title)}" data-copy="${esc(combo.prompt)}" data-done="Prompt copied. Change the bracketed details before sending.">Copy prompt</button></div></div></details>`).join('');
 
   // ---------- small helpers ----------
-  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400); }
+  function toast(msg) { const t = $('#toast'); t.hidePopover?.(); t.showPopover?.(); void t.offsetWidth; t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400); }
   async function copy(text, done) {
     try { await navigator.clipboard.writeText(text); }
     catch { const a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); if (!ok) { toast('Copy unavailable. Select the text and copy it manually.'); return; } }
@@ -184,7 +184,7 @@
     $('#shelf').dataset.category = drops ? 'all' : state.cat;
     $('#location-label').textContent = state.savedOnly ? 'Saved' : 'Library';
     $('#library-description').textContent = '';
-    document.title = $('#library-title').textContent + ' · AI Skill Shelf';
+    if (!$('#detail').open) document.title = $('#library-title').textContent + ' · AI Skill Shelf';
   }
   addEventListener('resize', () => { if (tabsBuilt) renderTabs(); });
   document.fonts?.ready?.then(() => { if (tabsBuilt) renderTabs(); });
@@ -311,7 +311,7 @@
     const pairing = window.SkillPreviews?.pairing(s) || '';
     return `<li class="drop-card"><button class="drop-top" type="button" data-skill="${esc(s.id)}" aria-label="Open ${esc(s.title)}">${miniBook(s)}<span><b>${esc(s.title)}</b><small>${esc(levelLabel(s))} · ${esc(cats[s.cat].label)}</small></span></button>
       <p class="drop-what">${esc(s.what)}</p>
-      ${imageSafe ? `<figure class="drop-example"><img src="./${esc(image.src)}" alt="${esc(image.alt)}" loading="lazy" decoding="async"><figcaption>${esc(preview.label)} ? ${esc(preview.caption)}${preview.credit && /^https:\/\//.test(preview.credit.url || '') ? ` ? <a href="${esc(preview.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(preview.credit.name)}</a>` : ''}</figcaption></figure>` : ''}
+      ${imageSafe ? `<figure class="drop-example"><img src="./${esc(image.src)}" alt="${esc(image.alt)}" loading="lazy" decoding="async"><figcaption>${esc(preview.label)} · ${esc(preview.caption)}${preview.credit && /^https:\/\//.test(preview.credit.url || '') ? ` · <a href="${esc(preview.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(preview.credit.name)}</a>` : ''}</figcaption></figure>` : ''}
       ${pairing ? `<details class="drop-pairing"><summary>Suggested skill combination</summary>${pairing}</details>` : ''}
       ${s.say ? `<div class="drop-say"><strong>Prompt</strong><p>“${esc(s.say)}”</p><button class="btn small primary" type="button" data-copy="${esc(s.say)}" data-done="Prompt copied! Change the details, then paste it into Claude.">Copy prompt</button></div>` : ''}
       <button class="btn small" type="button" data-skill="${esc(s.id)}">${s.lessons ? 'See the ideas' : 'How to install'}</button></li>`;
@@ -530,9 +530,10 @@
     d.classList.remove('closing');
     const item = items.find(x => x.id === id);
     if (item) document.title = item.title + ' · AI Skill Shelf';
-    if (!d.open) d.showModal();
+    const inside = d.open;   // moving between books replaces the entry, so close goes back to the shelf
+    if (!inside) d.showModal();
     d.scrollTop = 0;
-    if (push && location.hash !== '#skill=' + id) history.pushState({ skillShelfSheet: true }, '', '#skill=' + id);
+    if (push && location.hash !== '#skill=' + id) history[inside ? 'replaceState' : 'pushState'](inside ? history.state : { skillShelfSheet: true }, '', '#skill=' + id);
   }
   function closeSheet(d) {
     if (!d.open) return;
@@ -607,7 +608,7 @@
       <div class="sheet-top">${miniBook(s)}<div><h2 id="d-title">${esc(s.title)}</h2><p class="sheet-sub">${esc(cats[s.cat].label)}, ${esc(D.levels[s.level].label.toLowerCase())}, from ${esc(src.name)}${isNew(s) ? ', new this month' : ''}${s.added ? `, added ${esc(dateText(s))}` : ''}</p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
       <p class="lead">${esc(s.what)}</p>
       ${agentSetupHtml(s)}
-      ${s.drop && D.drops?.[s.drop]?.url?.startsWith('https://') ? `<p class="note">Source video: <a href="${esc(D.drops[s.drop].url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ?</a></p>` : ''}
+      ${s.drop && D.drops?.[s.drop]?.url?.startsWith('https://') ? `<p class="note">Source video: <a href="${esc(D.drops[s.drop].url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ↗</a></p>` : ''}
       ${window.SkillPreviews?.markup(s.id) || ''}
       ${window.SkillPreviews?.guide(s) || ''}
       <h3>Best for</h3><ul class="uses">${s.useFor.map(u => `<li>${esc(u)}</li>`).join('')}</ul>

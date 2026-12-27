@@ -579,3 +579,5 @@ html{scrollbar-gutter:stable}
 @keyframes agent-glow{from{transform:translateY(0);text-shadow:0 0 0 transparent}to{transform:translateY(-1px);text-shadow:0 0 8px currentColor}}
 @media(prefers-reduced-motion:reduce){.agent-name{animation:none}}
 
+/* The toast is a popover so it shows above open dialogs. */
+#toast{top:auto;right:auto;margin:0;border:0}

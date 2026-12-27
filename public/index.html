@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="./home.css?v=20261222-ui-polish">
+  <link rel="stylesheet" href="./home.css?v=20261227-fixes">
   <link rel="stylesheet" href="./pop.css?v=20261112-cards">
   <link rel="stylesheet" href="./skill-images.css?v=20261113-art">
   <script type="importmap">
@@ -86,7 +86,7 @@
 
   <!-- A skill card picked from the 3D deck pops up here and speaks. -->
   <dialog id="pop" class="pop" aria-labelledby="pop-title"><div id="pop-body"></div></dialog>
-  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 
   <script type="module">
     import * as THREE from 'three';
@@ -179,16 +179,16 @@
       coding: 'M16 18l6-6-6-6 M8 6l-6 6 6 6', workflow: 'M6 6h12v12H6z M9 9h6v6H9z M9 2v4 M15 2v4 M9 18v4 M15 18v4 M2 9h4 M2 15h4 M18 9h4 M18 15h4' };
     const cube = cat => `<div class="cube-wrap" data-cat="${cat}" aria-hidden="true"><div class="cube">${Array.from({ length: 6 }, () => `<i><svg viewBox="0 0 24 24"><path d="${ICON[cat] || ICON.motion}"/></svg></i>`).join('')}</div></div>`;
     const popEl = document.getElementById('pop');
-    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+    function toast(msg) { const t = document.getElementById('toast'); t.hidePopover?.(); t.showPopover?.(); void t.offsetWidth; t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
     function openPop(s, x = innerWidth / 2, y = innerHeight / 2) {
       const label = Object.fromEntries(D.categories.map(c => [c.id, c.label]));
       popEl.style.setProperty('--fx', `${Math.round(x - innerWidth / 2)}px`);
       popEl.style.setProperty('--fy', `${Math.round(y - innerHeight / 2)}px`);
       popEl.style.setProperty('--fr', `${x < innerWidth / 2 ? 14 : -14}deg`);
       document.getElementById('pop-body').innerHTML = `<div class="pop-in">
-        <div class="pop-top"><span class="pop-skill-art" aria-hidden="true">${window.SkillImages?.markup(s.id, false) || cube(s.cat)}</span><div><p class="pop-cat">${esc(label[s.cat])}</p><h2 id="pop-title">${esc(s.title)}</h2></div><button class="close" type="button" data-close aria-label="Close">Ã—</button></div>
+        <div class="pop-top"><span class="pop-skill-art" aria-hidden="true">${window.SkillImages?.markup(s.id, false) || cube(s.cat)}</span><div><p class="pop-cat">${esc(label[s.cat])}</p><h2 id="pop-title">${esc(s.title)}</h2></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
         <p class="pop-what">${esc(s.what)}</p>
-        ${s.drop && D.drops?.[s.drop]?.url?.startsWith('https://') ? `<p>Source video: <a href="${esc(D.drops[s.drop].url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ?</a></p>` : ''}
+        ${s.drop && D.drops?.[s.drop]?.url?.startsWith('https://') ? `<p>Source video: <a href="${esc(D.drops[s.drop].url)}" target="_blank" rel="noopener noreferrer">Watch original TikTok ↗</a></p>` : ''}
         ${window.SkillPreviews?.markup(s.id) || ''}
         ${window.SkillPreviews?.guide(s) || ''}
         <h3>Example prompt to try</h3><p>Copy and change the details for your own project.</p>
@@ -198,6 +198,7 @@
       popEl.classList.remove('closing');
       if (popEl.open) popEl.close();
       popEl.showModal();
+      popEl.scrollTop = 0;
       window.SkillPreviews?.mount(document.getElementById('pop-body'));
     }
     function closePop() {
@@ -209,7 +210,7 @@
       if (e.target === popEl) return closePop();
       const t = e.target.closest('button'); if (!t) return;
       if (t.hasAttribute('data-close')) closePop();
-      else if (t.dataset.copy !== undefined) { try { await navigator.clipboard.writeText(t.dataset.copy); } catch {} toast('Copied! Now paste it into Claude.'); }
+      else if (t.dataset.copy !== undefined) { try { await navigator.clipboard.writeText(t.dataset.copy); toast('Copied! Now paste it into Claude.'); } catch { toast('Copy unavailable. Select the text and copy it manually.'); } }
     });
 
     // ---------- The 3D scene: a deck of glass skill cards ----------
@@ -551,7 +552,8 @@
 
       const ease = t => t * t * (3 - 2 * t);
       let last = performance.now(), running = true, clock = 0;
-      document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(frame); } });
+      let raf = 0;
+      document.addEventListener('visibilitychange', () => { running = !document.hidden; cancelAnimationFrame(raf); if (running) { last = performance.now(); raf = requestAnimationFrame(frame); } });
       function frame(now) {
         if (!running) return;
         const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt; if (clockFixed !== null) clock = clockFixed;
@@ -656,10 +658,10 @@
           r.material.opacity = (1 - g) * 0.9;
         });
         if (!document.body.classList.contains('landing-scrolled')) renderer.render(scene, camera);
-        requestAnimationFrame(frame);
+        raf = requestAnimationFrame(frame);
       }
       root.classList.add('scene-ready');
-      requestAnimationFrame(frame);
+      raf = requestAnimationFrame(frame);
     }
 
     addEventListener('scroll', () => markChapter(progress()), { passive: true });
