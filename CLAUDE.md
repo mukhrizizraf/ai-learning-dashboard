@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+## TikTok sources in Malay
+
+When the owner shares a TikTok in Bahasa Malaysia for the dashboard, translate its relevant content into clear English before adding it to the dashboard and publishing. Preserve the original source link. Inspect the actual video and audio when accessible; if only the caption or other partial material is available, identify that limit in the dashboard and handover rather than claiming a full translation. Verify product identity, setup and pricing with official sources, and distinguish a free tier from paid API usage. Follow the existing dashboard design, publishing workflow and cache-version rules.
+
 ## 27 Dec 2026: bug fixes and still icons
 
 Pushed and live (`318a794`, `957a79f`, `cc32cbb`); 31 tests passed.
